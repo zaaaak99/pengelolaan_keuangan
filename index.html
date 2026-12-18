@@ -10841,6 +10841,170 @@
     .zg-step input { border: 0; text-align: center; font: 700 16px var(--g-font); min-height: 46px; background: #f3f8fc; color: inherit; width: 100%; outline: none; }
     .zg-form .zg-hint { border: 0; background: none; color: #a86f08; font: 700 13px var(--g-font); padding: 8px 0 0; cursor: pointer; }
 
+      /* v8.1: angka tidak keluar kotak */
+    html:root:not(#zz) body .month-panel { grid-template-columns: 1fr 1fr !important; }
+    html:root:not(#zz) body .month-panel .summary-row:nth-child(4) {
+      grid-column: 1 / -1 !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important;
+    }
+    html:root:not(#zz) body .month-panel .summary-row:nth-child(4) > div:first-child span { display: block !important; }
+    html:root:not(#zz) body .month-panel .summary-row .amount {
+      font-size: 17px !important; overflow: visible !important; text-overflow: clip !important; max-width: 100% !important; letter-spacing: -.02em !important;
+    }
+    html:root:not(#zz) body .month-panel .summary-row:nth-child(4) .amount { font-size: 19px !important; }
+    html:root:not(#zz) body .zfit { white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important; }
+      /* v8.2: kolom tanggal rapi di iPhone (teks di tengah vertikal, rata kiri) */
+    html:root:not(#zz) body input[type="date"], .zdlg input[type="date"] {
+      -webkit-appearance: none !important; appearance: none !important; display: block !important; box-sizing: border-box !important;
+      height: 52px !important; min-height: 52px !important; padding: 0 14px !important; line-height: 52px !important;
+      text-align: left !important; font-size: 16px !important; font-weight: 600 !important;
+    }
+    html:root:not(#zz) body input[type="date"]::-webkit-date-and-time-value, .zdlg input[type="date"]::-webkit-date-and-time-value {
+      text-align: left !important; margin: 0 !important; padding: 0 !important; line-height: 52px !important; height: 52px !important; display: block;
+    }
+    html:root:not(#zz) body input[type="date"]::-webkit-datetime-edit, .zdlg input[type="date"]::-webkit-datetime-edit { padding: 0 !important; line-height: 52px !important; }
+    html:root:not(#zz) body input[type="date"]::-webkit-calendar-picker-indicator, .zdlg input[type="date"]::-webkit-calendar-picker-indicator { opacity: .6; cursor: pointer; }
+      /* ===================== NOTIFIKASI ===================== */
+    html:root:not(#zz) body .zbell { position: relative !important; }
+    html:root:not(#zz) body .zbadge {
+      position: absolute; top: -3px; right: -3px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; box-sizing: border-box;
+      background: #ef4444; color: #fff; font: 800 11px/19px var(--g-font); font-style: normal; text-align: center; border: 2px solid #fff;
+      box-shadow: 0 4px 10px rgba(239, 68, 68, .4); animation: zPop .4s var(--z-ease) both;
+    }
+    html:root:not(#zz) body .zbadge[hidden] { display: none !important; }
+    @media (max-width: 960px) {
+      html:root:not(#zz) body .topbar .quick-actions { gap: 6px !important; }
+      html:root:not(#zz) body .topbar .quick-actions .top-act { width: 40px !important; height: 40px !important; min-height: 40px !important; flex: 0 0 40px !important; }
+      html:root:not(#zz) body .topbar .quick-actions .top-act .ta-ic svg { width: 18px; height: 18px; }
+      html:root:not(#zz) body .topbar .mobile-menu { width: 40px !important; height: 40px !important; min-height: 40px !important; }
+      html:root:not(#zz) body .topbar { gap: 10px !important; }
+      html:root:not(#zz) body .topbar .page-title h2 { font-size: 20px !important; }
+    }
+    @media (min-width: 961px) { html:root:not(#zz) body .zbell .ta-tx { display: none !important; } html:root:not(#zz) body .zbell { width: 46px !important; padding: 0 !important; justify-content: center !important; } }
+    .znp { place-items: start center !important; }
+    .znp .znp-card { border-radius: 0 0 28px 28px !important; max-height: 86vh; display: flex; flex-direction: column; transform: translateY(-40px) !important; padding-top: calc(18px + env(safe-area-inset-top, 0px)) !important; }
+    .znp.show .znp-card { transform: none !important; }
+    @media (min-width: 700px) { .znp { place-items: start end !important; padding: 70px 24px 0 !important; } .znp .znp-card { border-radius: 26px !important; width: 420px !important; } }
+    .znp-head { display: flex; justify-content: space-between; align-items: center; }
+    .znp-head h3 { margin: 0 !important; font: 750 22px var(--g-font) !important; }
+    .znp-x { width: 38px; height: 38px; border-radius: 12px; border: 0; background: rgba(11, 37, 64, .07); color: inherit; font-size: 16px; cursor: pointer; }
+    .znp-tools { display: flex; gap: 8px; margin: 12px 0 8px; overflow-x: auto; scrollbar-width: none; }
+    .znp-tools button { flex: 0 0 auto; border: 0; border-radius: 99px; padding: 8px 13px; background: rgba(14, 165, 233, .10); color: #0369a1; font: 700 12.5px var(--g-font); cursor: pointer; }
+    .znp-tools button.danger { background: rgba(229, 72, 77, .08); color: #e5484d; }
+    .znp-list { overflow-y: auto; margin: 0 -6px; padding: 0 6px; overscroll-behavior: contain; }
+    .znp-item { position: relative; width: 100%; display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 12px; align-items: start; text-align: left;
+      padding: 12px 10px; border: 0; border-radius: 16px; background: transparent; color: inherit; cursor: pointer; font-family: var(--g-font); }
+    .znp-item + .znp-item { margin-top: 2px; }
+    .znp-item.unread { background: rgba(14, 165, 233, .07); }
+    .znp-item:active { transform: scale(.98); }
+    .znp-item .zi-tile { width: 42px !important; height: 42px !important; min-width: 42px !important; border-radius: 13px !important; }
+    .znp-item .zi-tile svg { width: 19px; height: 19px; }
+    .znp-t b { display: block; font-size: 14.5px; font-weight: 700; padding-right: 14px; }
+    .znp-t small { display: block; font-size: 13px; line-height: 1.45; opacity: .75; margin-top: 2px; }
+    .znp-t em { display: block; font-style: normal; font-size: 11.5px; opacity: .55; margin-top: 4px; font-weight: 600; }
+    .znp-dot { position: absolute; top: 16px; right: 12px; width: 9px; height: 9px; border-radius: 50%; background: #0ea5e9; box-shadow: 0 0 0 3px rgba(14, 165, 233, .2); }
+    /* pengaturan */
+    html:root:not(#zz) body .zpush { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; border-radius: 16px; background: rgba(14, 165, 233, .08); margin-bottom: 6px; }
+    html:root:not(#zz) body .zpush.on { background: rgba(18, 161, 80, .09); }
+    html:root:not(#zz) body .zpush b { display: block; font-size: 14px; color: var(--g-text); }
+    html:root:not(#zz) body .zpush small { display: block; font-size: 12px; color: var(--g-muted); line-height: 1.4; }
+    html:root:not(#zz) body .zpush button { flex: 0 0 auto; border: 0; border-radius: 99px; padding: 9px 15px; font: 700 13px var(--g-font); cursor: pointer; background: var(--g-btn); color: #fff; }
+    html:root:not(#zz) body .zpush.on button { background: rgba(11, 37, 64, .08); color: var(--g-text); }
+    html:root:not(#zz) body .zsw { display: flex !important; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 2px; border-bottom: 1px solid var(--g-line-2); cursor: pointer; position: relative !important; }
+    html:root:not(#zz) body .zsw b { display: block; font-size: 14px; font-weight: 700; color: var(--g-text); }
+    html:root:not(#zz) body .zsw small { display: block; font-size: 12px; font-weight: 500; color: var(--g-muted); }
+    html:root:not(#zz) body .zsw input { position: absolute !important; opacity: 0 !important; width: 1px !important; height: 1px !important; pointer-events: none; }
+    html:root:not(#zz) body .zsw i { flex: 0 0 48px; width: 48px; height: 28px; border-radius: 99px; background: rgba(11, 37, 64, .15); position: relative; transition: background .25s; }
+    html:root:not(#zz) body .zsw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); transition: transform .3s var(--z-ease); }
+    html:root:not(#zz) body .zsw input:checked + i { background: #12a150; }
+    html:root:not(#zz) body .zsw input:checked + i::after { transform: translateX(20px); }
+    html:root:not(#zz) body .zrow-inner label.zsw { display: flex !important; grid-template-columns: none !important; }
+    html:root:not(#zz) body .zrow-inner label.zsw > span { flex: 1 1 auto; min-width: 0; }
+    html:root:not(#zz) body .zsw-hour { display: flex; align-items: center; justify-content: space-between; padding: 8px 2px 12px; border-bottom: 1px solid var(--g-line-2); font-size: 13px; color: var(--g-muted); font-weight: 600; }
+    html:root:not(#zz) body .zsw-hour.off { opacity: .45; pointer-events: none; }
+    html:root:not(#zz) body .zsw-hour select { width: auto !important; min-height: 38px !important; padding: 0 12px !important; border-radius: 12px !important; font-size: 14px !important; }
+
+      /* ===================== KARTU SALDO PREMIUM ===================== */
+    html:root:not(#zz) body .balance-card {
+      position: relative !important; overflow: hidden !important; isolation: isolate !important;
+      padding: 20px 20px 16px !important; border-radius: 28px !important; color: #fff !important;
+      background:
+        radial-gradient(120% 85% at 105% -5%, rgba(56, 189, 248, .32), transparent 55%),
+        radial-gradient(90% 70% at -10% 110%, rgba(99, 102, 241, .28), transparent 60%),
+        linear-gradient(155deg, #0a1b33 0%, #0c2a4c 52%, #0f3d68 100%) !important;
+      border: 1px solid rgba(255, 255, 255, .10) !important;
+      box-shadow: 0 22px 44px rgba(8, 25, 48, .32), inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+    }
+    html:root:not(#zz) body .balance-card::before {
+      content: "" !important; position: absolute !important; inset: 0 !important; z-index: -1 !important; display: block !important; border-radius: inherit !important; pointer-events: none !important;
+      background:
+        linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, .07) 48%, transparent 62%),
+        repeating-linear-gradient(118deg, rgba(255, 255, 255, .016) 0 1px, transparent 1px 18px) !important;
+      background-size: 260% 100%, auto !important; animation: zShine 9s ease-in-out 1.5s infinite !important; opacity: 1 !important;
+    }
+    html:root:not(#zz) body .balance-card::after {
+      content: "" !important; position: absolute !important; z-index: -1 !important; display: block !important; pointer-events: none !important;
+      width: 300px !important; height: 300px !important; right: -120px !important; top: -150px !important; left: auto !important; bottom: auto !important;
+      border-radius: 50% !important; border: 1px solid rgba(255, 255, 255, .07) !important;
+      box-shadow: 0 0 0 38px rgba(255, 255, 255, .018), 0 0 0 76px rgba(255, 255, 255, .012) !important; background: none !important; opacity: 1 !important; transform: none !important; filter: none !important;
+    }
+    /* baris atas: merek & bulan */
+    html:root:not(#zz) body .balance-card .dashboard-tagline {
+      display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important;
+      background: none !important; border: 0 !important; padding: 0 !important; margin: 0 0 18px !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    }
+    html:root:not(#zz) body .balance-card .dashboard-tagline span { font: 700 11px var(--g-font) !important; letter-spacing: .18em !important; text-transform: uppercase !important; color: rgba(224, 242, 254, .62) !important; }
+    html:root:not(#zz) body .balance-card .dashboard-tagline span:first-child { color: #e0f2fe !important; display: inline-flex !important; align-items: center !important; gap: 8px !important; }
+    html:root:not(#zz) body .balance-card .dashboard-tagline span:first-child::before {
+      content: ""; width: 26px; height: 18px; border-radius: 5px; display: inline-block;
+      background: linear-gradient(135deg, #fde68a, #d4a23a 60%, #b7862a); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35);
+    }
+    /* label & tombol mata */
+    html:root:not(#zz) body .balance-card .balance-label-row { display: flex !important; align-items: center !important; justify-content: space-between !important; margin: 0 !important; }
+    html:root:not(#zz) body .balance-card .balance-label-row .label { color: rgba(224, 242, 254, .72) !important; font: 500 13.5px var(--g-font) !important; letter-spacing: .01em !important; }
+    html:root:not(#zz) body .balance-card .balance-eye-btn {
+      width: 38px !important; height: 38px !important; min-height: 38px !important; padding: 0 !important; border-radius: 50% !important;
+      display: grid !important; place-items: center !important; font-size: 0 !important; gap: 0 !important;
+      background: rgba(255, 255, 255, .08) !important; border: 1px solid rgba(255, 255, 255, .14) !important; color: #e0f2fe !important; box-shadow: none !important;
+    }
+    html:root:not(#zz) body .balance-card .balance-eye-btn span { display: none !important; }
+    html:root:not(#zz) body .balance-card .balance-eye-btn svg { width: 18px !important; height: 18px !important; }
+    /* angka saldo */
+    html:root:not(#zz) body .balance-card .balance {
+      font: 700 36px/1.1 var(--g-font) !important; letter-spacing: -.035em !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
+      text-shadow: none !important; margin: 4px 0 0 !important; font-variant-numeric: tabular-nums;
+    }
+    html:root:not(#zz) body .balance-card .balance-subtitle { display: none !important; }
+    /* ringkasan masuk / keluar */
+    html:root:not(#zz) body .zbc-flow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 0; }
+    html:root:not(#zz) body .zbc-flow div {
+      display: flex; align-items: center; gap: 9px; padding: 9px 11px; border-radius: 15px; min-width: 0;
+      background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .09);
+    }
+    html:root:not(#zz) body .zbc-flow i { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; }
+    html:root:not(#zz) body .zbc-flow i svg { width: 14px; height: 14px; }
+    html:root:not(#zz) body .zbc-flow .in i { background: rgba(52, 211, 153, .16); color: #6ee7b7; }
+    html:root:not(#zz) body .zbc-flow .out i { background: rgba(251, 113, 133, .16); color: #fda4af; }
+    html:root:not(#zz) body .zbc-flow small { display: block; font-size: 11px; color: rgba(224, 242, 254, .6); font-weight: 500; }
+    html:root:not(#zz) body .zbc-flow b { display: block; font-size: 13.5px; color: #fff; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* tombol aksi */
+    html:root:not(#zz) body .balance-card .balance-actions {
+      margin: 16px -4px 0 !important; padding: 14px 0 0 !important; border-top: 1px solid rgba(255, 255, 255, .08) !important;
+      display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important;
+    }
+    html:root:not(#zz) body .balance-card .hero-act { font: 500 12px/1.2 var(--g-font) !important; color: rgba(224, 242, 254, .85) !important; gap: 8px !important; }
+    html:root:not(#zz) body .balance-card .hero-act .ha-ic {
+      width: 48px !important; height: 48px !important; margin: 0 !important; border-radius: 16px !important;
+      background: rgba(255, 255, 255, .07) !important; border: 1px solid rgba(255, 255, 255, .12) !important; color: #e0f2fe !important;
+      box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    }
+    html:root:not(#zz) body .balance-card .hero-act .ha-ic svg { width: 20px !important; height: 20px !important; }
+    html:root:not(#zz) body .balance-card .hero-act.main .ha-ic {
+      background: linear-gradient(140deg, #bae6fd, #7dd3fc 45%, #38bdf8) !important; color: #0b2540 !important; border-color: transparent !important;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, .30) !important;
+    }
+    html:root:not(#zz) body .balance-card .hero-act.main { color: #fff !important; font-weight: 600 !important; }
+    html:root:not(#zz) body .balance-card .hero-act:active .ha-ic { transform: scale(.93) !important; }
+
   </style>
 </head>
 <body>
@@ -19517,6 +19681,284 @@
       if (typeof origSet === "function") window.setLoggedUser = async function () { const r = await origSet.apply(this, arguments); try { await loadGold(); render(); } catch (e) {} return r; };
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
       setInterval(() => { if (document.visibilityState === "visible") refreshPrice(false); }, 15 * 60 * 1000);
+    })();
+  </script>
+
+  <script>
+    /* v8.1: kecilkan font angka otomatis kalau tidak muat */
+    (function () {
+      const SEL = ".month-panel .summary-row .amount, .report-stats .stat-card .value, .zhist-sum b, .zst-tiles b, .zg-stats b, .zg-prow b, .zgoal-sum b, .zc-stat b, .metric-card .value, .zprof-stats b";
+      let raf = 0;
+      function fit() {
+        raf = 0;
+        document.querySelectorAll(SEL).forEach(el => {
+          if (!el.offsetParent) return;
+          el.classList.add("zfit");
+          el.style.removeProperty("font-size");
+          const box = el.parentElement;
+          const avail = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight);
+          let size = parseFloat(getComputedStyle(el).fontSize), guard = 0;
+          while (el.scrollWidth > avail + 0.5 && size > 10 && guard++ < 20) { size -= 0.5; el.style.setProperty("font-size", size + "px", "important"); }
+        });
+      }
+      const go = () => { if (!raf) raf = requestAnimationFrame(fit); };
+      new MutationObserver(go).observe(document.documentElement, { subtree: true, childList: true, characterData: true });
+      addEventListener("resize", go); document.addEventListener("click", () => setTimeout(go, 60));
+      go();
+    })();
+  </script>
+  <script>
+    /* ===== NOTIFIKASI: pusat notifikasi + notifikasi HP ===== */
+    (function () {
+      const $ = id => document.getElementById(id);
+      const uid = () => (typeof currentUserEmail !== "undefined" && currentUserEmail) || "guest";
+      const K = () => "zakiy_notif_" + uid();
+      const PREF = () => "zakiy_notif_pref_" + uid();
+      const DEF = { daily: true, dailyHour: 20, budget: true, low: true, goal: true, gold: true, weekly: true, push: false };
+      const ls = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+      const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+      const iso = d => { const z = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); };
+      const esc = v => (typeof escapeHTML === "function" ? escapeHTML(String(v ?? "")) : String(v ?? ""));
+      const prefs = () => ({ ...DEF, ...ls(PREF(), {}) });
+      const store = () => ls(K(), { items: [], keys: [] });
+
+      /* ---------- Tambah notifikasi (tanpa dobel) ---------- */
+      function push(key, n) {
+        const st = store();
+        if (st.keys.includes(key)) return false;
+        st.keys.push(key); st.keys = st.keys.slice(-400);
+        st.items.unshift({ id: Date.now() + Math.random(), key, at: Date.now(), read: false, ...n });
+        st.items = st.items.slice(0, 60);
+        save(K(), st);
+        devicePush(n);
+        renderBell();
+        return true;
+      }
+      window.zNotify = push;
+
+      /* ---------- Notifikasi di layar HP ---------- */
+      let swReg = null;
+      if ("serviceWorker" in navigator && location.protocol === "https:") {
+        navigator.serviceWorker.register("sw.js").then(r => { swReg = r; }).catch(() => {});
+      }
+      function devicePush(n) {
+        const p = prefs();
+        if (!p.push || !("Notification" in window) || Notification.permission !== "granted") return;
+        const opt = { body: n.text, icon: "icon-192.png", badge: "icon-192.png", tag: n.tag || n.title, data: { page: n.page || "dashboard" } };
+        try { if (swReg && swReg.showNotification) swReg.showNotification(n.title, opt); else new Notification(n.title, opt); } catch (e) {}
+      }
+      window.zAskPushPermission = async function () {
+        if (!("Notification" in window)) {
+          showToast("Browser ini belum mendukung notifikasi. Di iPhone, pasang dulu lewat Share → Add to Home Screen.");
+          return false;
+        }
+        let perm = Notification.permission;
+        if (perm === "default") { try { perm = await Notification.requestPermission(); } catch (e) {} }
+        const p = prefs(); p.push = perm === "granted"; save(PREF(), p);
+        showToast(perm === "granted" ? "Notifikasi HP aktif." : "Izin notifikasi ditolak. Aktifkan lewat pengaturan browser.");
+        if (perm === "granted") devicePush({ title: "Notifikasi aktif 🎉", text: "Kamu akan dapat pengingat dan peringatan keuangan dari sini.", page: "dashboard" });
+        renderPrefs();
+        return perm === "granted";
+      };
+
+      /* ---------- Aturan notifikasi ---------- */
+      function check() {
+        if (typeof transactions === "undefined" || !uid() || uid() === "guest") return;
+        const p = prefs(), now = new Date(), today = iso(now), ym = today.slice(0, 7);
+        const st = store();
+        if (!st.keys.includes("welcome")) push("welcome", { type: "info", icon: "check", tone: "sky", title: "Selamat datang di notifikasi", text: "Di sini kamu akan dapat pengingat catat harian, peringatan anggaran, saldo menipis, target, dan harga emas.", page: "settings" });
+
+        // Pengingat catat harian
+        if (p.daily && now.getHours() >= Number(p.dailyHour) && !transactions.some(t => t.date === today)) {
+          push("daily-" + today, { type: "remind", icon: "clock", tone: "violet", title: "Jangan lupa catat hari ini", text: "Belum ada transaksi tercatat hari ini. Catat sekarang biar laporanmu tetap akurat.", page: "transactions" });
+        }
+        // Anggaran bulan ini
+        if (p.budget) {
+          const mon = transactions.filter(t => (t.date || "").startsWith(ym));
+          const inc = mon.filter(t => t.type === "income").reduce((s, t) => s + Number(t.amount || 0), 0);
+          const exp = mon.filter(t => t.type === "expense").reduce((s, t) => s + Number(t.amount || 0), 0);
+          if (inc > 0) {
+            const r = exp / inc;
+            if (r >= 1) push("budget100-" + ym, { type: "alert", icon: "out", tone: "red", title: "Pengeluaran melebihi pemasukan", text: `Bulan ini keluar ${money(exp)} dari pemasukan ${money(inc)}. Coba rem pengeluaran ya.`, page: "reports" });
+            else if (r >= .8) push("budget80-" + ym, { type: "warn", icon: "scale", tone: "amber", title: "Pengeluaran sudah " + Math.round(r * 100) + "%", text: `Sisa ruang bulan ini ${money(inc - exp)}. Hati-hati sampai akhir bulan.`, page: "reports" });
+          }
+        }
+        // Saldo menipis / minus
+        if (p.low && typeof accounts !== "undefined") {
+          accounts.forEach(a => {
+            const b = Number(a.balance || 0);
+            if (b < 0) push(`neg-${a.id}-${today}`, { type: "alert", icon: "wallet", tone: "red", title: `Saldo ${a.name} minus`, text: `Saldonya sekarang ${money(b)}. Cek lagi transaksi atau isi ulang saldonya.`, page: "accounts" });
+            else if (b > 0 && b < 50000) push(`low-${a.id}-${today}`, { type: "warn", icon: "wallet", tone: "amber", title: `Saldo ${a.name} menipis`, text: `Tinggal ${money(b)}.`, page: "accounts" });
+          });
+        }
+        // Target
+        if (p.goal && typeof goals !== "undefined") {
+          goals.forEach(g => {
+            const cur = Number(g.current || 0), tgt = Number(g.target || 0);
+            if (tgt && cur >= tgt) { push(`goaldone-${g.id}`, { type: "good", icon: "check", tone: "green", title: `Target ${g.name} tercapai 🎉`, text: `Terkumpul ${money(cur)} dari ${money(tgt)}. Mantap!`, page: "goals" }); return; }
+            if (!g.deadline) return;
+            const days = Math.round((new Date(g.deadline + "T00:00:00") - new Date(today + "T00:00:00")) / 86400000);
+            if (days < 0) push(`goallate-${g.id}`, { type: "alert", icon: "target", tone: "red", title: `Target ${g.name} lewat deadline`, text: `Masih kurang ${money(tgt - cur)}. Atur ulang deadline atau tambah tabungan.`, page: "goals" });
+            else if (days <= 7) push(`goal7-${g.id}`, { type: "warn", icon: "target", tone: "amber", title: `${days === 0 ? "Hari ini" : days + " hari lagi"}: ${g.name}`, text: `Masih kurang ${money(tgt - cur)} untuk mencapai target.`, page: "goals" });
+          });
+        }
+        // Harga emas
+        if (p.gold && typeof window.zGoldTotals === "function") {
+          const t = window.zGoldTotals();
+          const hist = ls("zakiy_gold_hist_v1", {}), keys = Object.keys(hist).sort();
+          if (t.g > 0 && keys.length >= 2 && keys[keys.length - 1] === today) {
+            const a = hist[keys[keys.length - 2]], b = hist[keys[keys.length - 1]], d = b - a;
+            if (d) push("gold-" + today, { type: d > 0 ? "good" : "warn", icon: "trend", tone: d > 0 ? "green" : "red", title: `Harga emas ${d > 0 ? "naik" : "turun"} ${money(Math.abs(d))}/gr`, text: `Nilai emasmu sekarang ${money(t.now)} (${t.pl >= 0 ? "untung" : "rugi"} ${money(Math.abs(t.pl))}).`, page: "gold" });
+          }
+        }
+        // Ringkasan mingguan (Senin)
+        if (p.weekly && now.getDay() === 1) {
+          const from = new Date(now); from.setDate(from.getDate() - 7);
+          const wk = transactions.filter(t => t.date >= iso(from) && t.date < today);
+          const exp = wk.filter(t => t.type === "expense").reduce((s, t) => s + Number(t.amount || 0), 0);
+          const inc = wk.filter(t => t.type === "income").reduce((s, t) => s + Number(t.amount || 0), 0);
+          if (wk.length) push("week-" + today, { type: "info", icon: "bars", tone: "sky", title: "Ringkasan minggu lalu", text: `${wk.length} transaksi • masuk ${money(inc)} • keluar ${money(exp)}.`, page: "reports" });
+        }
+        renderBell();
+      }
+      window.zNotifyCheck = check;
+
+      /* ---------- Lonceng di header ---------- */
+      function ensureBell() {
+        const qa = document.querySelector(".topbar .quick-actions");
+        if (!qa || $("zBell")) return;
+        const b = document.createElement("button");
+        b.type = "button"; b.id = "zBell"; b.className = "btn top-act zbell"; b.setAttribute("aria-label", "Notifikasi");
+        b.innerHTML = '<span class="ta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="ta-tx">Notifikasi</span><i class="zbadge" id="zBadge" hidden></i>';
+        b.onclick = openPanel;
+        qa.prepend(b);
+      }
+      function renderBell() {
+        ensureBell();
+        const n = store().items.filter(i => !i.read).length;
+        const badge = $("zBadge");
+        if (badge) { badge.hidden = !n; badge.textContent = n > 9 ? "9+" : n; }
+        if ($("zNotifPanel")?.classList.contains("show")) renderList();
+      }
+      function ago(t) {
+        const s = (Date.now() - t) / 1000;
+        if (s < 60) return "baru saja";
+        if (s < 3600) return Math.floor(s / 60) + " menit lalu";
+        if (s < 86400) return Math.floor(s / 3600) + " jam lalu";
+        if (s < 172800) return "kemarin";
+        return new Date(t).toLocaleDateString("id-ID", { day: "2-digit", month: "short" });
+      }
+
+      /* ---------- Panel notifikasi ---------- */
+      function ensurePanel() {
+        if ($("zNotifPanel")) return;
+        const p = document.createElement("div");
+        p.id = "zNotifPanel"; p.className = "zdlg znp";
+        p.innerHTML = `<div class="zdlg-card znp-card">
+          <div class="znp-head"><h3>Notifikasi</h3><button type="button" class="znp-x" aria-label="Tutup">✕</button></div>
+          <div class="znp-tools"><button type="button" id="zNpRead">Tandai semua dibaca</button><button type="button" id="zNpSet">Pengaturan</button><button type="button" id="zNpClear" class="danger">Hapus semua</button></div>
+          <div class="znp-list" id="zNpList"></div></div>`;
+        document.body.appendChild(p);
+        const close = () => p.classList.remove("show");
+        p.querySelector(".znp-x").onclick = close;
+        p.onclick = e => { if (e.target === p) close(); };
+        $("zNpRead").onclick = () => { const st = store(); st.items.forEach(i => i.read = true); save(K(), st); renderBell(); };
+        $("zNpClear").onclick = () => { const st = store(); st.items = []; save(K(), st); renderBell(); };
+        $("zNpSet").onclick = () => { close(); showPage("settings"); setTimeout(() => { const r = $("zNotifRow"); if (r) { r.classList.add("open"); r.scrollIntoView({ behavior: "smooth", block: "center" }); } }, 350); };
+      }
+      function renderList() {
+        const list = $("zNpList"); if (!list) return;
+        const items = store().items;
+        if (!items.length) { list.innerHTML = `<div class="zempty">${zsvg("check")}Belum ada notifikasi. Semua aman!</div>`; return; }
+        list.innerHTML = items.map(i => `<button type="button" class="znp-item ${i.read ? "" : "unread"}" data-id="${i.id}" data-page="${i.page || ""}">
+          <span class="zi-tile" data-tone="${i.tone || "sky"}">${zsvg(i.icon || "check")}</span>
+          <span class="znp-t"><b>${esc(i.title)}</b><small>${esc(i.text)}</small><em>${ago(i.at)}</em></span>
+          ${i.read ? "" : '<i class="znp-dot"></i>'}</button>`).join("");
+        list.querySelectorAll(".znp-item").forEach(el => el.onclick = () => {
+          const st = store(); const it = st.items.find(x => String(x.id) === el.dataset.id); if (it) it.read = true; save(K(), st);
+          $("zNotifPanel").classList.remove("show"); renderBell();
+          if (el.dataset.page && document.getElementById(el.dataset.page)) showPage(el.dataset.page);
+        });
+      }
+      function openPanel() {
+        ensurePanel(); check(); renderList();
+        requestAnimationFrame(() => $("zNotifPanel").classList.add("show"));
+      }
+
+      /* ---------- Pengaturan notifikasi di Profil ---------- */
+      function renderPrefs() {
+        const box = $("zNotifPrefs"); if (!box) return;
+        const p = prefs();
+        const perm = "Notification" in window ? Notification.permission : "unsupported";
+        const sw = (k, t, s) => `<label class="zsw"><span><b>${t}</b><small>${s}</small></span><input type="checkbox" data-k="${k}" ${p[k] ? "checked" : ""}/><i></i></label>`;
+        box.innerHTML = `
+          <div class="zpush ${perm === "granted" && p.push ? "on" : ""}">
+            <div><b>Notifikasi di HP</b><small>${perm === "granted" && p.push ? "Aktif. Notifikasi muncul di layar HP saat aplikasi dibuka." : perm === "denied" ? "Diblokir. Izinkan lewat pengaturan browser." : perm === "unsupported" ? "Belum didukung browser ini. Di iPhone: Share → Add to Home Screen dulu." : "Belum aktif."}</small></div>
+            ${perm === "granted" && p.push ? `<button type="button" id="zPushOff">Matikan</button>` : `<button type="button" id="zPushOn">Izinkan</button>`}
+          </div>
+          ${sw("daily", "Pengingat catat harian", "Kalau belum ada transaksi hari ini")}
+          <div class="zsw-hour ${p.daily ? "" : "off"}"><span>Ingatkan mulai jam</span><select id="zDailyHour">${[17, 18, 19, 20, 21, 22].map(h => `<option value="${h}" ${Number(p.dailyHour) === h ? "selected" : ""}>${h}.00</option>`).join("")}</select></div>
+          ${sw("budget", "Peringatan anggaran", "Saat pengeluaran 80% & 100% dari pemasukan")}
+          ${sw("low", "Saldo menipis", "Saldo akun di bawah Rp50.000 atau minus")}
+          ${sw("goal", "Target finansial", "7 hari sebelum deadline, lewat deadline, & tercapai")}
+          ${sw("gold", "Harga emas", "Saat harga emas naik/turun (jika punya emas)")}
+          ${sw("weekly", "Ringkasan mingguan", "Setiap Senin")}`;
+        box.querySelectorAll("input[data-k]").forEach(inp => inp.onchange = () => { const q = prefs(); q[inp.dataset.k] = inp.checked; save(PREF(), q); renderPrefs(); });
+        $("zDailyHour").onchange = e => { const q = prefs(); q.dailyHour = Number(e.target.value); save(PREF(), q); };
+        $("zPushOn") && ($("zPushOn").onclick = () => window.zAskPushPermission());
+        $("zPushOff") && ($("zPushOff").onclick = () => { const q = prefs(); q.push = false; save(PREF(), q); renderPrefs(); showToast("Notifikasi HP dimatikan."); });
+      }
+      function ensurePrefsRow() {
+        const set = $("zSet"); if (!set || $("zNotifRow")) return;
+        const groups = set.querySelectorAll(".zgroup");
+        const sec = document.createElement("section"); sec.className = "zgroup";
+        sec.innerHTML = `<h4>Notifikasi</h4><div class="zgroup-box"><div class="zrow" id="zNotifRow">
+          <button type="button" class="zrow-head"><span class="zi-tile" data-tone="violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="zrow-t"><b>Pengaturan notifikasi</b><small>Pengingat, peringatan & notifikasi HP</small></span><span class="zrow-v"></span><svg class="zrow-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+          <div class="zrow-body"><div class="zrow-inner"><div id="zNotifPrefs"></div></div></div></div></div>`;
+        (groups[2] || groups[groups.length - 1]).after(sec);
+        const row = $("zNotifRow");
+        row.querySelector(".zrow-head").onclick = () => { set.querySelectorAll(".zrow.open").forEach(x => x !== row && x.classList.remove("open")); row.classList.toggle("open"); };
+        renderPrefs();
+      }
+
+      /* ---------- Sambungkan ---------- */
+      const origLoad = window.loadData;
+      if (typeof origLoad === "function") window.loadData = async function () { const r = await origLoad.apply(this, arguments); setTimeout(check, 400); return r; };
+      const origShow = window.showPage;
+      window.showPage = function (id) { const r = origShow.apply(this, arguments); renderBell(); if (id === "settings") setTimeout(ensurePrefsRow, 30); return r; };
+      function boot() { ensureBell(); renderBell(); setTimeout(check, 1500); }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+      setInterval(check, 5 * 60 * 1000);
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
+    })();
+  </script>
+
+  <script>
+    /* Kartu saldo: ringkasan masuk/keluar bulan ini */
+    (function () {
+      const ar = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+      function short(n) { n = Number(n || 0); if (n >= 1e9) return "Rp " + (n / 1e9).toFixed(1).replace(".", ",") + " M"; if (n >= 1e6) return "Rp " + (n / 1e6).toFixed(n >= 1e8 ? 0 : 1).replace(".", ",") + " jt"; if (n >= 1e3) return "Rp " + Math.round(n / 1e3) + " rb"; return "Rp " + n; }
+      function render() {
+        const card = document.querySelector(".balance-card"); if (!card || typeof transactions === "undefined") return;
+        let box = document.getElementById("zbcFlow");
+        if (!box) {
+          box = document.createElement("div"); box.id = "zbcFlow"; box.className = "zbc-flow";
+          box.innerHTML = `<div class="in"><i>${ar("M17 7 7 17M17 17H7V7")}</i><span><small>Masuk bulan ini</small><b></b></span></div><div class="out"><i>${ar("M7 17 17 7M7 7h10v10")}</i><span><small>Keluar bulan ini</small><b></b></span></div>`;
+          const actions = card.querySelector(".balance-actions"); actions ? actions.before(box) : card.appendChild(box);
+        }
+        const d = new Date(), ym = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+        const m = transactions.filter(t => (t.date || "").startsWith(ym));
+        const inc = m.filter(t => t.type === "income").reduce((s, t) => s + Number(t.amount || 0), 0);
+        const out = m.filter(t => t.type === "expense").reduce((s, t) => s + Number(t.amount || 0), 0);
+        const hidden = /[•*]/.test(document.getElementById("totalBalance")?.textContent || "");
+        box.querySelector(".in b").textContent = hidden ? "Rp •••" : short(inc);
+        box.querySelector(".out b").textContent = hidden ? "Rp •••" : short(out);
+      }
+      const o1 = window.renderDashboard;
+      if (typeof o1 === "function") window.renderDashboard = function () { const r = o1.apply(this, arguments); try { render(); } catch (e) {} return r; };
+      const o2 = window.showPage;
+      window.showPage = function (id) { const r = o2.apply(this, arguments); if (id === "dashboard") setTimeout(render, 20); return r; };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
     })();
   </script>
 
