@@ -10974,6 +10974,7 @@
       text-shadow: none !important; margin: 4px 0 0 !important; font-variant-numeric: tabular-nums;
     }
     html:root:not(#zz) body .balance-card .balance-subtitle { display: none !important; }
+    html:root:not(#zz) body #zbcFlow { display: none !important; }
     /* ringkasan masuk / keluar */
     html:root:not(#zz) body .zbc-flow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 0; }
     html:root:not(#zz) body .zbc-flow div {
@@ -10988,7 +10989,7 @@
     html:root:not(#zz) body .zbc-flow b { display: block; font-size: 13.5px; color: #fff; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* tombol aksi */
     html:root:not(#zz) body .balance-card .balance-actions {
-      margin: 16px -4px 0 !important; padding: 14px 0 0 !important; border-top: 1px solid rgba(255, 255, 255, .08) !important;
+      margin: 18px -4px 0 !important; padding: 16px 0 0 !important; border-top: 1px solid rgba(255, 255, 255, .08) !important;
       display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important;
     }
     html:root:not(#zz) body .balance-card .hero-act { font: 500 12px/1.2 var(--g-font) !important; color: rgba(224, 242, 254, .85) !important; gap: 8px !important; }
@@ -11004,6 +11005,143 @@
     }
     html:root:not(#zz) body .balance-card .hero-act.main { color: #fff !important; font-weight: 600 !important; }
     html:root:not(#zz) body .balance-card .hero-act:active .ha-ic { transform: scale(.93) !important; }
+
+      /* ===================== FACE ID ===================== */
+    html:root:not(#zz) body .zpad button.zface { background: rgba(125, 211, 252, .18); border-color: rgba(125, 211, 252, .35); color: #e0f2fe; }
+    html:root:not(#zz) body .zpad button.zface svg { width: 30px; height: 30px; }
+    html:root:not(#zz) body .zface-hint {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 6px; padding: 10px 16px; border-radius: 99px; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .10); color: #fff; font: 600 14px var(--g-font);
+    }
+    html:root:not(#zz) body .zface-hint[hidden] { display: none !important; }
+    html:root:not(#zz) body .zface-hint svg { width: 20px; height: 20px; }
+    html:root:not(#zz) body .zface-row { cursor: pointer; }
+    html:root:not(#zz) body .zsw-inline { border: 0 !important; padding: 0 !important; position: relative !important; display: inline-flex !important; }
+    html:root:not(#zz) body .zsw-inline input:disabled + i { opacity: .4; }
+
+      /* tombol menu: ikon pas di tengah */
+    html:root:not(#zz) body .topbar .mobile-menu {
+      display: grid !important; place-items: center !important; padding: 0 !important; font-size: 0 !important; line-height: 0 !important; text-align: center !important;
+    }
+    html:root:not(#zz) body .topbar .mobile-menu svg { width: 20px !important; height: 20px !important; display: block !important; margin: 0 !important; }
+      /* ===================== FITUR BARU ===================== */
+    .zf { max-height: 90vh; overflow-y: auto; }
+    .zf .zf-l { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 7px; }
+    .zf .zf-in { width: 100%; box-sizing: border-box; min-height: 50px; border-radius: 14px; border: 1.5px solid rgba(14, 165, 233, .25); background: #f3f8fc; padding: 0 14px; font: 600 15px var(--g-font); color: inherit; outline: none; -webkit-appearance: none; appearance: none; }
+    .zf select.zf-in { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c879e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; padding-right: 38px; }
+    html[data-theme="dark"] .zf .zf-in { background-color: rgba(255, 255, 255, .06); }
+    .zf .zf-in:focus { border-color: #0ea5e9; box-shadow: 0 0 0 4px rgba(56, 189, 248, .2); }
+    .zf .zf-in.big { font-size: 22px; font-weight: 750; min-height: 58px; }
+    .zf .zf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .zf .zchips { margin-top: 8px; }
+    .zf-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(14, 165, 233, .08); margin-top: 4px; }
+    .zf-seg button { border: 0; background: transparent; padding: 10px 6px; border-radius: 11px; font: 700 13.5px var(--g-font); color: inherit; opacity: .7; cursor: pointer; }
+    .zf-seg button.on { opacity: 1; color: #fff; }
+    .zf-seg button.on.in { background: linear-gradient(135deg, #34d399, #12a150); }
+    .zf-seg button.on.out { background: linear-gradient(135deg, #fb7185, #e5484d); }
+    .zf-actions { display: grid; grid-template-columns: auto 1fr 1.4fr; gap: 10px; margin-top: 16px; }
+    .zf-actions:not(:has(.zf-del)) { grid-template-columns: 1fr 1.4fr; }
+    .zf-actions button { min-height: 52px; border-radius: 16px; border: 0; font: 700 15px var(--g-font); cursor: pointer; }
+    .zf-actions .no { background: rgba(11, 37, 64, .07); color: inherit; }
+    .zf-actions .yes { background: linear-gradient(135deg, #0ea5e9, #0369a1); color: #fff; box-shadow: 0 10px 22px rgba(2, 132, 199, .3); }
+    .zf-actions .zf-del { width: 52px; background: rgba(229, 72, 77, .10); color: #e5484d; display: grid; place-items: center; }
+    .zf-actions .zf-del svg { width: 19px; height: 19px; }
+    .zf-flip { display: grid; place-items: center; width: 38px; height: 38px; margin: 8px auto 0; border-radius: 50%; border: 1px solid rgba(14, 165, 233, .25); background: rgba(14, 165, 233, .08); color: #0284c7; cursor: pointer; transform: rotate(90deg); }
+    .zf-flip svg { width: 18px; height: 18px; }
+    html:root:not(#zz) body .zf-link { border: 0; background: rgba(14, 165, 233, .12); color: #0369a1; font: 700 13px var(--g-font); padding: 7px 13px; border-radius: 99px; cursor: pointer; }
+    html[data-theme="dark"] body .zf-link { color: #7dd3fc !important; }
+    html:root:not(#zz) body .zf-add { width: 100%; min-height: 50px; margin-top: 12px; border: 0; border-radius: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--g-btn); color: #fff; font: 700 14.5px var(--g-font); box-shadow: 0 8px 18px rgba(2, 132, 199, .25); }
+    html:root:not(#zz) body .zf-add.ghost { background: rgba(14, 165, 233, .10); color: #0369a1; box-shadow: none; }
+    html[data-theme="dark"] body .zf-add.ghost { color: #7dd3fc !important; }
+    html:root:not(#zz) body .zf-add svg { width: 18px; height: 18px; }
+    /* tombol jenis transaksi jadi 3 */
+    html:root:not(#zz) body .tx-seg.three { grid-template-columns: 1fr 1fr 1fr !important; }
+    html:root:not(#zz) body .tx-seg button[data-tx="transfer"] { color: #0369a1; }
+    /* transaksi bisa diketuk */
+    html:root:not(#zz) body .zrow-tap { cursor: pointer; border-radius: 14px; transition: background .2s; }
+    html:root:not(#zz) body .zrow-tap:active { background: rgba(14, 165, 233, .08); }
+    html:root:not(#zz) body .zhist-row .zamt.tr { color: #0284c7; }
+    html:root:not(#zz) body .zhint { font-size: 12px; color: var(--g-muted); text-align: center; margin: 8px 0 -4px; }
+    html:root:not(#zz) body #recentTransactions .zhist-row { padding: 11px 2px; }
+    /* anggaran */
+    html:root:not(#zz) body #zBudgetCard { margin-bottom: 12px; }
+    html:root:not(#zz) body .zb-total { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; padding: 13px 14px; border-radius: 18px; background: rgba(14, 165, 233, .07); margin: 12px 0 6px; }
+    html:root:not(#zz) body .zb-total small { display: block; font-size: 12px; color: var(--g-muted); font-weight: 600; }
+    html:root:not(#zz) body .zb-total b { display: block; font-size: 16px; color: var(--g-text); }
+    html:root:not(#zz) body .zb-total .zb-bar { grid-column: 1 / -1; }
+    html:root:not(#zz) body .zb-row { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--g-line-2); }
+    html:root:not(#zz) body .zb-row:last-child { border-bottom: 0; }
+    html:root:not(#zz) body .zb-row .zi-tile { width: 42px !important; height: 42px !important; min-width: 42px !important; border-radius: 13px !important; }
+    html:root:not(#zz) body .zb-row .zi-tile svg { width: 19px; height: 19px; }
+    html:root:not(#zz) body .zb-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    html:root:not(#zz) body .zb-top strong { font-size: 14.5px; color: var(--g-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html:root:not(#zz) body .zb-top span { font-size: 13px; font-weight: 700; color: var(--g-text); white-space: nowrap; }
+    html:root:not(#zz) body .zb-top em { font-style: normal; color: var(--g-muted); font-weight: 600; }
+    html:root:not(#zz) body .zb-row small { display: block; font-size: 12px; color: var(--g-muted); margin-top: 5px; font-weight: 600; }
+    html:root:not(#zz) body .zb-bar { position: relative; height: 8px; border-radius: 99px; background: rgba(14, 116, 184, .10); overflow: hidden; margin-top: 7px; }
+    html:root:not(#zz) body .zb-bar.big { height: 10px; }
+    html:root:not(#zz) body .zb-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: linear-gradient(90deg, #38bdf8, #0284c7); transition: width .8s var(--z-ease); }
+    html:root:not(#zz) body .warn .zb-bar i { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+    html:root:not(#zz) body .over .zb-bar i { background: linear-gradient(90deg, #fb7185, #e5484d); }
+    html:root:not(#zz) body .zb-row.over small { color: #e5484d; }
+    html:root:not(#zz) body .zb-row.warn small { color: #b7791f; }
+    .zb-form { display: grid; gap: 8px; margin-top: 8px; }
+    .zb-in { display: grid; grid-template-columns: 36px 1fr 130px; gap: 10px; align-items: center; font-size: 14px; font-weight: 600; }
+    .zb-in .zi-tile { width: 36px !important; height: 36px !important; min-width: 36px !important; border-radius: 11px !important; }
+    .zb-in .zi-tile svg { width: 17px; height: 17px; }
+    .zb-in input { width: 100%; box-sizing: border-box; min-height: 44px; border-radius: 12px; border: 1.5px solid rgba(14, 165, 233, .25); background: #f3f8fc; padding: 0 12px; font: 700 15px var(--g-font); text-align: right; color: inherit; outline: none; }
+    html[data-theme="dark"] .zb-in input { background: rgba(255, 255, 255, .06); }
+    html:root:not(#zz) body .zb-hint { margin-top: 6px; font-size: 12.5px; font-weight: 700; padding: 7px 11px; border-radius: 11px; }
+    html:root:not(#zz) body .zb-hint[hidden] { display: none !important; }
+    html:root:not(#zz) body .zb-hint.ok { background: rgba(14, 165, 233, .08); color: #0369a1; }
+    html:root:not(#zz) body .zb-hint.warn { background: rgba(245, 158, 11, .12); color: #b45309; }
+    html:root:not(#zz) body .zb-hint.over { background: rgba(229, 72, 77, .10); color: #e5484d; }
+    /* tagihan & utang */
+    html:root:not(#zz) body .zf-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; border-radius: 18px; background: var(--g-glass); border: 1px solid var(--g-line); margin-bottom: 12px; }
+    html:root:not(#zz) body .zf-tabs button { border: 0; background: transparent; padding: 11px 8px; border-radius: 13px; font: 700 14px var(--g-font); color: var(--g-muted); cursor: pointer; }
+    html:root:not(#zz) body .zf-tabs button.on { background: var(--g-btn); color: #fff; box-shadow: 0 6px 14px rgba(2, 132, 199, .25); }
+    html:root:not(#zz) body .zf-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    html:root:not(#zz) body .zf-sum div { padding: 14px; border-radius: 20px; background: var(--g-glass); border: 1px solid var(--g-line); box-shadow: var(--g-shadow); }
+    html:root:not(#zz) body .zf-sum small { display: block; font-size: 12px; color: var(--g-muted); font-weight: 600; }
+    html:root:not(#zz) body .zf-sum b { display: block; font-size: 17px; color: var(--g-text); margin-top: 3px; }
+    html:root:not(#zz) body .zf-sum b.neg { color: #e5484d; } html:root:not(#zz) body .zf-sum b.pos { color: #12a150; }
+    html:root:not(#zz) body .zbill { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--g-line-2); }
+    html:root:not(#zz) body .zbill:last-of-type { border-bottom: 0; }
+    html:root:not(#zz) body .zbill .zi-tile { width: 44px !important; height: 44px !important; min-width: 44px !important; }
+    html:root:not(#zz) body .zbill strong { display: block; font-size: 15px; color: var(--g-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html:root:not(#zz) body .zbill small { display: block; font-size: 12.5px; color: var(--g-muted); }
+    html:root:not(#zz) body .zst { display: inline-block; margin-top: 5px; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: rgba(14, 116, 184, .08); color: var(--g-muted); }
+    html:root:not(#zz) body .zst.warn { background: rgba(245, 158, 11, .14); color: #b45309; }
+    html:root:not(#zz) body .zst.late { background: rgba(229, 72, 77, .12); color: #e5484d; }
+    html:root:not(#zz) body .zst.paid { background: rgba(18, 161, 80, .12); color: #12a150; }
+    html:root:not(#zz) body .zbill-act, html:root:not(#zz) body .zdebt-act { display: flex; gap: 6px; align-items: center; }
+    html:root:not(#zz) body .zbill-act button, html:root:not(#zz) body .zdebt-act button { border: 0; border-radius: 12px; min-height: 38px; padding: 0 14px; font: 700 13px var(--g-font); cursor: pointer; }
+    html:root:not(#zz) body button.pay { background: var(--g-btn); color: #fff; }
+    html:root:not(#zz) body button.ghost { background: rgba(14, 116, 184, .08); color: var(--g-text); }
+    html:root:not(#zz) body button.ghost.ic { width: 38px; padding: 0; display: grid; place-items: center; }
+    html:root:not(#zz) body button.ghost.ic svg { width: 16px; height: 16px; }
+    html:root:not(#zz) body .zdebt { padding: 14px 0; border-bottom: 1px solid var(--g-line-2); }
+    html:root:not(#zz) body .zdebt.done { opacity: .6; }
+    html:root:not(#zz) body .zdebt-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    html:root:not(#zz) body .zkind { font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 99px; }
+    html:root:not(#zz) body .zkind.piutang { background: rgba(18, 161, 80, .12); color: #12a150; }
+    html:root:not(#zz) body .zkind.hutang { background: rgba(229, 72, 77, .10); color: #e5484d; }
+    html:root:not(#zz) body .zdebt-top .zst { margin-top: 0; }
+    html:root:not(#zz) body .zdebt-main { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 8px; }
+    html:root:not(#zz) body .zdebt-main strong { font-size: 16px; color: var(--g-text); }
+    html:root:not(#zz) body .zdebt-main b { font-size: 16px; color: var(--g-text); white-space: nowrap; }
+    html:root:not(#zz) body .zdebt > small { display: block; font-size: 12.5px; color: var(--g-muted); margin-top: 2px; }
+    html:root:not(#zz) body .zdebt-act { margin-top: 10px; }
+    html:root:not(#zz) body .zempty > svg { width: 40px; height: 40px; color: var(--g-accent-2); display: block; margin: 0 auto 10px; }
+    html:root:not(#zz) body .zbill-dash {
+      width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 18px; gap: 12px; align-items: center; margin: 12px 0 0; padding: 12px 14px; text-align: left; cursor: pointer;
+      border-radius: 22px; background: var(--g-glass); border: 1px solid var(--g-line); box-shadow: var(--g-shadow); font-family: var(--g-font); color: var(--g-text);
+    }
+    html:root:not(#zz) body .zbill-dash .zi-tile { width: 44px !important; height: 44px !important; min-width: 44px !important; }
+    html:root:not(#zz) body .zbd-t small { display: block; font-size: 12px; color: var(--g-muted); font-weight: 600; }
+    html:root:not(#zz) body .zbd-t b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 14px; line-height: 1.35; overflow: hidden; }
+    html:root:not(#zz) body .zbd-badge { min-width: 22px; height: 22px; border-radius: 99px; background: #ef4444; color: #fff; font: 800 12px/22px var(--g-font); text-align: center; padding: 0 6px; }
+    html:root:not(#zz) body .zbd-chev { width: 18px; height: 18px; color: var(--g-muted-2); }
 
   </style>
 </head>
@@ -11226,7 +11364,7 @@
 
     <main>
       <header class="topbar">
-        <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+        <button class="mobile-menu" onclick="toggleMenu()" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <div class="page-title">
           <h2 id="pageHeading">Dashboard</h2>
           <p id="todayText">Kelola uang dengan tampilan rapi, modern, dan mudah digunakan.</p>
@@ -19933,34 +20071,625 @@
     })();
   </script>
 
+
   <script>
-    /* Kartu saldo: ringkasan masuk/keluar bulan ini */
+    /* ===== Face ID / sidik jari untuk membuka PIN (WebAuthn, sensor bawaan HP) ===== */
     (function () {
-      const ar = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-      function short(n) { n = Number(n || 0); if (n >= 1e9) return "Rp " + (n / 1e9).toFixed(1).replace(".", ",") + " M"; if (n >= 1e6) return "Rp " + (n / 1e6).toFixed(n >= 1e8 ? 0 : 1).replace(".", ",") + " jt"; if (n >= 1e3) return "Rp " + Math.round(n / 1e3) + " rb"; return "Rp " + n; }
-      function render() {
-        const card = document.querySelector(".balance-card"); if (!card || typeof transactions === "undefined") return;
-        let box = document.getElementById("zbcFlow");
-        if (!box) {
-          box = document.createElement("div"); box.id = "zbcFlow"; box.className = "zbc-flow";
-          box.innerHTML = `<div class="in"><i>${ar("M17 7 7 17M17 17H7V7")}</i><span><small>Masuk bulan ini</small><b></b></span></div><div class="out"><i>${ar("M7 17 17 7M7 7h10v10")}</i><span><small>Keluar bulan ini</small><b></b></span></div>`;
-          const actions = card.querySelector(".balance-actions"); actions ? actions.before(box) : card.appendChild(box);
-        }
-        const d = new Date(), ym = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
-        const m = transactions.filter(t => (t.date || "").startsWith(ym));
-        const inc = m.filter(t => t.type === "income").reduce((s, t) => s + Number(t.amount || 0), 0);
-        const out = m.filter(t => t.type === "expense").reduce((s, t) => s + Number(t.amount || 0), 0);
-        const hidden = /[•*]/.test(document.getElementById("totalBalance")?.textContent || "");
-        box.querySelector(".in b").textContent = hidden ? "Rp •••" : short(inc);
-        box.querySelector(".out b").textContent = hidden ? "Rp •••" : short(out);
+      const $ = id => document.getElementById(id);
+      const FACE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg>';
+      const isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
+      const NAME = isApple ? "Face ID" : "Sidik jari / Face unlock";
+      const key = () => "zakiy_faceid_" + ((typeof currentUserEmail !== "undefined" && currentUserEmail) || "x");
+      const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+      const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+      let supported = false;
+      const ready = (async () => {
+        try { supported = !!(window.PublicKeyCredential && window.isSecureContext && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) { supported = false; }
+        return supported;
+      })();
+      const saved = () => { try { return JSON.parse(localStorage.getItem(key())); } catch (e) { return null; } };
+
+      async function enable() {
+        await ready;
+        if (!supported) { showToast(NAME + " belum didukung di perangkat/browser ini."); return false; }
+        try {
+          const email = (typeof getStoredSupabaseSession === "function" && getStoredSupabaseSession()?.user?.email) || currentUserName || "user";
+          const cred = await navigator.credentials.create({ publicKey: {
+            challenge: rnd(32), rp: { name: "zakiy Money Management" },
+            user: { id: rnd(16), name: email, displayName: currentUserName || email },
+            pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+            authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "discouraged" },
+            timeout: 60000, attestation: "none"
+          } });
+          if (!cred) return false;
+          localStorage.setItem(key(), JSON.stringify({ id: b64(cred.rawId), at: Date.now() }));
+          showToast(NAME + " aktif. Lain kali buka aplikasi cukup pakai " + NAME + ".");
+          refreshUI(); return true;
+        } catch (e) { showToast("Aktivasi " + NAME + " dibatalkan."); return false; }
       }
-      const o1 = window.renderDashboard;
-      if (typeof o1 === "function") window.renderDashboard = function () { const r = o1.apply(this, arguments); try { render(); } catch (e) {} return r; };
-      const o2 = window.showPage;
-      window.showPage = function (id) { const r = o2.apply(this, arguments); if (id === "dashboard") setTimeout(render, 20); return r; };
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
+      function disable() { localStorage.removeItem(key()); refreshUI(); showToast(NAME + " dimatikan."); }
+
+      let busy = false;
+      async function unlock(silent) {
+        const s = saved(); if (!s || busy) return;
+        await ready; if (!supported) return;
+        busy = true;
+        try {
+          const ok = await navigator.credentials.get({ publicKey: {
+            challenge: rnd(32), allowCredentials: [{ type: "public-key", id: unb64(s.id), transports: ["internal"] }],
+            userVerification: "required", timeout: 60000
+          } });
+          if (!ok) throw new Error("batal");
+          rememberPinUnlocked(currentUserEmail);
+          const inp = $("pinGateInput"); if (inp) inp.value = "";
+          $("pinGateScreen")?.classList.remove("show");
+          await loadData();
+          showPage("dashboard");
+          showToast("Berhasil masuk dengan " + NAME + ".");
+        } catch (e) {
+          if (!silent) showToast(NAME + " gagal. Masukkan PIN ya.");
+        } finally { busy = false; }
+      }
+      window.zFaceUnlock = unlock;
+
+      /* ---------- Tombol di halaman PIN ---------- */
+      function padButton() {
+        const pad = $("zPad"); if (!pad) return;
+        const slot = pad.querySelector('[data-k="clear"], [data-k="face"]'); if (!slot) return;
+        const on = supported && !!saved();
+        if (on) { slot.dataset.k = "face"; slot.className = "zface"; slot.innerHTML = FACE; slot.setAttribute("aria-label", "Masuk dengan " + NAME); }
+        else { slot.dataset.k = "clear"; slot.className = "ghost"; slot.textContent = "Hapus"; slot.removeAttribute("aria-label"); }
+        let hint = $("zFaceHint");
+        if (!hint) { hint = document.createElement("button"); hint.type = "button"; hint.id = "zFaceHint"; hint.className = "zface-hint"; pad.after(hint); }
+        hint.hidden = !on;
+        hint.innerHTML = FACE + "<span>Masuk dengan " + NAME + "</span>";
+        hint.onclick = () => unlock(false);
+      }
+      document.addEventListener("click", e => {
+        const b = e.target.closest('#zPad [data-k="face"]');
+        if (b) { e.stopImmediatePropagation(); e.preventDefault(); unlock(false); }
+      }, true);
+      // tawarkan otomatis saat layar PIN muncul
+      new MutationObserver(() => {
+        const scr = $("pinGateScreen");
+        const showing = scr?.classList.contains("show");
+        if (showing && !scr.dataset.zface) { scr.dataset.zface = "1"; ready.then(() => { padButton(); if (saved()) setTimeout(() => unlock(true), 350); }); }
+        if (!showing && scr) delete scr.dataset.zface;
+      }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["class"] });
+
+      /* ---------- Pengaturan di Profil → Keamanan ---------- */
+      function settingsRow() {
+        const set = $("zSet"); if (!set) return;
+        let row = $("zFaceRow");
+        const pinRow = [...set.querySelectorAll(".zrow")].find(r => r.querySelector("#pinStatusBadge"));
+        if (!pinRow) return;
+        if (!row) {
+          row = document.createElement("div"); row.className = "zrow"; row.id = "zFaceRow";
+          pinRow.after(row);
+        }
+        const on = !!saved();
+        row.innerHTML = `<label class="zrow-head zface-row"><span class="zi-tile" data-tone="indigo">${FACE}</span><span class="zrow-t"><b>${NAME}</b><small>${!supported ? "Tidak didukung di perangkat ini" : on ? "Aktif untuk buka aplikasi" : "Buka aplikasi tanpa ketik PIN"}</small></span><span class="zsw zsw-inline"><input type="checkbox" ${on ? "checked" : ""} ${supported ? "" : "disabled"}/><i></i></span></label>`;
+        row.querySelector("input").onchange = async e => {
+          const user = await getOne("users", currentUserEmail);
+          if (e.target.checked) {
+            if (!user?.pinEnabled) { e.target.checked = false; showToast("Aktifkan PIN masuk dulu, baru " + NAME + "."); return; }
+            const ok = await enable(); if (!ok) e.target.checked = false;
+          } else disable();
+          settingsRow();
+        };
+      }
+      function refreshUI() { padButton(); settingsRow(); }
+      const o = window.showPage;
+      window.showPage = function (id) { const r = o.apply(this, arguments); if (id === "settings") ready.then(() => setTimeout(settingsRow, 60)); return r; };
+      ready.then(refreshUI);
     })();
   </script>
 
+  <script>
+    /* ===== FITUR BARU: edit transaksi, transfer, anggaran, tagihan rutin, utang-piutang ===== */
+    (function () {
+      const $ = id => document.getElementById(id);
+      const esc = v => (typeof escapeHTML === "function" ? escapeHTML(String(v ?? "")) : String(v ?? ""));
+      const iso = d => { const z = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); };
+      const today = () => iso(new Date());
+      const ymNow = () => today().slice(0, 7);
+      const num = v => parseFormattedNumber(v);
+      const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      const ICON = {
+        swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>',
+        bill: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>',
+        hand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/></svg>',
+        pie: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12c.55 0 1-.45.95-1A10 10 0 0 0 13 2.05c-.55-.05-1 .4-1 .95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>'
+      };
+
+      /* ---------- Data tambahan disimpan di data user (ikut sinkron) ---------- */
+      const UD = { budgets: {}, bills: [], debts: [] };
+      window.zUD = UD;
+      async function udLoad() {
+        try {
+          const u = currentUserEmail ? await getOne("users", currentUserEmail) : null;
+          UD.budgets = (u && u.budgets) || {};
+          UD.bills = Array.isArray(u?.bills) ? u.bills : [];
+          UD.debts = Array.isArray(u?.debts) ? u.debts : [];
+        } catch (e) {}
+      }
+      async function udSave() {
+        try {
+          const u = await getOne("users", currentUserEmail);
+          if (!u) return;
+          u.budgets = UD.budgets; u.bills = UD.bills; u.debts = UD.debts; u.updatedAt = new Date().toISOString();
+          await putData("users", u);
+        } catch (e) { console.warn("Gagal simpan", e); }
+      }
+
+      /* ---------- Sheet (form melayang dari bawah) ---------- */
+      function sheet(html, mount) {
+        const d = document.createElement("div");
+        d.className = "zdlg";
+        d.innerHTML = `<div class="zdlg-card zf">${html}</div>`;
+        document.body.appendChild(d);
+        const close = () => { d.classList.remove("show"); setTimeout(() => d.remove(), 350); };
+        d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) close(); });
+        d.querySelectorAll("input[data-money]").forEach(i => i.addEventListener("input", () => { i.value = formatNumberDots(i.value); }));
+        mount && mount(d, close);
+        requestAnimationFrame(() => d.classList.add("show"));
+        return d;
+      }
+      const accOptions = sel => accounts.map(a => `<option value="${a.id}" ${String(a.id) === String(sel) ? "selected" : ""}>${esc(a.name)} • ${money(a.balance)}</option>`).join("");
+      const catOptions = (type, sel) => {
+        const list = getCategoryList(type); if (sel && !list.includes(sel)) list.unshift(sel);
+        return list.map(c => `<option ${c === sel ? "selected" : ""}>${esc(c)}</option>`).join("");
+      };
+      const findAcc = id => accounts.find(a => String(a.id) === String(id));
+
+      /* ---------- Efek transaksi ke saldo akun ---------- */
+      function effect(tx, sign, touched) {
+        const adj = (id, v) => { const a = findAcc(id); if (!a) return; a.balance = Number(a.balance || 0) + v; touched.add(a); };
+        const amt = Number(tx.amount || 0);
+        if (tx.type === "transfer") { adj(tx.accountId, -amt * sign); adj(tx.toAccountId, amt * sign); }
+        else adj(tx.accountId, (tx.type === "income" ? amt : -amt) * sign);
+      }
+      async function commit(touched) { for (const a of touched) await putData("accounts", a); }
+
+      /* =========================================================
+         1. EDIT TRANSAKSI
+         ========================================================= */
+      window.zEditTx = function (id) {
+        const tx = transactions.find(t => String(t.id) === String(id));
+        if (!tx) return;
+        if (tx.type === "transfer") return openTransfer(tx);
+        let type = tx.type;
+        sheet(`
+          <h3>Edit transaksi</h3><p>Saldo akun akan disesuaikan otomatis.</p>
+          <div class="zf-seg"><button type="button" data-t="income" class="${type === "income" ? "on in" : ""}">Pemasukan</button><button type="button" data-t="expense" class="${type === "expense" ? "on out" : ""}">Pengeluaran</button></div>
+          <label class="zf-l">Nominal</label><input class="zf-in big" data-money inputmode="numeric" id="zeAmt" value="${formatNumberDots(tx.amount)}"/>
+          <div class="zf-two"><div><label class="zf-l">Kategori</label><select class="zf-in" id="zeCat">${catOptions(type, tx.category)}</select></div>
+          <div><label class="zf-l">Tanggal</label><input class="zf-in" type="date" id="zeDate" value="${tx.date || today()}"/></div></div>
+          <label class="zf-l">Akun</label><select class="zf-in" id="zeAcc">${accOptions(tx.accountId)}</select>
+          <label class="zf-l">Catatan</label><input class="zf-in" id="zeNote" value="${esc(tx.note || "")}" placeholder="Opsional"/>
+          <div class="zdlg-err" id="zeErr"></div>
+          <div class="zf-actions"><button type="button" class="zf-del" id="zeDel">${zsvg("trash")}</button><button type="button" class="no" data-close>Batal</button><button type="button" class="yes" id="zeSave">Simpan</button></div>`,
+          (d, close) => {
+            d.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
+              type = b.dataset.t;
+              d.querySelectorAll("[data-t]").forEach(x => x.className = x === b ? "on " + (type === "income" ? "in" : "out") : "");
+              d.querySelector("#zeCat").innerHTML = catOptions(type, getCategoryList(type).includes(d.querySelector("#zeCat").value) ? d.querySelector("#zeCat").value : "");
+            });
+            d.querySelector("#zeDel").onclick = () => { close(); confirmDeleteTransaction(tx.id); };
+            d.querySelector("#zeSave").onclick = async () => {
+              const amount = num(d.querySelector("#zeAmt").value);
+              if (amount <= 0) { d.querySelector("#zeErr").textContent = "Nominal harus lebih dari 0."; return; }
+              const acc = findAcc(d.querySelector("#zeAcc").value);
+              if (!acc) { d.querySelector("#zeErr").textContent = "Pilih akun."; return; }
+              const touched = new Set();
+              effect(tx, -1, touched);
+              const updated = { ...tx, type, amount, category: d.querySelector("#zeCat").value, accountId: acc.id, accountName: acc.name, date: d.querySelector("#zeDate").value || tx.date, note: d.querySelector("#zeNote").value.trim(), updatedAt: new Date().toISOString() };
+              effect(updated, 1, touched);
+              await commit(touched);
+              await putData("transactions", updated);
+              close(); await loadData(); showToast("Transaksi berhasil diubah.");
+            };
+          });
+      };
+
+      /* hapus transfer: kembalikan saldo kedua akun */
+      const origDel = window.confirmDeleteTransaction;
+      window.confirmDeleteTransaction = async function (id) {
+        const tx = transactions.find(t => String(t.id) === String(id));
+        if (!tx || tx.type !== "transfer") return origDel.apply(this, arguments);
+        const ok = await zAsk({ input: false, danger: true, ok: "Hapus", title: "Hapus transfer?", text: `Saldo ${tx.accountName} dan ${tx.toAccountName} akan dikembalikan.` });
+        if (!ok) return;
+        const touched = new Set(); effect(tx, -1, touched); await commit(touched);
+        await deleteData("transactions", tx.id); await loadData(); showToast("Transfer dihapus.");
+      };
+
+      /* =========================================================
+         2. TRANSFER ANTAR AKUN
+         ========================================================= */
+      function openTransfer(existing) {
+        if (accounts.length < 2) { showToast("Butuh minimal 2 akun untuk transfer."); showPage("accounts"); return; }
+        const ex = existing || null;
+        const from = ex ? ex.accountId : accounts[0].id, to = ex ? ex.toAccountId : accounts[1].id;
+        sheet(`
+          <h3>${ex ? "Edit transfer" : "Transfer antar akun"}</h3><p>Pindah uang antar akunmu. Tidak dihitung sebagai pemasukan/pengeluaran.</p>
+          <label class="zf-l">Dari akun</label><select class="zf-in" id="ztFrom">${accOptions(from)}</select>
+          <button type="button" class="zf-flip" id="ztFlip" aria-label="Tukar">${ICON.swap}</button>
+          <label class="zf-l" style="margin-top:0">Ke akun</label><select class="zf-in" id="ztTo">${accOptions(to)}</select>
+          <label class="zf-l">Nominal</label><input class="zf-in big" data-money inputmode="numeric" id="ztAmt" placeholder="Contoh: 500.000" value="${ex ? formatNumberDots(ex.amount) : ""}"/>
+          <div class="zchips" id="ztChips"><button type="button" data-v="50000">50rb</button><button type="button" data-v="100000">100rb</button><button type="button" data-v="500000">500rb</button><button type="button" data-v="all">Semua saldo</button></div>
+          <div class="zf-two">${ex ? "" : `<div><label class="zf-l">Biaya admin</label><input class="zf-in" data-money inputmode="numeric" id="ztFee" placeholder="0"/></div>`}
+          <div ${ex ? 'style="grid-column:1/-1"' : ""}><label class="zf-l">Tanggal</label><input class="zf-in" type="date" id="ztDate" value="${ex ? ex.date : today()}"/></div></div>
+          <label class="zf-l">Catatan</label><input class="zf-in" id="ztNote" placeholder="Opsional, misal: isi saldo jajan" value="${ex ? esc(ex.note || "") : ""}"/>
+          <div class="zdlg-err" id="ztErr"></div>
+          <div class="zf-actions">${ex ? `<button type="button" class="zf-del" id="ztDel">${zsvg("trash")}</button>` : ""}<button type="button" class="no" data-close>Batal</button><button type="button" class="yes" id="ztSave">${ex ? "Simpan" : "Transfer"}</button></div>`,
+          (d, close) => {
+            const f = d.querySelector("#ztFrom"), t = d.querySelector("#ztTo"), a = d.querySelector("#ztAmt"), err = d.querySelector("#ztErr");
+            d.querySelector("#ztFlip").onclick = () => { const v = f.value; f.value = t.value; t.value = v; };
+            d.querySelectorAll("#ztChips button").forEach(b => b.onclick = () => { a.value = formatNumberDots(b.dataset.v === "all" ? Math.max(0, Number(findAcc(f.value)?.balance || 0)) : b.dataset.v); });
+            if (ex) d.querySelector("#ztDel").onclick = () => { close(); confirmDeleteTransaction(ex.id); };
+            d.querySelector("#ztSave").onclick = async () => {
+              const src = findAcc(f.value), dst = findAcc(t.value), amount = num(a.value), fee = ex ? 0 : num(d.querySelector("#ztFee").value);
+              if (!src || !dst) { err.textContent = "Pilih akun asal dan tujuan."; return; }
+              if (String(src.id) === String(dst.id)) { err.textContent = "Akun asal dan tujuan harus berbeda."; return; }
+              if (amount <= 0) { err.textContent = "Isi nominal transfer."; return; }
+              const touched = new Set();
+              if (ex) effect(ex, -1, touched);
+              const avail = Number(src.balance || 0);
+              if (amount + fee > avail && !(await zAsk({ input: false, danger: true, ok: "Tetap transfer", title: "Saldo tidak cukup", text: `Saldo ${src.name} ${money(avail)}. Saldo akan jadi minus. Lanjutkan?` }))) { if (ex) effect(ex, 1, new Set()); return; }
+              const rec = { ...(ex || {}), userEmail: currentUserEmail, type: "transfer", amount, category: "Transfer", accountId: src.id, accountName: src.name, toAccountId: dst.id, toAccountName: dst.name, date: d.querySelector("#ztDate").value || today(), note: d.querySelector("#ztNote").value.trim(), createdAt: ex?.createdAt || new Date().toISOString() };
+              effect(rec, 1, touched);
+              await commit(touched);
+              if (ex) await putData("transactions", rec); else await addData("transactions", rec);
+              if (fee > 0) {
+                src.balance = Number(src.balance || 0) - fee; await putData("accounts", src);
+                await addData("transactions", { userEmail: currentUserEmail, type: "expense", amount: fee, category: "Biaya Admin", accountId: src.id, accountName: src.name, date: rec.date, note: "Biaya transfer ke " + dst.name, createdAt: new Date().toISOString() });
+              }
+              close(); await loadData(); showToast(ex ? "Transfer diperbarui." : `Transfer ${money(amount)} ke ${dst.name} berhasil.`);
+            };
+          });
+      }
+      window.zOpenTransfer = () => openTransfer(null);
+
+      /* =========================================================
+         TAMPILAN TRANSAKSI (riwayat & terbaru) + ketuk untuk edit
+         ========================================================= */
+      const sum = (arr, type) => arr.filter(t => t.type === type).reduce((s, t) => s + Number(t.amount || 0), 0);
+      function rowHTML(i, withDel) {
+        const isT = i.type === "transfer", isIn = i.type === "income";
+        const [k, tone] = isT ? [null, "sky"] : zCatIcon(i.type, i.category);
+        const icon = isT ? ICON.swap : zsvg(k);
+        const sub = isT ? `${esc(i.accountName)} → ${esc(i.toAccountName)}${i.note ? " • " + esc(i.note) : ""}` : `${esc(i.note || (isIn ? "Pemasukan" : "Pengeluaran"))} • ${esc(i.accountName || "-")}`;
+        return `<div class="zhist-row zrow-tap" role="button" tabindex="0" data-tx="${i.id}" style="${withDel ? "" : "grid-template-columns:44px minmax(0,1fr) auto"}">
+          <div class="item-icon zi-tile ${isT ? "" : isIn ? "zi-in" : "zi-out"}" data-tone="${tone}">${icon}</div>
+          <div style="min-width:0"><strong>${isT ? "Transfer" : esc(i.category)}</strong><small>${sub}</small></div>
+          <div class="zamt ${isT ? "tr" : isIn ? "in" : "out"}">${isT ? "" : isIn ? "+ " : "− "}${money(i.amount)}</div>
+          ${withDel ? `<button type="button" class="zdel" aria-label="Hapus" data-del="${i.id}">${zsvg("trash")}</button>` : ""}</div>`;
+      }
+      document.addEventListener("click", e => {
+        const del = e.target.closest("[data-del]");
+        if (del) { e.stopPropagation(); const t = transactions.find(x => String(x.id) === del.dataset.del); if (t) confirmDeleteTransaction(t.id); return; }
+        const row = e.target.closest(".zrow-tap[data-tx]");
+        if (row) zEditTx(row.dataset.tx);
+      });
+      const prevRH = window.renderHistory;
+      window.renderHistory = function () {
+        if (!$("zHistList")) prevRH();
+        const target = $("zHistList"); if (!target) return;
+        const q = ($("historySearch")?.value || "").toLowerCase(), type = $("historyType")?.value || "all";
+        document.querySelectorAll("#zHistFilter button").forEach(b => b.classList.toggle("on", b.dataset.v === type));
+        let data = [...transactions];
+        if (type !== "all") data = data.filter(i => i.type === type);
+        if (q) data = data.filter(i => `${i.category} ${i.accountName} ${i.toAccountName || ""} ${i.note} ${i.date}`.toLowerCase().includes(q));
+        data.sort((a, b) => String(b.date).localeCompare(String(a.date)) || (Number(b.id) || 0) - (Number(a.id) || 0));
+        const inc = sum(data, "income"), exp = sum(data, "expense");
+        $("zHistSum").innerHTML = `<div><small>Jumlah transaksi</small><b>${data.length}</b></div><div><small>Masuk</small><b style="color:#12a150">${money(inc)}</b></div><div><small>Keluar</small><b style="color:#e5484d">${money(exp)}</b></div>`;
+        if (!data.length) { target.innerHTML = `<div class="zempty">${zsvg("search")}Belum ada transaksi yang cocok.</div>`; return; }
+        const t0 = today(), y = new Date(); y.setDate(y.getDate() - 1); const yd = iso(y);
+        const groups = {}; data.forEach(i => (groups[i.date] = groups[i.date] || []).push(i));
+        target.innerHTML = `<div class="zhint">Ketuk transaksi untuk mengubah</div>` + Object.keys(groups).map(d => {
+          const items = groups[d], net = sum(items, "income") - sum(items, "expense");
+          return `<div class="zhist-day">${esc(d === t0 ? "Hari ini" : d === yd ? "Kemarin" : formatDate(d))}<span>${net >= 0 ? "+" : "−"} ${money(Math.abs(net))}</span></div>` + items.map(i => rowHTML(i, true)).join("");
+        }).join("");
+      };
+      const filter = () => { const f = $("zHistFilter"); if (f && !f.querySelector('[data-v="transfer"]')) { const b = document.createElement("button"); b.type = "button"; b.dataset.v = "transfer"; b.textContent = "Transfer"; b.onclick = () => { const s = $("historyType"); if (![...s.options].some(o => o.value === "transfer")) s.add(new Option("Transfer", "transfer")); s.value = "transfer"; renderHistory(); }; f.appendChild(b); } };
+      window.renderRecentTransactions = function () {
+        const target = $("recentTransactions"); if (!target) return;
+        const latest = transactions.slice(0, 5);
+        if (!latest.length) { target.innerHTML = `<div class="empty">Belum ada transaksi. Ketuk <b>Catat Transaksi</b> untuk mulai mencatat.</div>`; return; }
+        target.innerHTML = latest.map(i => rowHTML(i, false)).join("");
+      };
+
+      /* E-Statement & CSV: label transfer benar */
+      const prevGen = window.generateStatement;
+      window.generateStatement = function () {
+        const r = prevGen.apply(this, arguments);
+        const list = document.querySelector("#statementOutput .zst-list");
+        if (list) {
+          const data = filterStatementTransactions().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+          if (data.length) list.innerHTML = data.map(i => rowHTML(i, false)).join("");
+        }
+        document.querySelectorAll("#statementOutput .zst-print tbody tr").forEach(tr => {
+          const td = tr.children[1]; if (td && td.textContent === "Pengeluaran" && tr.children[2]?.textContent === "Transfer") td.textContent = "Transfer";
+        });
+        return r;
+      };
+
+      /* =========================================================
+         3. ANGGARAN PER KATEGORI
+         ========================================================= */
+      function monthExpenseByCat(y, m) {
+        const key = y + "-" + String(m + 1).padStart(2, "0"); const map = {};
+        transactions.filter(t => t.type === "expense" && (t.date || "").startsWith(key)).forEach(t => { map[t.category] = (map[t.category] || 0) + Number(t.amount || 0); });
+        return map;
+      }
+      function budgetCardHTML(y, m) {
+        const spent = monthExpenseByCat(y, m), cats = Object.keys(UD.budgets).filter(c => Number(UD.budgets[c]) > 0);
+        const head = `<div class="split"><h3 class="card-title">Anggaran ${BULAN[m]}</h3><button type="button" class="zf-link" onclick="zOpenBudget()">${cats.length ? "Atur" : "Buat anggaran"}</button></div>`;
+        if (!cats.length) return head + `<div class="zempty" style="padding:18px 10px">${ICON.pie}Tentukan batas belanja per kategori, misalnya Makanan Rp1,5 jt/bulan. Kamu akan diingatkan kalau hampir habis.</div>`;
+        let tl = 0, ts = 0;
+        const rows = cats.map(c => {
+          const lim = Number(UD.budgets[c]), s = spent[c] || 0, p = s / lim; tl += lim; ts += s;
+          const [k, tone] = zCatIcon("expense", c); const st = p >= 1 ? "over" : p >= .8 ? "warn" : "ok";
+          return `<div class="zb-row ${st}"><div class="zi-tile" data-tone="${tone}">${zsvg(k)}</div><div class="zb-mid"><div class="zb-top"><strong>${esc(c)}</strong><span>${money(s)} <em>/ ${money(lim)}</em></span></div>
+            <div class="zb-bar"><i style="width:${Math.min(100, p * 100).toFixed(1)}%"></i></div>
+            <small>${p >= 1 ? `Lewat ${money(s - lim)}` : `Sisa ${money(lim - s)}`} • ${Math.round(p * 100)}%</small></div></div>`;
+        }).join("");
+        const tp = ts / tl;
+        return head + `<div class="zb-total ${tp >= 1 ? "over" : tp >= .8 ? "warn" : "ok"}"><div><small>Total terpakai</small><b>${money(ts)}</b></div><div style="text-align:right"><small>dari anggaran</small><b>${money(tl)}</b></div><div class="zb-bar big"><i style="width:${Math.min(100, tp * 100).toFixed(1)}%"></i></div></div>` + rows;
+      }
+      function renderBudgetCard() {
+        const rep = $("reports"); if (!rep) return;
+        let card = $("zBudgetCard");
+        if (!card) { card = document.createElement("div"); card.className = "card"; card.id = "zBudgetCard"; const anchor = $("zMonthBar"); if (anchor) anchor.after(card); else rep.prepend(card); }
+        const zr = window.zRM || { y: new Date().getFullYear(), m: new Date().getMonth() };
+        card.innerHTML = budgetCardHTML(zr.y, zr.m);
+      }
+      window.zOpenBudget = function () {
+        const cats = getCategoryList("expense");
+        sheet(`<h3>Anggaran bulanan</h3><p>Isi batas per kategori. Kosongkan kalau tidak perlu.</p>
+          <div class="zb-form">${cats.map(c => { const [k, tone] = zCatIcon("expense", c); return `<label class="zb-in"><span class="zi-tile" data-tone="${tone}">${zsvg(k)}</span><span>${esc(c)}</span><input data-money inputmode="numeric" data-cat="${esc(c)}" placeholder="0" value="${UD.budgets[c] ? formatNumberDots(UD.budgets[c]) : ""}"/></label>`; }).join("")}</div>
+          <div class="zf-actions"><button type="button" class="no" data-close>Batal</button><button type="button" class="yes" id="zbSave">Simpan anggaran</button></div>`,
+          (d, close) => {
+            d.querySelector("#zbSave").onclick = async () => {
+              const b = {}; d.querySelectorAll("input[data-cat]").forEach(i => { const v = num(i.value); if (v > 0) b[i.dataset.cat] = v; });
+              UD.budgets = b; close(); renderBudgetCard(); budgetHint(); await udSave(); showToast("Anggaran disimpan."); checkAlerts();
+            };
+          });
+      };
+      function budgetHint() {
+        const cat = $("txCategory"), type = $("txType")?.value; if (!cat) return;
+        let h = $("zBudgetHint");
+        if (!h) { h = document.createElement("div"); h.id = "zBudgetHint"; h.className = "zb-hint"; cat.closest("label").appendChild(h); }
+        const lim = Number(UD.budgets[cat.value] || 0);
+        if (type !== "expense" || !lim) { h.hidden = true; return; }
+        const d = new Date(), s = monthExpenseByCat(d.getFullYear(), d.getMonth())[cat.value] || 0, left = lim - s;
+        h.hidden = false; h.className = "zb-hint " + (left < 0 ? "over" : left < lim * .2 ? "warn" : "ok");
+        h.textContent = left >= 0 ? `Sisa anggaran ${cat.value} bulan ini: ${money(left)}` : `Anggaran ${cat.value} sudah lewat ${money(-left)}`;
+      }
+      document.addEventListener("change", e => { if (e.target.id === "txCategory" || e.target.id === "txType") setTimeout(budgetHint, 30); });
+
+      /* =========================================================
+         4 & 5. TAGIHAN RUTIN + UTANG-PIUTANG
+         ========================================================= */
+      let billTab = "bills";
+      function billStatus(b) {
+        const now = new Date(), ym = ymNow();
+        if (b.lastPaid === ym) return { cls: "paid", text: "Lunas bulan ini", days: 99 };
+        const dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        const due = new Date(now.getFullYear(), now.getMonth(), Math.min(Number(b.dueDay), dim));
+        const days = Math.round((due - new Date(today() + "T00:00:00")) / 86400000);
+        if (days < 0) return { cls: "late", text: `Telat ${-days} hari`, days };
+        if (days === 0) return { cls: "warn", text: "Jatuh tempo hari ini", days };
+        if (days <= 3) return { cls: "warn", text: `${days} hari lagi`, days };
+        return { cls: "", text: `Tgl ${b.dueDay} • ${days} hari lagi`, days };
+      }
+      function ensureBillsSection() {
+        if ($("bills")) return;
+        const sec = document.createElement("section"); sec.id = "bills"; sec.className = "section";
+        sec.innerHTML = `<div class="zf-tabs" id="zBillTabs"><button type="button" data-tab="bills">Tagihan Rutin</button><button type="button" data-tab="debts">Utang & Piutang</button></div><div id="zBillBody"></div>`;
+        document.querySelector("main").appendChild(sec);
+        sec.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { billTab = b.dataset.tab; renderBills(); });
+        try { pageTitles.bills = "Tagihan & Utang"; } catch (e) {}
+        const nav = $("nav");
+        if (nav && !nav.querySelector('[data-page="bills"]')) {
+          const b = document.createElement("button"); b.dataset.page = "bills";
+          b.innerHTML = `<span class="nav-icon">${ICON.bill}</span><span>Tagihan & Utang</span>`;
+          b.onclick = () => showPage("bills");
+          (nav.querySelector('[data-page="gold"]') || nav.querySelector('[data-page="reports"]'))?.after(b);
+        }
+      }
+      function renderBills() {
+        ensureBillsSection();
+        document.querySelectorAll("#zBillTabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === billTab));
+        const body = $("zBillBody"); if (!body) return;
+        if (billTab === "bills") {
+          const unpaid = UD.bills.filter(b => billStatus(b).cls !== "paid");
+          const total = UD.bills.reduce((s, b) => s + Number(b.amount || 0), 0), left = unpaid.reduce((s, b) => s + Number(b.amount || 0), 0);
+          const list = [...UD.bills].sort((a, b) => billStatus(a).days - billStatus(b).days);
+          body.innerHTML = `<div class="zf-sum"><div><small>Tagihan per bulan</small><b>${money(total)}</b></div><div><small>Belum dibayar bulan ini</small><b class="${left ? "neg" : "pos"}">${money(left)}</b></div></div>
+            <div class="card">${list.length ? list.map(b => { const st = billStatus(b), [k, tone] = zCatIcon("expense", b.category || "Tagihan");
+              return `<div class="zbill ${st.cls}"><div class="zi-tile" data-tone="${tone}">${zsvg(k)}</div><div class="zbill-mid"><strong>${esc(b.name)}</strong><small>${money(b.amount)} • ${esc(b.category || "Tagihan")}</small><span class="zst ${st.cls}">${st.text}</span></div>
+                <div class="zbill-act">${st.cls === "paid" ? `<button type="button" class="ghost" data-undo="${b.id}">Batal lunas</button>` : `<button type="button" class="pay" data-pay="${b.id}">Bayar</button>`}<button type="button" class="ghost ic" data-editbill="${b.id}" aria-label="Edit">${zsvg("pencil")}</button></div></div>`; }).join("")
+              : `<div class="zempty">${ICON.bill}Belum ada tagihan. Tambahkan tagihan rutin seperti listrik, internet, kos, cicilan, atau langganan.</div>`}
+              <button type="button" class="zf-add" onclick="zOpenBill()">${zsvg("plus")} Tambah tagihan</button></div>`;
+          body.querySelectorAll("[data-pay]").forEach(b => b.onclick = () => payBill(b.dataset.pay));
+          body.querySelectorAll("[data-editbill]").forEach(b => b.onclick = () => zOpenBill(b.dataset.editbill));
+          body.querySelectorAll("[data-undo]").forEach(b => b.onclick = async () => { const x = UD.bills.find(i => String(i.id) === b.dataset.undo); if (x) { x.lastPaid = ""; renderBills(); await udSave(); showToast("Status lunas dibatalkan (transaksi tetap tersimpan)."); } });
+        } else {
+          const left = d => Math.max(0, Number(d.amount || 0) - Number(d.paid || 0));
+          const hut = UD.debts.filter(d => d.kind === "hutang" && !d.done).reduce((s, d) => s + left(d), 0);
+          const piu = UD.debts.filter(d => d.kind === "piutang" && !d.done).reduce((s, d) => s + left(d), 0);
+          const list = [...UD.debts].sort((a, b) => (a.done - b.done) || String(a.dueDate || "9").localeCompare(String(b.dueDate || "9")));
+          body.innerHTML = `<div class="zf-sum"><div><small>Utang saya</small><b class="neg">${money(hut)}</b></div><div><small>Piutang (orang ke saya)</small><b class="pos">${money(piu)}</b></div></div>
+            <div class="card">${list.length ? list.map(d => {
+              const l = left(d), p = Math.min(100, (Number(d.paid || 0) / Number(d.amount || 1)) * 100);
+              let due = ""; if (d.dueDate && !d.done) { const days = Math.round((new Date(d.dueDate + "T00:00:00") - new Date(today() + "T00:00:00")) / 86400000); due = days < 0 ? `<span class="zst late">Telat ${-days} hari</span>` : days <= 3 ? `<span class="zst warn">${days ? days + " hari lagi" : "Hari ini"}</span>` : `<span class="zst">Jatuh tempo ${esc(formatDate(d.dueDate))}</span>`; }
+              return `<div class="zdebt ${d.done ? "done" : ""}"><div class="zdebt-top"><span class="zkind ${d.kind}">${d.kind === "hutang" ? "Saya berutang" : "Berutang ke saya"}</span>${d.done ? '<span class="zst paid">Lunas</span>' : due}</div>
+                <div class="zdebt-main"><strong>${esc(d.name)}</strong><b>${money(l)}</b></div>
+                <small>${d.done ? "Sudah lunas" : `Dibayar ${money(d.paid || 0)} dari ${money(d.amount)}`}${d.note ? " • " + esc(d.note) : ""}</small>
+                <div class="zb-bar"><i style="width:${d.done ? 100 : p}%"></i></div>
+                <div class="zdebt-act">${d.done ? "" : `<button type="button" class="pay" data-dpay="${d.id}">Catat pembayaran</button><button type="button" class="ghost" data-dlunas="${d.id}">Lunas</button>`}<button type="button" class="ghost ic" data-dedit="${d.id}" aria-label="Edit">${zsvg("pencil")}</button></div></div>`;
+            }).join("") : `<div class="zempty">${ICON.hand}Catat siapa yang berutang ke kamu dan utangmu ke orang lain, lengkap dengan jatuh temponya.</div>`}
+              <button type="button" class="zf-add" onclick="zOpenDebt()">${zsvg("plus")} Tambah catatan</button></div>`;
+          body.querySelectorAll("[data-dpay]").forEach(b => b.onclick = () => payDebt(b.dataset.dpay));
+          body.querySelectorAll("[data-dlunas]").forEach(b => b.onclick = async () => { const d = UD.debts.find(x => String(x.id) === b.dataset.dlunas); if (!d) return; d.paid = d.amount; d.done = true; renderBills(); await udSave(); showToast("Ditandai lunas 🎉"); });
+          body.querySelectorAll("[data-dedit]").forEach(b => b.onclick = () => zOpenDebt(b.dataset.dedit));
+        }
+        renderDashCard();
+      }
+      window.zOpenBill = function (id) {
+        const b = UD.bills.find(x => String(x.id) === String(id)) || null;
+        sheet(`<h3>${b ? "Edit tagihan" : "Tambah tagihan rutin"}</h3><p>Tagihan yang dibayar tiap bulan.</p>
+          <label class="zf-l">Nama tagihan</label><input class="zf-in" id="zbN" placeholder="Contoh: Listrik PLN, Netflix, Kos" value="${b ? esc(b.name) : ""}"/>
+          <div class="zf-two"><div><label class="zf-l">Nominal</label><input class="zf-in" data-money inputmode="numeric" id="zbA" placeholder="0" value="${b ? formatNumberDots(b.amount) : ""}"/></div>
+          <div><label class="zf-l">Jatuh tempo tgl</label><select class="zf-in" id="zbD">${Array.from({ length: 31 }, (_, i) => `<option ${(b ? Number(b.dueDay) : 1) === i + 1 ? "selected" : ""}>${i + 1}</option>`).join("")}</select></div></div>
+          <div class="zf-two"><div><label class="zf-l">Kategori</label><select class="zf-in" id="zbC">${catOptions("expense", b ? b.category : (getCategoryList("expense").find(c => /tagihan/i.test(c)) || ""))}</select></div>
+          <div><label class="zf-l">Bayar dari akun</label><select class="zf-in" id="zbAc">${accOptions(b ? b.accountId : accounts[0]?.id)}</select></div></div>
+          <div class="zdlg-err" id="zbE"></div>
+          <div class="zf-actions">${b ? `<button type="button" class="zf-del" id="zbDel">${zsvg("trash")}</button>` : ""}<button type="button" class="no" data-close>Batal</button><button type="button" class="yes" id="zbS">Simpan</button></div>`,
+          (d, close) => {
+            if (b) d.querySelector("#zbDel").onclick = async () => { if (!(await zAsk({ input: false, danger: true, ok: "Hapus", title: "Hapus tagihan?", text: b.name + " akan dihapus dari daftar." }))) return; UD.bills = UD.bills.filter(x => x !== b); close(); renderBills(); await udSave(); };
+            d.querySelector("#zbS").onclick = async () => {
+              const name = d.querySelector("#zbN").value.trim(), amount = num(d.querySelector("#zbA").value);
+              if (!name) { d.querySelector("#zbE").textContent = "Isi nama tagihan."; return; }
+              if (amount <= 0) { d.querySelector("#zbE").textContent = "Isi nominal tagihan."; return; }
+              const rec = { id: b?.id || Date.now(), name, amount, dueDay: Number(d.querySelector("#zbD").value), category: d.querySelector("#zbC").value, accountId: d.querySelector("#zbAc").value, lastPaid: b?.lastPaid || "" };
+              let msg = b ? "Tagihan diperbarui." : "Tagihan ditambahkan.";
+              if (!b && rec.dueDay < new Date().getDate()) { rec.lastPaid = ymNow(); msg = "Tagihan ditambahkan. Tanggal bulan ini sudah lewat, jadi dianggap lunas — ketuk “Batal lunas” kalau belum dibayar."; }
+              if (b) Object.assign(b, rec); else UD.bills.push(rec);
+              close(); renderBills(); await udSave(); showToast(msg); checkAlerts();
+            };
+          });
+      };
+      function payBill(id) {
+        const b = UD.bills.find(x => String(x.id) === String(id)); if (!b) return;
+        if (!accounts.length) { showToast("Tambahkan akun dulu."); showPage("accounts"); return; }
+        sheet(`<h3>Bayar ${esc(b.name)}</h3><p>Akan dicatat sebagai pengeluaran ${esc(b.category || "Tagihan")}.</p>
+          <label class="zf-l">Nominal</label><input class="zf-in big" data-money inputmode="numeric" id="zpA" value="${formatNumberDots(b.amount)}"/>
+          <div class="zf-two"><div><label class="zf-l">Dari akun</label><select class="zf-in" id="zpAc">${accOptions(b.accountId || accounts[0].id)}</select></div><div><label class="zf-l">Tanggal</label><input class="zf-in" type="date" id="zpD" value="${today()}"/></div></div>
+          <div class="zf-actions"><button type="button" class="no" data-close>Batal</button><button type="button" class="yes" id="zpS">Bayar & catat</button></div>`,
+          (d, close) => {
+            d.querySelector("#zpS").onclick = async () => {
+              const amount = num(d.querySelector("#zpA").value), acc = findAcc(d.querySelector("#zpAc").value);
+              if (amount <= 0 || !acc) return;
+              acc.balance = Number(acc.balance || 0) - amount; await putData("accounts", acc);
+              await addData("transactions", { userEmail: currentUserEmail, type: "expense", amount, category: b.category || "Tagihan", accountId: acc.id, accountName: acc.name, date: d.querySelector("#zpD").value || today(), note: b.name, createdAt: new Date().toISOString() });
+              b.lastPaid = (d.querySelector("#zpD").value || today()).slice(0, 7); b.accountId = acc.id;
+              close(); await udSave(); await loadData(); renderBills(); showToast(`${b.name} lunas. Tercatat di ${acc.name}.`);
+            };
+          });
+      }
+      window.zOpenDebt = function (id) {
+        const x = UD.debts.find(v => String(v.id) === String(id)) || null;
+        let kind = x ? x.kind : "piutang";
+        sheet(`<h3>${x ? "Edit catatan" : "Catat utang / piutang"}</h3><p>Catatan ini tidak mengubah saldo akun.</p>
+          <div class="zf-seg"><button type="button" data-k="piutang" class="${kind === "piutang" ? "on in" : ""}">Orang berutang ke saya</button><button type="button" data-k="hutang" class="${kind === "hutang" ? "on out" : ""}">Saya berutang</button></div>
+          <label class="zf-l">Nama orang</label><input class="zf-in" id="zdN" placeholder="Contoh: Andi" value="${x ? esc(x.name) : ""}"/>
+          <div class="zf-two"><div><label class="zf-l">Jumlah</label><input class="zf-in" data-money inputmode="numeric" id="zdA" placeholder="0" value="${x ? formatNumberDots(x.amount) : ""}"/></div>
+          <div><label class="zf-l">Jatuh tempo</label><input class="zf-in" type="date" id="zdD" value="${x?.dueDate || ""}"/></div></div>
+          <label class="zf-l">Catatan</label><input class="zf-in" id="zdNo" placeholder="Opsional" value="${x ? esc(x.note || "") : ""}"/>
+          <div class="zdlg-err" id="zdE"></div>
+          <div class="zf-actions">${x ? `<button type="button" class="zf-del" id="zdDel">${zsvg("trash")}</button>` : ""}<button type="button" class="no" data-close>Batal</button><button type="button" class="yes" id="zdS">Simpan</button></div>`,
+          (d, close) => {
+            d.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { kind = b.dataset.k; d.querySelectorAll("[data-k]").forEach(v => v.className = v === b ? "on " + (kind === "piutang" ? "in" : "out") : ""); });
+            if (x) d.querySelector("#zdDel").onclick = async () => { if (!(await zAsk({ input: false, danger: true, ok: "Hapus", title: "Hapus catatan?", text: x.name + " akan dihapus." }))) return; UD.debts = UD.debts.filter(v => v !== x); close(); renderBills(); await udSave(); };
+            d.querySelector("#zdS").onclick = async () => {
+              const name = d.querySelector("#zdN").value.trim(), amount = num(d.querySelector("#zdA").value);
+              if (!name) { d.querySelector("#zdE").textContent = "Isi nama orangnya."; return; }
+              if (amount <= 0) { d.querySelector("#zdE").textContent = "Isi jumlahnya."; return; }
+              const rec = { id: x?.id || Date.now(), kind, name, amount, paid: Math.min(amount, Number(x?.paid || 0)), dueDate: d.querySelector("#zdD").value, note: d.querySelector("#zdNo").value.trim(), done: x ? Number(x.paid || 0) >= amount : false };
+              if (x) Object.assign(x, rec); else UD.debts.push(rec);
+              billTab = "debts"; close(); renderBills(); await udSave(); showToast("Catatan disimpan."); checkAlerts();
+            };
+          });
+      };
+      async function payDebt(id) {
+        const x = UD.debts.find(v => String(v.id) === String(id)); if (!x) return;
+        const left = Number(x.amount) - Number(x.paid || 0);
+        const v = await zAsk({ title: "Catat pembayaran", text: `${x.name} • sisa ${money(left)}`, money: true, value: formatNumberDots(left), ok: "Simpan", validate: s => num(s) > 0 ? "" : "Isi nominal pembayaran." });
+        if (v === null) return;
+        x.paid = Math.min(Number(x.amount), Number(x.paid || 0) + num(v)); x.done = x.paid >= Number(x.amount);
+        renderBills(); await udSave(); showToast(x.done ? "Lunas 🎉" : "Pembayaran dicatat. Sisa " + money(Number(x.amount) - x.paid));
+      }
+
+      /* kartu ringkas di dashboard */
+      function renderDashCard() {
+        const anchor = document.querySelector("#dashboard .dash-head"); if (!anchor) return;
+        let c = $("zBillDash");
+        if (!c) { c = document.createElement("button"); c.type = "button"; c.id = "zBillDash"; c.className = "zbill-dash"; c.onclick = () => showPage("bills"); anchor.before(c); }
+        const due = UD.bills.filter(b => { const s = billStatus(b); return s.cls === "warn" || s.cls === "late"; });
+        const unpaid = UD.bills.filter(b => billStatus(b).cls !== "paid");
+        const hut = UD.debts.filter(d => d.kind === "hutang" && !d.done).reduce((s, d) => s + Number(d.amount) - Number(d.paid || 0), 0);
+        const piu = UD.debts.filter(d => d.kind === "piutang" && !d.done).reduce((s, d) => s + Number(d.amount) - Number(d.paid || 0), 0);
+        const line = !UD.bills.length && !UD.debts.length ? "Catat tagihan bulanan & utang-piutang" :
+          [unpaid.length ? `${unpaid.length} tagihan belum dibayar` : UD.bills.length ? "Semua tagihan lunas" : "", hut ? `utang ${money(hut)}` : "", piu ? `piutang ${money(piu)}` : ""].filter(Boolean).join(" • ");
+        c.innerHTML = `<span class="zi-tile" data-tone="${due.length ? "red" : "violet"}">${ICON.bill}</span><span class="zbd-t"><small>Tagihan & Utang</small><b>${esc(line)}</b></span>${due.length ? `<span class="zbd-badge">${due.length}</span>` : ""}<svg class="zbd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
+      }
+
+      /* ---------- Peringatan ke pusat notifikasi ---------- */
+      function checkAlerts() {
+        if (typeof window.zNotify !== "function" || !currentUserEmail) return;
+        const d = new Date(), ym = ymNow(), spent = monthExpenseByCat(d.getFullYear(), d.getMonth());
+        Object.keys(UD.budgets).forEach(c => {
+          const lim = Number(UD.budgets[c]), s = spent[c] || 0; if (!lim) return;
+          if (s >= lim) zNotify(`bud100-${c}-${ym}`, { type: "alert", icon: "out", tone: "red", title: `Anggaran ${c} habis`, text: `Terpakai ${money(s)} dari ${money(lim)} bulan ini.`, page: "reports" });
+          else if (s >= lim * .8) zNotify(`bud80-${c}-${ym}`, { type: "warn", icon: "scale", tone: "amber", title: `Anggaran ${c} tinggal ${money(lim - s)}`, text: `Sudah ${Math.round(s / lim * 100)}% terpakai. Hemat dulu ya.`, page: "reports" });
+        });
+        UD.bills.forEach(b => {
+          const s = billStatus(b);
+          if (s.cls === "late") zNotify(`bill-late-${b.id}-${ym}`, { type: "alert", icon: "clock", tone: "red", title: `${b.name} telat dibayar`, text: `${money(b.amount)} • jatuh tempo tgl ${b.dueDay}.`, page: "bills" });
+          else if (s.cls === "warn") zNotify(`bill-due-${b.id}-${ym}`, { type: "warn", icon: "clock", tone: "amber", title: `${b.name}: ${s.text.toLowerCase()}`, text: `Siapkan ${money(b.amount)} untuk tagihan ini.`, page: "bills" });
+        });
+        UD.debts.filter(x => !x.done && x.dueDate).forEach(x => {
+          const days = Math.round((new Date(x.dueDate + "T00:00:00") - new Date(today() + "T00:00:00")) / 86400000);
+          const who = x.kind === "hutang" ? `Utang ke ${x.name}` : `${x.name} berutang`;
+          if (days < 0) zNotify(`debt-late-${x.id}`, { type: "alert", icon: "clock", tone: "red", title: `${who} lewat jatuh tempo`, text: `Sisa ${money(Number(x.amount) - Number(x.paid || 0))}.`, page: "bills" });
+          else if (days <= 3) zNotify(`debt-due-${x.id}`, { type: "warn", icon: "clock", tone: "amber", title: `${who} jatuh tempo ${days ? days + " hari lagi" : "hari ini"}`, text: `Sisa ${money(Number(x.amount) - Number(x.paid || 0))}.`, page: "bills" });
+        });
+      }
+
+      /* ---------- Tombol masuk ke fitur ---------- */
+      function addEntryButtons() {
+        const seg = document.querySelector(".tx-seg");
+        if (seg && !seg.querySelector('[data-tx="transfer"]')) {
+          const b = document.createElement("button"); b.type = "button"; b.dataset.tx = "transfer"; b.textContent = "Transfer";
+          b.onclick = () => openTransfer(null); seg.appendChild(b); seg.classList.add("three");
+        }
+        const al = $("accountList");
+        if (al && !$("zTransferBtn")) {
+          const b = document.createElement("button"); b.type = "button"; b.id = "zTransferBtn"; b.className = "zf-add ghost";
+          b.innerHTML = ICON.swap + " Transfer antar akun"; b.onclick = () => openTransfer(null); al.after(b);
+        }
+      }
+
+      /* ---------- Sambungkan ke aplikasi ---------- */
+      const prevRep = window.renderReports;
+      window.renderReports = function () { const r = prevRep.apply(this, arguments); try { renderBudgetCard(); } catch (e) {} return r; };
+      const prevLoad = window.loadData;
+      window.loadData = async function () { const r = await prevLoad.apply(this, arguments); try { await udLoad(); renderDashCard(); budgetHint(); addEntryButtons(); filter(); if ($("bills")?.classList.contains("active")) renderBills(); setTimeout(checkAlerts, 600); } catch (e) {} return r; };
+      const prevShow = window.showPage;
+      window.showPage = function (id) { ensureBillsSection(); const r = prevShow.apply(this, arguments); if (id === "bills") renderBills(); if (id === "transactions") { addEntryButtons(); budgetHint(); } if (id === "history") filter(); return r; };
+      async function boot() { ensureBillsSection(); addEntryButtons(); await udLoad(); renderDashCard(); filter(); }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+    })();
+  </script>
+
+  <script>
+    /* Perbaikan bug: tanggal "hari ini" dulu memakai jam UTC, jadi sebelum jam 07.00 WIB terbaca tanggal kemarin */
+    (function () {
+      const loc = d => { const z = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); };
+      const utcToday = new Date().toISOString().split("T")[0];
+      window.todayISO = () => loc(new Date());
+      window.addDaysISO = days => { const d = new Date(); d.setDate(d.getDate() + days); return loc(d); };
+      const fixField = () => {
+        const tx = document.getElementById("txDate"); if (tx && (!tx.value || tx.value === utcToday)) tx.value = todayISO();
+        const se = document.getElementById("statementEnd"); if (se && se.value === utcToday) se.value = todayISO();
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fixField); else fixField();
+      setTimeout(fixField, 1500);
+      document.addEventListener("reset", () => setTimeout(fixField, 0), true);
+    })();
+  </script>
 </body>
 </html>
