@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>zakiy Money Management</title>
   <meta name="theme-color" content="#eaf6ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="zakiy" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <style>
     :root {
       color-scheme: light;
@@ -10284,6 +10290,338 @@
       html:root:not(#zz) body *, html:root:not(#zz) body *::before, html:root:not(#zz) body *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
 
+  
+    /* ===================== v5: PERBAIKAN SENTUH, FULL SCREEN, HALAMAN BARU ===================== */
+    /* Sentuhan: izinkan geser ke segala arah (kode lama mengunci pan-y / pan-x) */
+    html:root:not(#zz), html:root:not(#zz) body { touch-action: manipulation !important; }
+    html:root:not(#zz) body *:not(.crop-stage):not(.crop-stage *):not(input[type="range"]) { touch-action: manipulation !important; }
+    html:root:not(#zz) body #history .table-wrap { touch-action: auto !important; overflow: visible !important; max-height: none !important; }
+    html:root:not(#zz) body .metric-scroll, html:root:not(#zz) body .quick-start-card, html:root:not(#zz) body .quick-category-list,
+    html:root:not(#zz) body .zmonth-chips, html:root:not(#zz) body .zchips-scroll { overscroll-behavior-x: contain !important; -webkit-overflow-scrolling: touch; }
+    html:root:not(#zz) body .metric-scroll > .metric-card { cursor: pointer; user-select: none; -webkit-user-select: none; }
+
+    /* Full screen di HP + area aman notch */
+    @media (max-width: 960px) {
+      html:root:not(#zz) body .app { padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; gap: 0 !important; }
+      html:root:not(#zz) body main { padding: 0 12px calc(122px + env(safe-area-inset-bottom, 0px)) !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
+      html:root:not(#zz) body .topbar { margin: 0 -12px 14px !important; padding-top: calc(12px + env(safe-area-inset-top, 0px)) !important; padding-left: calc(16px + env(safe-area-inset-left, 0px)) !important; padding-right: calc(16px + env(safe-area-inset-right, 0px)) !important; border-radius: 0 0 26px 26px !important; }
+      html:root:not(#zz) body .card { border-radius: 24px !important; }
+      html:root:not(#zz) body .mobile-bottom-nav { bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important; }
+    }
+
+    /* Ikon kategori cepat tidak gepeng */
+    html:root:not(#zz) body .quick-category .item-icon,
+    html:root:not(#zz) body .quick-category .item-icon.zi-tile {
+      flex: 0 0 36px !important; width: 36px !important; height: 36px !important; min-width: 36px !important; max-width: 36px !important;
+      aspect-ratio: 1 / 1 !important; border-radius: 50% !important; padding: 0 !important;
+    }
+    html:root:not(#zz) body .tx-layout .quick-category { padding: 5px 15px 5px 5px !important; }
+
+    /* Logo akun tidak menabrak teks */
+    html:root:not(#zz) body .account-logo-icon {
+      width: 46px !important; height: 46px !important; min-width: 46px !important; max-width: 46px !important; flex: 0 0 46px !important;
+      padding: 5px !important; border-radius: 15px !important; box-shadow: 0 4px 12px rgba(14, 116, 184, .10) !important;
+      background: #fff !important; border: 1px solid var(--g-line-2) !important; overflow: hidden !important; display: grid !important; place-items: center !important;
+    }
+    html:root:not(#zz) body .account-logo-icon img, html:root:not(#zz) body .account-logo-icon .logo-image {
+      width: 100% !important; height: 100% !important; max-width: 100% !important; object-fit: contain !important; border-radius: 10px !important; box-shadow: none !important; margin: 0 !important; transform: none !important;
+    }
+    html:root:not(#zz) body #accountList .item { grid-template-columns: 46px 40px 40px 40px minmax(0, 1fr) auto !important; column-gap: 12px !important; padding: 14px !important; }
+    html:root:not(#zz) body #accountList .item .item-body { padding: 0 !important; margin: 0 !important; }
+    html:root:not(#zz) body #accountList .item .item-body strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html:root:not(#zz) body #accountList .item .icon-btn:nth-of-type(1) { grid-column: 2 !important; }
+    html:root:not(#zz) body #accountList .item .icon-btn:nth-of-type(2) { grid-column: 3 !important; }
+    html:root:not(#zz) body #accountList .item .icon-btn:nth-of-type(3) { grid-column: 4 !important; }
+    html:root:not(#zz) body #accountSummary .item { gap: 12px !important; }
+    html:root:not(#zz) body #accountSummary .item-body { min-width: 0 !important; }
+    html:root:not(#zz) body #accountSummary .item-body strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Ringkasan Akun: semua akun, bisa discroll */
+    html:root:not(#zz) body #accountSummary.zscroll {
+      max-height: 352px !important; overflow-y: auto !important; overscroll-behavior: contain; padding-right: 4px !important;
+      -webkit-mask: linear-gradient(180deg, #000 85%, transparent); mask: linear-gradient(180deg, #000 85%, transparent);
+    }
+    html:root:not(#zz) body #accountSummary.zscroll.zend { -webkit-mask: none; mask: none; }
+    html:root:not(#zz) body .zacc-total { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; margin: 4px 0 6px; border-radius: 16px; background: rgba(14, 165, 233, .08); font-size: 13px; color: var(--g-muted); font-weight: 600; }
+    html:root:not(#zz) body .zacc-total b { color: var(--g-text); font-size: 15px; }
+
+    /* PIN terbaca + tombol mata di dalam kolom */
+    html:root:not(#zz) body #pinGateScreen { background: linear-gradient(160deg, #0b2540, #0c3a63 55%, #0369a1) !important; }
+    html:root:not(#zz) body #pinGateScreen::before, html:root:not(#zz) body #pinGateScreen::after { display: none !important; }
+    html:root:not(#zz) body #pinGateScreen .pin-box { background: rgba(255, 255, 255, .96) !important; border: 0 !important; box-shadow: 0 30px 60px rgba(2, 20, 45, .35) !important; }
+    html:root[data-theme="dark"]:not(#zz) body #pinGateScreen .pin-box { background: rgba(10, 29, 51, .96) !important; }
+    html:root:not(#zz) body #pinGateScreen #pinGateSubtitle, html:root:not(#zz) body #pinGateScreen .pin-box p.small {
+      color: #3f5f7a !important; -webkit-text-fill-color: #3f5f7a !important; opacity: 1 !important; font-size: 14px !important; line-height: 1.5 !important;
+    }
+    html:root[data-theme="dark"]:not(#zz) body #pinGateScreen #pinGateSubtitle { color: #a9c4da !important; -webkit-text-fill-color: #a9c4da !important; }
+    html:root:not(#zz) body #pinGateScreen #pinGateTitle { font: 700 28px/1.15 var(--z-serif) !important; color: var(--g-text) !important; -webkit-text-fill-color: currentColor !important; }
+    html:root:not(#zz) body #pinGateScreen label { position: relative !important; display: grid !important; gap: 8px !important; color: var(--g-text) !important; }
+    html:root:not(#zz) body #pinGateScreen #pinGateInput { padding-right: 52px !important; font-size: 20px !important; letter-spacing: .3em !important; text-align: center !important; min-height: 58px !important; }
+    html:root:not(#zz) body #pinGateScreen .lux-eye { bottom: 10px !important; right: 10px !important; }
+    html:root:not(#zz) body #pinGateScreen .pin-dots span { width: 14px !important; height: 14px !important; border: 2px solid #0ea5e9 !important; background: transparent !important; transition: background .2s, transform .2s !important; }
+    html:root:not(#zz) body #pinGateScreen .pin-dots span.on { background: #0ea5e9 !important; transform: scale(1.1); }
+    html:root:not(#zz) body #pinGateScreen .btn-primary { background: linear-gradient(135deg, #0b2540, #0c3a63 55%, #0369a1) !important; min-height: 54px !important; border-radius: 16px !important; }
+    html:root:not(#zz) body #pinGateScreen .btn-ghost { color: #0369a1 !important; }
+
+    /* ---------- Pemilih bulan laporan ---------- */
+    html:root:not(#zz) body .zmonth {
+      display: grid; grid-template-columns: 46px 1fr 46px; align-items: center; gap: 10px; padding: 10px; margin-bottom: 10px;
+      border-radius: 24px; background: var(--g-glass); border: 1px solid var(--g-line); box-shadow: var(--g-shadow);
+      backdrop-filter: var(--g-blur); -webkit-backdrop-filter: var(--g-blur);
+    }
+    html:root:not(#zz) body .zmonth button.znav {
+      width: 46px; height: 46px; border-radius: 15px; border: 1px solid var(--g-line); background: var(--g-glass-strong); color: var(--g-text);
+      display: grid; place-items: center; cursor: pointer; transition: transform .15s, opacity .2s;
+    }
+    html:root:not(#zz) body .zmonth button.znav:active { transform: scale(.92); }
+    html:root:not(#zz) body .zmonth button.znav:disabled { opacity: .35; cursor: default; }
+    html:root:not(#zz) body .zmonth button.znav svg { width: 20px; height: 20px; }
+    html:root:not(#zz) body .zmonth .zmonth-mid { text-align: center; }
+    html:root:not(#zz) body .zmonth small { display: block; font-size: 12px; font-weight: 600; color: var(--g-muted); }
+    html:root:not(#zz) body .zmonth b { display: block; font: 700 20px/1.2 var(--z-serif); color: var(--g-text); }
+    html:root:not(#zz) body .zmonth-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 6px; scrollbar-width: none; }
+    html:root:not(#zz) body .zmonth-chips::-webkit-scrollbar { display: none; }
+    html:root:not(#zz) body .zmonth-chips button {
+      flex: 0 0 auto; border: 1px solid var(--g-line); background: var(--g-glass-strong); color: var(--g-text); border-radius: 99px;
+      padding: 8px 14px; font: 700 13px var(--g-font); cursor: pointer; white-space: nowrap;
+    }
+    html:root:not(#zz) body .zmonth-chips button.on { background: var(--g-btn); color: #fff; border-color: transparent; box-shadow: 0 6px 14px rgba(2, 132, 199, .28); }
+    html:root:not(#zz) body .zmonth-chips button i { font-style: normal; opacity: .7; font-weight: 600; margin-left: 4px; }
+    html:root:not(#zz) body .zcmp { font-size: 11.5px !important; font-weight: 700 !important; line-height: 1.3 !important; display: block !important; }
+    html:root:not(#zz) body .zcmp.up { color: #12a150 !important; }
+    html:root:not(#zz) body .zcmp.down { color: #e5484d !important; }
+    html:root:not(#zz) body .zcmp.flat { color: var(--g-muted) !important; }
+    html:root:not(#zz) body .report-stats .stat-card .small.zcmp { display: block !important; }
+
+    /* ---------- Target (baru) ---------- */
+    html:root:not(#zz) body .zgoal-sum {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 14px;
+    }
+    html:root:not(#zz) body .zgoal-sum div { padding: 12px 14px; border-radius: 18px; background: rgba(14, 165, 233, .08); }
+    html:root:not(#zz) body .zgoal-sum small { display: block; font-size: 12px; color: var(--g-muted); font-weight: 600; }
+    html:root:not(#zz) body .zgoal-sum b { display: block; font-size: 16px; color: var(--g-text); margin-top: 2px; }
+    html:root:not(#zz) body .zgoal {
+      position: relative; padding: 16px; border-radius: 22px; margin-bottom: 12px;
+      background: var(--g-glass-strong); border: 1px solid var(--g-line); box-shadow: 0 6px 18px rgba(14, 116, 184, .07);
+      animation: zUp .5s var(--z-ease) both;
+    }
+    html:root:not(#zz) body .zgoal-top { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+    html:root:not(#zz) body .zgoal-ring { position: relative; width: 76px; height: 76px; }
+    html:root:not(#zz) body .zgoal-ring svg { width: 76px; height: 76px; transform: rotate(-90deg); }
+    html:root:not(#zz) body .zgoal-ring .bg { fill: none; stroke: rgba(14, 116, 184, .12); stroke-width: 8; }
+    html:root:not(#zz) body .zgoal-ring .fg { fill: none; stroke: url(#zGoalGrad); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1s var(--z-ease); }
+    html:root:not(#zz) body .zgoal-ring span { position: absolute; inset: 0; display: grid; place-items: center; font: 800 16px var(--g-font); color: var(--g-text); }
+    html:root:not(#zz) body .zgoal-name { font-size: 16px; font-weight: 700; color: var(--g-text); margin: 0 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html:root:not(#zz) body .zgoal-amt { font-size: 13px; color: var(--g-muted); }
+    html:root:not(#zz) body .zgoal-amt b { color: var(--g-text); font-size: 15px; }
+    html:root:not(#zz) body .zgoal-del {
+      width: 38px; height: 38px; border-radius: 12px; border: 0; background: rgba(229, 72, 77, .10); color: #e5484d; display: grid; place-items: center; cursor: pointer; align-self: start;
+    }
+    html:root:not(#zz) body .zgoal-del svg { width: 17px; height: 17px; }
+    html:root:not(#zz) body .zgoal-meta { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 12px; }
+    html:root:not(#zz) body .zgoal-meta span {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--g-muted);
+      padding: 6px 10px; border-radius: 99px; background: rgba(14, 116, 184, .07);
+    }
+    html:root:not(#zz) body .zgoal-meta span svg { width: 14px; height: 14px; }
+    html:root:not(#zz) body .zgoal-meta span.late { color: #e5484d; background: rgba(229, 72, 77, .10); }
+    html:root:not(#zz) body .zgoal-meta span.done { color: #12a150; background: rgba(18, 161, 80, .10); }
+    html:root:not(#zz) body .zgoal-add {
+      width: 100%; min-height: 48px; border: 0; border-radius: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--g-btn); color: #fff; font: 700 14.5px var(--g-font); box-shadow: 0 8px 18px rgba(2, 132, 199, .25);
+    }
+    html:root:not(#zz) body .zgoal-add svg { width: 18px; height: 18px; }
+    html:root:not(#zz) body .zgoal.done .zgoal-add { background: linear-gradient(135deg, #34d399, #12a150); }
+
+    /* ---------- Riwayat (baru) ---------- */
+    html:root:not(#zz) body .history-card .table-wrap { display: none !important; }
+    html:root:not(#zz) body .history-card .tx-type-hidden { display: none !important; }
+    html:root:not(#zz) body .zhist-filter { display: flex; gap: 8px; margin: 12px 0 4px; overflow-x: auto; scrollbar-width: none; }
+    html:root:not(#zz) body .zhist-filter button {
+      flex: 0 0 auto; border: 1px solid var(--g-line); background: var(--g-glass-strong); color: var(--g-text);
+      border-radius: 99px; padding: 9px 16px; font: 700 13.5px var(--g-font); cursor: pointer;
+    }
+    html:root:not(#zz) body .zhist-filter button.on { background: var(--g-text); color: #fff; border-color: transparent; }
+    html:root[data-theme="dark"]:not(#zz) body .zhist-filter button.on { background: #e8f4ff; color: #0b2540; }
+    html:root:not(#zz) body .zhist-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 6px; }
+    html:root:not(#zz) body .zhist-sum div { padding: 11px 12px; border-radius: 16px; background: rgba(14, 165, 233, .07); min-width: 0; }
+    html:root:not(#zz) body .zhist-sum small { display: block; font-size: 11.5px; color: var(--g-muted); font-weight: 600; }
+    html:root:not(#zz) body .zhist-sum b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--g-text); }
+    html:root:not(#zz) body .zhist-day { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 2px 4px; font-size: 13px; font-weight: 700; color: var(--g-text); }
+    html:root:not(#zz) body .zhist-day span { font-size: 12px; font-weight: 600; color: var(--g-muted); }
+    html:root:not(#zz) body .zhist-row {
+      display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 34px; gap: 12px; align-items: center;
+      padding: 11px 0; border-bottom: 1px solid var(--g-line-2);
+    }
+    html:root:not(#zz) body .zhist-row:last-child { border-bottom: 0; }
+    html:root:not(#zz) body .zhist-row strong { display: block; font-size: 14.5px; color: var(--g-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html:root:not(#zz) body .zhist-row small { display: block; font-size: 12.5px; color: var(--g-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html:root:not(#zz) body .zhist-row .zamt { font-size: 14.5px; font-weight: 800; white-space: nowrap; text-align: right; }
+    html:root:not(#zz) body .zhist-row .zamt.in { color: #12a150; }
+    html:root:not(#zz) body .zhist-row .zamt.out { color: #e5484d; }
+    html:root:not(#zz) body .zhist-row .zdel { width: 34px; height: 34px; border-radius: 11px; border: 0; background: transparent; color: var(--g-muted-2); display: grid; place-items: center; cursor: pointer; }
+    html:root:not(#zz) body .zhist-row .zdel:hover, html:root:not(#zz) body .zhist-row .zdel:active { background: rgba(229, 72, 77, .10); color: #e5484d; }
+    html:root:not(#zz) body .zhist-row .zdel svg { width: 17px; height: 17px; }
+    html:root:not(#zz) body .zempty { text-align: center; padding: 34px 16px; color: var(--g-muted); font-size: 14px; }
+    html:root:not(#zz) body .zempty svg { width: 40px; height: 40px; color: var(--g-accent-2); display: block; margin: 0 auto 10px; }
+    html:root:not(#zz) body #history .form-row label:first-child { position: relative !important; }
+    html:root:not(#zz) body #historySearch { padding-left: 44px !important; }
+    html:root:not(#zz) body .zsearch-ic { position: absolute; left: 15px; bottom: 15px; width: 18px; height: 18px; color: var(--g-muted); z-index: 2; pointer-events: none; }
+    html:root:not(#zz) body #history .form-row { grid-template-columns: 1fr !important; }
+    html:root:not(#zz) body #history .form-row label:nth-child(2) { display: none !important; }
+
+    /* ---------- E-Statement (baru) ---------- */
+    html:root:not(#zz) body #statement .statement-actions { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; width: 100% !important; margin-top: 14px !important; }
+    html:root:not(#zz) body #statement .statement-actions .btn {
+      display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 6px !important;
+      min-height: 76px !important; padding: 10px 4px !important; border-radius: 18px !important; font-size: 11.5px !important; line-height: 1.2 !important; text-align: center !important; white-space: normal !important;
+    }
+    html:root:not(#zz) body #statement .statement-actions .btn .zst-ic { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: rgba(14, 165, 233, .12); color: #0284c7; }
+    html:root:not(#zz) body #statement .statement-actions .btn.btn-primary .zst-ic { background: rgba(255, 255, 255, .22); color: #fff; }
+    html:root:not(#zz) body #statement .statement-actions .btn svg { width: 18px; height: 18px; }
+    html:root:not(#zz) body #statement > .card > .split { display: block !important; }
+    html:root:not(#zz) body .zst-presets { display: flex; gap: 8px; overflow-x: auto; margin: 14px 0 4px; padding-bottom: 4px; scrollbar-width: none; }
+    html:root:not(#zz) body .zst-presets::-webkit-scrollbar { display: none; }
+    html:root:not(#zz) body .zst-presets button { flex: 0 0 auto; border: 1px solid var(--g-line); background: var(--g-glass-strong); color: var(--g-text); border-radius: 99px; padding: 9px 15px; font: 700 13px var(--g-font); cursor: pointer; }
+    html:root:not(#zz) body .zst-presets button.on { background: var(--g-btn); color: #fff; border-color: transparent; }
+    html:root:not(#zz) body #statementOutput.zst { padding: 0 !important; overflow: hidden !important; background: var(--g-glass) !important; }
+    html:root:not(#zz) body .zst-banner { position: relative; overflow: hidden; padding: 20px 20px 22px; color: #fff; background: linear-gradient(140deg, #0b2540, #0c3a63 55%, #0369a1); }
+    html:root:not(#zz) body .zst-banner::after { content: ""; position: absolute; right: -60px; top: -80px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(56, 189, 248, .45), transparent 70%); }
+    html:root:not(#zz) body .zst-banner small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+    html:root:not(#zz) body .zst-banner h3 { margin: 6px 0 2px !important; font: 700 24px var(--z-serif) !important; color: #fff !important; }
+    html:root:not(#zz) body .zst-banner p { margin: 0; font-size: 13.5px; color: rgba(235, 246, 255, .9); }
+    html:root:not(#zz) body .zst-banner .zst-bal { margin-top: 14px; font-size: 12px; color: rgba(255, 255, 255, .8); }
+    html:root:not(#zz) body .zst-banner .zst-bal b { display: block; font-size: 26px; color: #fff; letter-spacing: -.02em; }
+    html:root:not(#zz) body .zst-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 14px; }
+    html:root:not(#zz) body .zst-tiles div { padding: 11px 12px; border-radius: 16px; background: var(--g-glass-strong); border: 1px solid var(--g-line); min-width: 0; }
+    html:root:not(#zz) body .zst-tiles small { display: block; font-size: 11.5px; color: var(--g-muted); font-weight: 600; }
+    html:root:not(#zz) body .zst-tiles b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html:root:not(#zz) body .zst-list { padding: 0 16px 8px; }
+    html:root:not(#zz) body .zst-foot { padding: 12px 16px 16px; font-size: 12px; color: var(--g-muted); }
+    html:root:not(#zz) body #statementOutput .zst-print { display: none !important; }
+    @media print {
+      html:root:not(#zz) body #statementOutput .zst-print { display: block !important; }
+      html:root:not(#zz) body #statementOutput .zst-tiles, html:root:not(#zz) body #statementOutput .zst-list { display: none !important; }
+      html:root:not(#zz) body .zst-banner { background: #fff !important; color: #000 !important; }
+      html:root:not(#zz) body .zst-banner * { color: #000 !important; }
+      html:root:not(#zz) body .zst-print table { width: 100%; border-collapse: collapse; font-size: 11px; }
+      html:root:not(#zz) body .zst-print th, html:root:not(#zz) body .zst-print td { border-bottom: 1px solid #ddd; padding: 6px; text-align: left; }
+    }
+
+      /* v5 penyesuaian */
+    html:root:not(#zz) body #accountList .item { grid-template-columns: 46px 40px 40px 40px minmax(0, 1fr) !important; row-gap: 12px !important; column-gap: 10px !important; }
+    html:root:not(#zz) body #accountList .item .item-body { grid-column: 2 / -1 !important; grid-row: 1 !important; }
+    html:root:not(#zz) body #accountList .item .amount {
+      grid-column: 5 !important; grid-row: 2 !important; justify-self: end !important; align-self: center !important;
+      max-width: none !important; overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important; font-size: 16px !important;
+    }
+    html:root:not(#zz) body #accountList .item .icon-btn:nth-of-type(1) { grid-column: 2 !important; grid-row: 2 !important; }
+    html:root:not(#zz) body #accountList .item .icon-btn:nth-of-type(2) { grid-column: 3 !important; grid-row: 2 !important; }
+    html:root:not(#zz) body #accountList .item .icon-btn:nth-of-type(3) { grid-column: 4 !important; grid-row: 2 !important; }
+    html:root:not(#zz) body .lux-eye {
+      position: absolute !important; right: 8px !important; left: auto !important; width: 40px !important; height: 40px !important; min-height: 40px !important;
+      max-width: 40px !important; padding: 0 !important; margin: 0 !important; background: transparent !important; box-shadow: none !important; border: 0 !important;
+      display: grid !important; place-items: center !important; color: var(--g-muted) !important; border-radius: 12px !important;
+    }
+    html:root:not(#zz) body #authScreen .lux-eye { bottom: 7px !important; }
+    html:root:not(#zz) body #pinGateScreen .lux-eye { bottom: 9px !important; right: 9px !important; }
+    html:root:not(#zz) body #pinGateScreen label { width: 100% !important; box-sizing: border-box !important; }
+    html:root:not(#zz) body #pinGateScreen #pinGateInput { width: 100% !important; box-sizing: border-box !important; padding-left: 52px !important; }
+    html:root:not(#zz) body .quick-category .item-icon { min-height: 36px !important; max-height: 36px !important; align-self: center !important; }
+    html:root:not(#zz) body .quick-category { align-items: center !important; }
+    html:root:not(#zz) body .zgoal-name { font-weight: 700 !important; font-size: 16.5px !important; color: var(--g-text) !important; }
+    html:root:not(#zz) body #statement .statement-actions { grid-template-columns: 1fr 1fr !important; }
+    html:root:not(#zz) body #statement .statement-actions .btn { flex-direction: row !important; justify-content: flex-start !important; min-height: 56px !important; padding: 8px 12px !important; font-size: 13.5px !important; gap: 10px !important; text-align: left !important; }
+    html:root:not(#zz) body .zhist-sum { grid-template-columns: 1fr 1fr !important; }
+    html:root:not(#zz) body .zhist-sum div:first-child { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; }
+    html:root:not(#zz) body .zhist-sum div:first-child b { font-size: 13px; }
+    html:root:not(#zz) body .zst-tiles { grid-template-columns: 1fr 1fr !important; }
+    html:root:not(#zz) body .zst-tiles div:last-child { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+    html:root:not(#zz) body .zhist-sum b, html:root:not(#zz) body .zst-tiles b { font-size: 15px !important; overflow: visible !important; text-overflow: clip !important; }
+
+      /* ===================== v6: HALAMAN PROFIL ===================== */
+    html:root:not(#zz) body #zLegacy { display: none !important; }
+    html:root:not(#zz) body .zset { display: grid; gap: 18px; max-width: 640px; margin: 0 auto; }
+    html:root:not(#zz) body .zprof {
+      position: relative; overflow: hidden; text-align: center; padding: 26px 18px 18px; border-radius: 28px; color: #fff;
+      background: linear-gradient(150deg, #0b2540, #0c3a63 55%, #0369a1); box-shadow: 0 18px 40px rgba(11, 37, 64, .25);
+      animation: zUp .6s var(--z-ease) both;
+    }
+    html:root:not(#zz) body .zprof::before { content: ""; position: absolute; width: 260px; height: 260px; right: -90px; top: -120px; border-radius: 50%; background: radial-gradient(circle, rgba(56, 189, 248, .5), transparent 70%); }
+    html:root:not(#zz) body .zprof::after { content: ""; position: absolute; width: 200px; height: 200px; left: -80px; bottom: -110px; border-radius: 50%; background: radial-gradient(circle, rgba(99, 102, 241, .4), transparent 70%); }
+    html:root:not(#zz) body .zprof > * { position: relative; z-index: 1; }
+    html:root:not(#zz) body .zprof-av { position: relative; width: 96px; height: 96px; margin: 0 auto 12px; }
+    html:root:not(#zz) body .zprof-av .profile-avatar {
+      width: 96px !important; height: 96px !important; min-width: 96px !important; font-size: 38px !important; border-radius: 50% !important;
+      border: 3px solid rgba(255, 255, 255, .9) !important; box-shadow: 0 12px 28px rgba(0, 0, 0, .25) !important; margin: 0 !important;
+    }
+    html:root:not(#zz) body .zprof-cam {
+      position: absolute; right: -2px; bottom: 2px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+      background: #fff; color: #0369a1; box-shadow: 0 6px 14px rgba(0, 0, 0, .2);
+    }
+    html:root:not(#zz) body .zprof-cam svg { width: 17px; height: 17px; }
+    html:root:not(#zz) body .zprof-name h3, html:root:not(#zz) body #settingsProfileName {
+      margin: 0 !important; font: 700 26px/1.2 var(--z-serif) !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
+    }
+    html:root:not(#zz) body .zprof-mail { margin-top: 4px; font-size: 13.5px; color: rgba(225, 240, 255, .85); word-break: break-all; }
+    html:root:not(#zz) body .zprof-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+    html:root:not(#zz) body .zprof-stats button {
+      border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .12); color: #fff; border-radius: 18px; padding: 11px 6px; cursor: pointer;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: transform .15s;
+    }
+    html:root:not(#zz) body .zprof-stats button:active { transform: scale(.95); }
+    html:root:not(#zz) body .zprof-stats b, html:root:not(#zz) body .zprof-stats b strong { display: block; font: 800 20px var(--g-font) !important; color: #fff !important; }
+    html:root:not(#zz) body .zprof-stats small { display: block; font-size: 12px; color: rgba(225, 240, 255, .85); font-weight: 600; }
+
+    html:root:not(#zz) body .zgroup { animation: zUp .6s var(--z-ease) both; }
+    html:root:not(#zz) body .zgroup:nth-of-type(2) { animation-delay: .05s; } html:root:not(#zz) body .zgroup:nth-of-type(3) { animation-delay: .1s; }
+    html:root:not(#zz) body .zgroup:nth-of-type(4) { animation-delay: .15s; } html:root:not(#zz) body .zgroup:nth-of-type(5) { animation-delay: .2s; }
+    html:root:not(#zz) body .zgroup h4 { margin: 0 6px 8px; font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--g-muted); }
+    html:root:not(#zz) body .zgroup-box {
+      border-radius: 24px; overflow: hidden; background: var(--g-glass); border: 1px solid var(--g-line); box-shadow: var(--g-shadow);
+      backdrop-filter: var(--g-blur); -webkit-backdrop-filter: var(--g-blur);
+    }
+    html:root:not(#zz) body .zrow + .zrow { border-top: 1px solid var(--g-line-2); }
+    html:root:not(#zz) body .zrow-head {
+      width: 100%; display: grid; grid-template-columns: 42px minmax(0, 1fr) auto auto; align-items: center; gap: 12px;
+      padding: 13px 14px; border: 0; background: transparent; color: var(--g-text); text-align: left; cursor: pointer; font-family: var(--g-font);
+    }
+    html:root:not(#zz) body .zrow-head:active { background: rgba(14, 165, 233, .06); }
+    html:root:not(#zz) body .zrow-head .zi-tile { width: 42px !important; height: 42px !important; min-width: 42px !important; border-radius: 13px !important; }
+    html:root:not(#zz) body .zrow-head .zi-tile svg { width: 19px; height: 19px; }
+    html:root:not(#zz) body .zrow-t b { display: block; font-size: 15px; font-weight: 700; color: var(--g-text); }
+    html:root:not(#zz) body .zrow-t small { display: block; font-size: 12.5px; color: var(--g-muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html:root:not(#zz) body .zrow-v { font-size: 13px; font-weight: 600; color: var(--g-muted); white-space: nowrap; }
+    html:root:not(#zz) body .zrow-v .pill { font-size: 12px !important; padding: 4px 10px !important; margin: 0 !important; }
+    html:root:not(#zz) body .zrow-chev { width: 18px; height: 18px; color: var(--g-muted-2); transition: transform .35s var(--z-ease); }
+    html:root:not(#zz) body .zrow.open .zrow-chev { transform: rotate(90deg); }
+    html:root:not(#zz) body .zrow-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--z-ease); }
+    html:root:not(#zz) body .zrow.open .zrow-body { grid-template-rows: 1fr; }
+    html:root:not(#zz) body .zrow-inner { overflow: hidden; min-height: 0; }
+    html:root:not(#zz) body .zrow.open .zrow-inner { padding: 2px 14px 16px; }
+    html:root:not(#zz) body .zrow-inner > * { margin-top: 10px !important; }
+    html:root:not(#zz) body .zrow-inner .form { display: grid !important; gap: 12px !important; margin-top: 4px !important; }
+    html:root:not(#zz) body .zrow-inner .split { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+    html:root:not(#zz) body .zrow-inner .btn { width: 100% !important; min-height: 46px !important; margin: 0 !important; }
+    html:root:not(#zz) body .zrow-inner .pin-row { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+    html:root:not(#zz) body .zrow-inner .setting-stack { display: grid !important; gap: 10px !important; }
+    html:root:not(#zz) body .zrow-inner .theme-options { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+    html:root:not(#zz) body .zrow-inner .theme-option { padding: 14px !important; text-align: left !important; }
+    html:root:not(#zz) body .zrow-inner .pin-hint { font-size: 12.5px !important; padding: 11px 13px !important; }
+    html:root:not(#zz) body .zrow-inner .btn-danger[onclick="logout()"] { display: none !important; }
+    html:root:not(#zz) body .zrow-inner input[type="file"] { padding: 12px !important; font-size: 13px !important; }
+    html:root:not(#zz) body .zrow.danger .zrow-t b { color: #e5484d; }
+    html:root:not(#zz) body .zrow-inner label { position: relative !important; display: grid !important; gap: 7px !important; }
+    html:root:not(#zz) body .zrow-inner input[type="password"] { padding-right: 52px !important; }
+    html:root:not(#zz) body .zrow-inner .lux-eye { bottom: 7px !important; }
+    html:root:not(#zz) body .zrow { position: relative; }
+    html:root:not(#zz) body .zlogout {
+      display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; border-radius: 20px; cursor: pointer;
+      border: 1px solid rgba(229, 72, 77, .25); background: rgba(229, 72, 77, .08); color: #e5484d; font: 700 15.5px var(--g-font);
+    }
+    html:root:not(#zz) body .zlogout svg { width: 19px; height: 19px; }
+    html:root:not(#zz) body .zlogout:active { transform: scale(.98); }
+
   </style>
 </head>
 <body>
@@ -17664,7 +18002,7 @@
 </script>
   <script>
     /* ===== Ikon modern (Lucide, ISC) + grafik laporan baru. Hanya tampilan; data & fitur tidak diubah. ===== */
-    const ZI = {"wallet": " <path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "food": " <path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/> <path d=\"M7 2v20\"/> <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\"/>", "car": " <path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/> <circle cx=\"7\" cy=\"17\" r=\"2\"/> <path d=\"M9 17h6\"/> <circle cx=\"17\" cy=\"17\" r=\"2\"/>", "phone": " <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\"/> <path d=\"M12 18h.01\"/>", "receipt": " <path d=\"M12 17V7\"/> <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/> <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>", "trend": " <path d=\"M16 7h6v6\"/> <path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "bag": " <path d=\"M16 10a4 4 0 0 1-8 0\"/> <path d=\"M3.103 6.034h17.794\"/> <path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\"/>", "health": " <path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/> <path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>", "edu": " <path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "game": " <line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\"/> <line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\"/> <line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\"/> <line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\"/> <path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5\"/>", "gift": " <path d=\"M12 7v14\"/> <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/> <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/> <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>", "brief": " <path d=\"M12 12h.01\"/> <path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\"/> <path d=\"M22 13a18.15 18.15 0 0 1-20 0\"/> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>", "cash": " <rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/> <path d=\"M6 12h.01M18 12h.01\"/>", "bank": " <path d=\"M10 18v-7\"/> <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\"/> <path d=\"M14 18v-7\"/> <path d=\"M18 18v-7\"/> <path d=\"M3 22h18\"/> <path d=\"M6 18v-7\"/>", "plus": " <circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M8 12h8\"/> <path d=\"M12 8v8\"/>", "target": " <circle cx=\"12\" cy=\"12\" r=\"10\"/> <circle cx=\"12\" cy=\"12\" r=\"6\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/>", "pencil": " <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/> <path d=\"m15 5 4 4\"/>", "coins": " <path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"/> <path d=\"M15 6h1v4\"/> <path d=\"m6.134 14.768.866-.5 2 3.464\"/> <circle cx=\"16\" cy=\"8\" r=\"6\"/>", "trash": " <path d=\"M10 11v6\"/> <path d=\"M14 11v6\"/> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/> <path d=\"M3 6h18\"/> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>", "eye": " <path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/> <circle cx=\"12\" cy=\"12\" r=\"3\"/>", "eyeoff": " <path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\"/> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/> <path d=\"m2 2 20 20\"/>", "sun": " <circle cx=\"12\" cy=\"12\" r=\"4\"/> <path d=\"M12 2v2\"/> <path d=\"M12 20v2\"/> <path d=\"m4.93 4.93 1.41 1.41\"/> <path d=\"m17.66 17.66 1.41 1.41\"/> <path d=\"M2 12h2\"/> <path d=\"M20 12h2\"/> <path d=\"m6.34 17.66-1.41 1.41\"/> <path d=\"m19.07 4.93-1.41 1.41\"/>", "moon": " <path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>", "cloud": " <path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9\" />", "lock": " <rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "settings": " <path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/> <circle cx=\"12\" cy=\"12\" r=\"3\"/>", "dash": " <rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "swap": " <path d=\"M8 3 4 7l4 4\"/> <path d=\"M4 7h16\"/> <path d=\"m16 21 4-4-4-4\"/> <path d=\"M20 17H4\"/>", "card": " <rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/> <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/> <path d=\"M6 14h2\"/>", "pie": " <path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/> <path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>", "file": " <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <path d=\"M10 9H8\"/> <path d=\"M16 13H8\"/> <path d=\"M16 17H8\"/>", "history": " <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/> <path d=\"M3 3v5h5\"/> <path d=\"M12 7v5l4 2\"/>", "home": " <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "in": " <path d=\"M17 7 7 17\"/> <path d=\"M17 17H7V7\"/>", "out": " <path d=\"M7 7h10v10\"/> <path d=\"M7 17 17 7\"/>", "scale": " <path d=\"M12 3v18\"/> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/> <path d=\"M7 21h10\"/>", "bars": " <path d=\"M5 21v-6\"/> <path d=\"M12 21V3\"/> <path d=\"M19 21V9\"/>", "clock": " <circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 6v6h4\"/>", "hand": " <path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\"/> <path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/> <path d=\"m2 16 6 6\"/> <circle cx=\"16\" cy=\"9\" r=\"2.9\"/> <circle cx=\"6\" cy=\"5\" r=\"3\"/>", "tag": " <path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "search": " <path d=\"m21 21-4.34-4.34\"/> <circle cx=\"11\" cy=\"11\" r=\"8\"/>", "user": " <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/> <circle cx=\"12\" cy=\"7\" r=\"4\"/>", "check": " <circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"m16 9-5.5 5.5L8 12\"/>", "calendar": " <path d=\"M8 2v3\"/> <path d=\"M16 2v3\"/> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/> <path d=\"M3 9h18\"/>", "package": " <path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/> <path d=\"M12 22V12\"/> <polyline points=\"3.29 7 12 12 20.71 7\"/> <path d=\"m7.5 4.27 9 5.15\"/>", "fuel": " <path d=\"M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5\"/> <path d=\"M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16\"/> <path d=\"M2 21h13\"/> <path d=\"M3 9h11\"/>", "zap": " <path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>", "mail": " <path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /> <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />", "shield": " <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />"};
+    const ZI = {"wallet": " <path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "food": " <path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/> <path d=\"M7 2v20\"/> <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\"/>", "car": " <path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/> <circle cx=\"7\" cy=\"17\" r=\"2\"/> <path d=\"M9 17h6\"/> <circle cx=\"17\" cy=\"17\" r=\"2\"/>", "phone": " <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\"/> <path d=\"M12 18h.01\"/>", "receipt": " <path d=\"M12 17V7\"/> <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/> <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>", "trend": " <path d=\"M16 7h6v6\"/> <path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "bag": " <path d=\"M16 10a4 4 0 0 1-8 0\"/> <path d=\"M3.103 6.034h17.794\"/> <path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\"/>", "health": " <path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/> <path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>", "edu": " <path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "game": " <line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\"/> <line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\"/> <line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\"/> <line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\"/> <path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5\"/>", "gift": " <path d=\"M12 7v14\"/> <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/> <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/> <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>", "brief": " <path d=\"M12 12h.01\"/> <path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\"/> <path d=\"M22 13a18.15 18.15 0 0 1-20 0\"/> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>", "cash": " <rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/> <path d=\"M6 12h.01M18 12h.01\"/>", "bank": " <path d=\"M10 18v-7\"/> <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\"/> <path d=\"M14 18v-7\"/> <path d=\"M18 18v-7\"/> <path d=\"M3 22h18\"/> <path d=\"M6 18v-7\"/>", "plus": " <circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M8 12h8\"/> <path d=\"M12 8v8\"/>", "target": " <circle cx=\"12\" cy=\"12\" r=\"10\"/> <circle cx=\"12\" cy=\"12\" r=\"6\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/>", "pencil": " <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/> <path d=\"m15 5 4 4\"/>", "coins": " <path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"/> <path d=\"M15 6h1v4\"/> <path d=\"m6.134 14.768.866-.5 2 3.464\"/> <circle cx=\"16\" cy=\"8\" r=\"6\"/>", "trash": " <path d=\"M10 11v6\"/> <path d=\"M14 11v6\"/> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/> <path d=\"M3 6h18\"/> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>", "eye": " <path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/> <circle cx=\"12\" cy=\"12\" r=\"3\"/>", "eyeoff": " <path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\"/> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/> <path d=\"m2 2 20 20\"/>", "sun": " <circle cx=\"12\" cy=\"12\" r=\"4\"/> <path d=\"M12 2v2\"/> <path d=\"M12 20v2\"/> <path d=\"m4.93 4.93 1.41 1.41\"/> <path d=\"m17.66 17.66 1.41 1.41\"/> <path d=\"M2 12h2\"/> <path d=\"M20 12h2\"/> <path d=\"m6.34 17.66-1.41 1.41\"/> <path d=\"m19.07 4.93-1.41 1.41\"/>", "moon": " <path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>", "cloud": " <path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9\" />", "lock": " <rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "settings": " <path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/> <circle cx=\"12\" cy=\"12\" r=\"3\"/>", "dash": " <rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "swap": " <path d=\"M8 3 4 7l4 4\"/> <path d=\"M4 7h16\"/> <path d=\"m16 21 4-4-4-4\"/> <path d=\"M20 17H4\"/>", "card": " <rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/> <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/> <path d=\"M6 14h2\"/>", "pie": " <path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/> <path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>", "file": " <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <path d=\"M10 9H8\"/> <path d=\"M16 13H8\"/> <path d=\"M16 17H8\"/>", "history": " <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/> <path d=\"M3 3v5h5\"/> <path d=\"M12 7v5l4 2\"/>", "home": " <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "in": " <path d=\"M17 7 7 17\"/> <path d=\"M17 17H7V7\"/>", "out": " <path d=\"M7 7h10v10\"/> <path d=\"M7 17 17 7\"/>", "scale": " <path d=\"M12 3v18\"/> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/> <path d=\"M7 21h10\"/>", "bars": " <path d=\"M5 21v-6\"/> <path d=\"M12 21V3\"/> <path d=\"M19 21V9\"/>", "clock": " <circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 6v6h4\"/>", "hand": " <path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\"/> <path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/> <path d=\"m2 16 6 6\"/> <circle cx=\"16\" cy=\"9\" r=\"2.9\"/> <circle cx=\"6\" cy=\"5\" r=\"3\"/>", "tag": " <path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "search": " <path d=\"m21 21-4.34-4.34\"/> <circle cx=\"11\" cy=\"11\" r=\"8\"/>", "user": " <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/> <circle cx=\"12\" cy=\"7\" r=\"4\"/>", "check": " <circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"m16 9-5.5 5.5L8 12\"/>", "calendar": " <path d=\"M8 2v3\"/> <path d=\"M16 2v3\"/> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/> <path d=\"M3 9h18\"/>", "package": " <path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/> <path d=\"M12 22V12\"/> <polyline points=\"3.29 7 12 12 20.71 7\"/> <path d=\"m7.5 4.27 9 5.15\"/>", "fuel": " <path d=\"M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5\"/> <path d=\"M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16\"/> <path d=\"M2 21h13\"/> <path d=\"M3 9h11\"/>", "zap": " <path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>", "mail": " <path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /> <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />", "shield": " <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />", "logout": "<path d=\"m16 17 5-5-5-5\" /> <path d=\"M21 12H9\" /> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />"};
     function zsvg(k, sw) {
       return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.85) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ZI[k] || ZI.tag) + '</svg>';
     }
@@ -17777,7 +18115,8 @@
     function renderChart() {
       const target = document.getElementById("cashflowChart");
       if (!target) return;
-      const now = new Date(), year = now.getFullYear(), month = now.getMonth();
+      const zr = window.zRM || { y: new Date().getFullYear(), m: new Date().getMonth() };
+      const now = new Date(zr.y, zr.m, 1), year = now.getFullYear(), month = now.getMonth();
       const days = new Date(year, month + 1, 0).getDate();
       const buckets = [];
       for (let d = 1; d <= days; d += 7) {
@@ -17812,7 +18151,7 @@
           <circle cx="70" cy="70" r="${R}" class="zc-track"/>
           ${total ? `<circle cx="70" cy="70" r="${R}" stroke="url(#zcIn)" class="zc-seg" stroke-dasharray="${Math.max(0, incLen - gap).toFixed(2)} ${C}" transform="rotate(-90 70 70)"/>
           <circle cx="70" cy="70" r="${R}" stroke="url(#zcOut)" class="zc-seg" stroke-dasharray="${Math.max(0, expLen - gap).toFixed(2)} ${C}" stroke-dashoffset="${(-incLen).toFixed(2)}" transform="rotate(-90 70 70)"/>` : ""}
-          <text x="70" y="62" text-anchor="middle" class="zc-ring-cap">Sisa bulan ini</text>
+          <text x="70" y="62" text-anchor="middle" class="zc-ring-cap">Sisa bulan</text>
           <text x="70" y="82" text-anchor="middle" class="zc-ring-val">${zEsc(zShort(net))}</text>
         </svg>`;
 
@@ -17865,9 +18204,10 @@
     function renderCategoryReport() {
       const target = document.getElementById("categoryReport");
       if (!target) return;
-      const expenses = transactions.filter(item => item.type === "expense");
+      const zr = window.zRM || { y: new Date().getFullYear(), m: new Date().getMonth() };
+      const expenses = (window.zMonthTx ? zMonthTx(zr.y, zr.m) : transactions).filter(item => item.type === "expense");
       if (!expenses.length) {
-        target.innerHTML = `<div class="empty">Belum ada data pengeluaran.</div>`;
+        target.innerHTML = `<div class="empty">Belum ada pengeluaran di bulan ini.</div>`;
         return;
       }
       const map = {};
@@ -18171,6 +18511,413 @@
       function init() { setupAuth(); addTxHelpers(); addGreeting(); }
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
       setInterval(() => { if ($("dashboard")?.classList.contains("active")) addGreeting(); }, 30000);
+    })();
+  </script>
+
+  <script>
+    /* ===== v5: laporan per bulan, target/riwayat/e-statement baru, ringkasan akun lengkap ===== */
+    (function () {
+      const $ = id => document.getElementById(id);
+      const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      const now0 = new Date();
+      window.zRM = window.zRM || { y: now0.getFullYear(), m: now0.getMonth() };
+      const ym = (y, m) => y * 12 + m;
+      const txYM = t => { if (!t.date) return null; const [y, m] = t.date.split("-").map(Number); return ym(y, m - 1); };
+      const sum = (arr, type) => arr.filter(t => t.type === type).reduce((s, t) => s + Number(t.amount || 0), 0);
+      window.zMonthTx = function (y, m) { const k = ym(y, m); return transactions.filter(t => txYM(t) === k); };
+      const esc = v => (typeof escapeHTML === "function" ? escapeHTML(v) : zEsc(v));
+      function isoDate(d) { const z = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
+
+      /* ---------- LAPORAN PER BULAN ---------- */
+      function ensureMonthBar() {
+        const sec = $("reports");
+        if (!sec || $("zMonthBar")) return;
+        const bar = document.createElement("div");
+        bar.id = "zMonthBar";
+        bar.innerHTML = `
+          <div class="zmonth">
+            <button type="button" class="znav" id="zPrevM" aria-label="Bulan sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <div class="zmonth-mid"><small>Laporan bulan</small><b id="zMonthLabel"></b></div>
+            <button type="button" class="znav" id="zNextM" aria-label="Bulan berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <div class="zmonth-chips" id="zMonthChips"></div>`;
+        sec.prepend(bar);
+        $("zPrevM").onclick = () => shiftMonth(-1);
+        $("zNextM").onclick = () => shiftMonth(1);
+      }
+      function shiftMonth(d) {
+        let k = ym(zRM.y, zRM.m) + d;
+        const max = ym(now0.getFullYear(), now0.getMonth());
+        if (k > max) k = max;
+        zRM = { y: Math.floor(k / 12), m: k % 12 };
+        renderReports();
+      }
+      function renderMonthBar() {
+        ensureMonthBar();
+        if (!$("zMonthLabel")) return;
+        $("zMonthLabel").textContent = BULAN[zRM.m] + " " + zRM.y;
+        const cur = ym(now0.getFullYear(), now0.getMonth());
+        $("zNextM").disabled = ym(zRM.y, zRM.m) >= cur;
+        // chip: 12 bulan terakhir (yang ada datanya + bulan ini)
+        const keys = new Set(transactions.map(txYM).filter(k => k !== null && k <= cur));
+        keys.add(cur); keys.add(ym(zRM.y, zRM.m));
+        const list = [...keys].sort((a, b) => b - a).slice(0, 12);
+        const chips = $("zMonthChips");
+        chips.innerHTML = list.map(k => {
+          const y = Math.floor(k / 12), m = k % 12, n = transactions.filter(t => txYM(t) === k).length;
+          const label = k === cur ? "Bulan ini" : k === cur - 1 ? "Bulan lalu" : BULAN[m].slice(0, 3) + " " + String(y).slice(2);
+          return `<button type="button" data-k="${k}" class="${k === ym(zRM.y, zRM.m) ? "on" : ""}">${label}<i>${n}</i></button>`;
+        }).join("");
+        chips.querySelectorAll("button").forEach(b => b.onclick = () => { const k = Number(b.dataset.k); zRM = { y: Math.floor(k / 12), m: k % 12 }; renderReports(); });
+        chips.querySelector(".on")?.scrollIntoView({ block: "nearest", inline: "center" });
+      }
+      function cmpText(cur, prev, goodWhenUp) {
+        if (!prev && !cur) return ["Belum ada data", "flat"];
+        if (!prev) return ["Bulan lalu kosong", "flat"];
+        const p = Math.round(((cur - prev) / Math.abs(prev)) * 100);
+        if (p === 0) return ["Sama dgn bulan lalu", "flat"];
+        const up = p > 0;
+        return [(up ? "▲ " : "▼ ") + Math.abs(p) + "% vs bulan lalu", (up === goodWhenUp) ? "up" : "down"];
+      }
+      window.renderReports = function () {
+        renderMonthBar();
+        const list = zMonthTx(zRM.y, zRM.m);
+        const pk = ym(zRM.y, zRM.m) - 1;
+        const prev = zMonthTx(Math.floor(pk / 12), pk % 12);
+        const inc = sum(list, "income"), exp = sum(list, "expense");
+        const pInc = sum(prev, "income"), pExp = sum(prev, "expense");
+        $("reportIncome").textContent = money(inc);
+        $("reportExpense").textContent = money(exp);
+        $("reportNet").textContent = money(inc - exp);
+        const smalls = document.querySelectorAll("#reports .report-stats .stat-card .small");
+        const data = [cmpText(inc, pInc, true), cmpText(exp, pExp, false), cmpText(inc - exp, pInc - pExp, true)];
+        smalls.forEach((el, i) => { if (!data[i]) return; el.textContent = data[i][0]; el.className = "small zcmp " + data[i][1]; });
+        const t1 = document.querySelector("#reports .grid-2 .card:first-child .card-title");
+        if (t1) t1.textContent = "Arus Kas " + BULAN[zRM.m];
+        const t2 = document.querySelector("#reports .grid-2 .card:nth-child(2) .card-title");
+        if (t2) t2.textContent = "Pengeluaran per Kategori";
+        renderChart();
+        renderCategoryReport();
+      };
+
+      /* ---------- RINGKASAN AKUN: semua akun + scroll ---------- */
+      window.renderAccountSummary = function () {
+        const target = $("accountSummary");
+        if (!target) return;
+        if (!accounts.length) { target.classList.remove("zscroll"); target.innerHTML = `<div class="empty">Belum ada akun finansial.</div>`; return; }
+        const total = accounts.reduce((s, a) => s + Number(a.balance || 0), 0);
+        target.innerHTML = `<div class="zacc-total"><span>${accounts.length} akun</span><b>${money(total)}</b></div>` + accounts.map(account => {
+          const providerName = getProviderName(account, account.type);
+          return `<div class="item" role="button" tabindex="0" onclick="showPage('accounts')">
+              <div class="item-icon account-logo-icon">${logoImg(providerName, account.type)}</div>
+              <div class="item-body"><strong>${esc(account.name)}</strong><span>${esc(account.type)} • ${esc(providerName)}</span></div>
+              <div class="amount gold">${money(account.balance)}</div></div>`;
+        }).join("");
+        target.classList.add("zscroll");
+        const upd = () => target.classList.toggle("zend", target.scrollTop + target.clientHeight >= target.scrollHeight - 4);
+        target.onscroll = upd; requestAnimationFrame(upd);
+      };
+
+      /* ---------- TARGET: kartu dengan cincin progres ---------- */
+      window.renderGoals = function () {
+        const target = $("goalList");
+        if (!target) return;
+        $("goalCountPill").textContent = `${goals.length} Target`;
+        if (!goals.length) {
+          target.innerHTML = `<div class="zempty">${zsvg("target")}Belum ada target. Buat target pertamamu di bawah, misalnya Dana Darurat atau Liburan.</div>`;
+          return;
+        }
+        const totalCur = goals.reduce((s, g) => s + Number(g.current || 0), 0);
+        const totalTgt = goals.reduce((s, g) => s + Number(g.target || 0), 0);
+        const C = 2 * Math.PI * 32;
+        const today = new Date(isoDate(new Date()) + "T00:00:00");
+        target.innerHTML = `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="zGoalGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs></svg>
+          <div class="zgoal-sum"><div><small>Total terkumpul</small><b>${money(totalCur)}</b></div><div><small>Dari semua target</small><b>${money(totalTgt)}</b></div></div>` +
+          goals.map(goal => {
+            const cur = Number(goal.current || 0), tgt = Number(goal.target || 1);
+            const pct = Math.min(100, Math.round((cur / tgt) * 100));
+            const left = Math.max(0, tgt - cur);
+            const dl = goal.deadline ? new Date(goal.deadline + "T00:00:00") : null;
+            const days = dl ? Math.round((dl - today) / 86400000) : null;
+            const months = days !== null ? Math.max(1, Math.ceil(days / 30)) : null;
+            const done = pct >= 100;
+            const meta = [];
+            if (done) meta.push(`<span class="done">${zsvg("check")} Target tercapai</span>`);
+            else {
+              if (days !== null) meta.push(days < 0 ? `<span class="late">${zsvg("clock")} Lewat ${Math.abs(days)} hari</span>` : `<span>${zsvg("clock")} ${days} hari lagi</span>`);
+              meta.push(`<span>${zsvg("target")} Kurang ${money(left)}</span>`);
+              if (days !== null && days > 0) meta.push(`<span>${zsvg("calendar")} Nabung ${money(Math.ceil(left / months))}/bln</span>`);
+            }
+            if (goal.deadline) meta.push(`<span>${zsvg("calendar")} ${esc(formatDate(goal.deadline))}</span>`);
+            return `<div class="zgoal ${done ? "done" : ""}">
+              <div class="zgoal-top">
+                <div class="zgoal-ring"><svg viewBox="0 0 76 76"><circle class="bg" cx="38" cy="38" r="32"/><circle class="fg" cx="38" cy="38" r="32" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(2)}"/></svg><span>${pct}%</span></div>
+                <div style="min-width:0"><p class="zgoal-name">${esc(goal.name)}</p><div class="zgoal-amt"><b>${money(cur)}</b> dari ${money(tgt)}</div></div>
+                <button type="button" class="zgoal-del" aria-label="Hapus target" onclick="confirmDeleteGoal(${goal.id})">${zsvg("trash")}</button>
+              </div>
+              <div class="zgoal-meta">${meta.join("")}</div>
+              <button type="button" class="zgoal-add" onclick="addGoalSaving(${goal.id})">${zsvg("plus")} ${done ? "Tambah lagi" : "Tambah Tabungan"}</button>
+            </div>`;
+          }).join("");
+      };
+
+      /* ---------- RIWAYAT: dikelompokkan per tanggal ---------- */
+      function ensureHistoryUI() {
+        const card = document.querySelector("#history .history-card");
+        if (!card || $("zHistList")) return;
+        const search = $("historySearch");
+        if (search && !search.parentElement.querySelector(".zsearch-ic")) {
+          const ic = document.createElement("span"); ic.className = "zsearch-ic"; ic.innerHTML = zsvg("search"); search.before(ic);
+        }
+        const formRow = card.querySelector(".form-row");
+        const filter = document.createElement("div"); filter.className = "zhist-filter"; filter.id = "zHistFilter";
+        filter.innerHTML = `<button type="button" data-v="all">Semua</button><button type="button" data-v="income">Pemasukan</button><button type="button" data-v="expense">Pengeluaran</button>`;
+        formRow.after(filter);
+        filter.querySelectorAll("button").forEach(b => b.onclick = () => { const s = $("historyType"); s.value = b.dataset.v; s.dispatchEvent(new Event("change", { bubbles: true })); renderHistory(); });
+        const sumBox = document.createElement("div"); sumBox.className = "zhist-sum"; sumBox.id = "zHistSum"; filter.after(sumBox);
+        const listBox = document.createElement("div"); listBox.id = "zHistList"; sumBox.after(listBox);
+      }
+      window.renderHistory = function () {
+        ensureHistoryUI();
+        const target = $("zHistList");
+        const searchVal = ($("historySearch")?.value || "").toLowerCase();
+        const type = $("historyType")?.value || "all";
+        document.querySelectorAll("#zHistFilter button").forEach(b => b.classList.toggle("on", b.dataset.v === type));
+        let data = [...transactions];
+        if (type !== "all") data = data.filter(i => i.type === type);
+        if (searchVal) data = data.filter(i => `${i.category} ${i.accountName} ${i.note} ${i.date}`.toLowerCase().includes(searchVal));
+        data.sort((a, b) => String(b.date).localeCompare(String(a.date)) || (Number(b.id) || 0) - (Number(a.id) || 0));
+        const inc = sum(data, "income"), exp = sum(data, "expense");
+        $("zHistSum").innerHTML = `<div><small>Jumlah transaksi</small><b>${data.length}</b></div><div><small>Masuk</small><b style="color:#12a150">${money(inc)}</b></div><div><small>Keluar</small><b style="color:#e5484d">${money(exp)}</b></div>`;
+        if (!data.length) { target.innerHTML = `<div class="zempty">${zsvg("search")}Belum ada transaksi yang cocok.</div>`; return; }
+        const today = isoDate(new Date()); const y = new Date(); y.setDate(y.getDate() - 1); const yest = isoDate(y);
+        const groups = {};
+        data.forEach(i => (groups[i.date] = groups[i.date] || []).push(i));
+        target.innerHTML = Object.keys(groups).map(d => {
+          const items = groups[d];
+          const net = sum(items, "income") - sum(items, "expense");
+          const label = d === today ? "Hari ini" : d === yest ? "Kemarin" : formatDate(d);
+          return `<div class="zhist-day">${esc(label)}<span>${net >= 0 ? "+" : "−"} ${money(Math.abs(net))}</span></div>` + items.map(i => {
+            const [k, tone] = zCatIcon(i.type, i.category);
+            const isIn = i.type === "income";
+            return `<div class="zhist-row">
+              <div class="item-icon zi-tile ${isIn ? "zi-in" : "zi-out"}" data-tone="${tone}">${zsvg(k)}</div>
+              <div style="min-width:0"><strong>${esc(i.category)}</strong><small>${esc(i.note || (isIn ? "Pemasukan" : "Pengeluaran"))} • ${esc(i.accountName || "-")}</small></div>
+              <div class="zamt ${isIn ? "in" : "out"}">${isIn ? "+" : "−"} ${money(i.amount)}</div>
+              <button type="button" class="zdel" aria-label="Hapus transaksi" onclick="confirmDeleteTransaction(${typeof i.id === "number" ? i.id : `'${String(i.id).replace(/'/g, "")}'`})">${zsvg("trash")}</button>
+            </div>`;
+          }).join("");
+        }).join("");
+      };
+
+      /* ---------- E-STATEMENT ---------- */
+      function ensureStatementUI() {
+        const card = document.querySelector("#statement > .card");
+        if (!card || $("zStPresets")) return;
+        const icons = { "generateStatement()": "file", "downloadCSV()": "receipt", "downloadStatementHTML()": "package", "window.print()": "check" };
+        card.querySelectorAll(".statement-actions .btn").forEach(b => {
+          const k = icons[b.getAttribute("onclick")] || "file";
+          if (!b.querySelector(".zst-ic")) b.innerHTML = `<span class="zst-ic">${zsvg(k === "check" ? "file" : k)}</span><span>${b.textContent.trim()}</span>`;
+        });
+        const pre = document.createElement("div"); pre.className = "zst-presets"; pre.id = "zStPresets";
+        const opts = [["m0", "Bulan ini"], ["m1", "Bulan lalu"], ["m3", "3 bulan"], ["y", "Tahun ini"], ["all", "Semua"]];
+        pre.innerHTML = opts.map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join("");
+        card.querySelector(".form-row").before(pre);
+        pre.querySelectorAll("button").forEach(b => b.onclick = () => {
+          const n = new Date(); let s, e = n;
+          if (b.dataset.k === "m0") s = new Date(n.getFullYear(), n.getMonth(), 1);
+          if (b.dataset.k === "m1") { s = new Date(n.getFullYear(), n.getMonth() - 1, 1); e = new Date(n.getFullYear(), n.getMonth(), 0); }
+          if (b.dataset.k === "m3") s = new Date(n.getFullYear(), n.getMonth() - 2, 1);
+          if (b.dataset.k === "y") s = new Date(n.getFullYear(), 0, 1);
+          $("statementStart").value = s ? isoDate(s) : "";
+          $("statementEnd").value = b.dataset.k === "all" ? "" : isoDate(e);
+          pre.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+          generateStatement(false);
+          $("statementOutput").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        ["statementStart", "statementEnd"].forEach(id => $(id)?.addEventListener("change", () => { pre.querySelectorAll("button").forEach(x => x.classList.remove("on")); generateStatement(false); }));
+      }
+      window.generateStatement = function (showMessage = true) {
+        ensureStatementUI();
+        const target = $("statementOutput");
+        if (!target) return;
+        const data = filterStatementTransactions();
+        const start = $("statementStart").value, end = $("statementEnd").value;
+        const inc = sum(data, "income"), exp = sum(data, "expense");
+        const totalBalance = accounts.reduce((s, a) => s + Number(a.balance || 0), 0);
+        const rows = [...data].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        target.classList.add("zst");
+        target.innerHTML = `
+          <div class="zst-banner">
+            <small>E-Statement</small>
+            <h3>${esc(currentBrandName)}</h3>
+            <p>Periode ${start ? esc(formatDate(start)) : "Awal"} – ${end ? esc(formatDate(end)) : "Sekarang"}</p>
+            <div class="zst-bal">Total saldo semua akun<b>${money(totalBalance)}</b></div>
+          </div>
+          <div class="zst-tiles">
+            <div><small>Pemasukan</small><b style="color:#12a150">${money(inc)}</b></div>
+            <div><small>Pengeluaran</small><b style="color:#e5484d">${money(exp)}</b></div>
+            <div><small>Net</small><b>${money(inc - exp)}</b></div>
+          </div>
+          <div class="zst-list">${rows.length ? rows.map(i => {
+            const [k, tone] = zCatIcon(i.type, i.category); const isIn = i.type === "income";
+            return `<div class="zhist-row" style="grid-template-columns:44px minmax(0,1fr) auto">
+              <div class="item-icon zi-tile ${isIn ? "zi-in" : "zi-out"}" data-tone="${tone}">${zsvg(k)}</div>
+              <div style="min-width:0"><strong>${esc(i.category)}</strong><small>${esc(formatDate(i.date))} • ${esc(i.accountName || "-")}${i.note ? " • " + esc(i.note) : ""}</small></div>
+              <div class="zamt ${isIn ? "in" : "out"}">${isIn ? "+" : "−"} ${money(i.amount)}</div></div>`;
+          }).join("") : `<div class="zempty">${zsvg("file")}Tidak ada transaksi pada periode ini.</div>`}</div>
+          <div class="zst-print"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Akun</th><th>Catatan</th><th>Nominal</th></tr></thead><tbody>
+            ${rows.map(i => `<tr><td>${esc(formatDate(i.date))}</td><td>${i.type === "income" ? "Pemasukan" : "Pengeluaran"}</td><td>${esc(i.category)}</td><td>${esc(i.accountName || "-")}</td><td>${esc(i.note || "-")}</td><td>${i.type === "income" ? "+" : "-"} ${money(i.amount)}</td></tr>`).join("")}
+          </tbody></table></div>
+          <div class="zst-foot">Dicetak dari ${esc(currentBrandName)} pada ${new Date().toLocaleString("id-ID")} • ${rows.length} transaksi</div>`;
+        if (showMessage) showToast("E-Statement berhasil dibuat.");
+      };
+
+      /* ---------- PIN: titik terisi saat mengetik ---------- */
+      function pinDots() {
+        const inp = $("pinGateInput"); if (!inp) return;
+        const dots = document.querySelectorAll("#pinGateScreen .pin-dots span");
+        const upd = () => dots.forEach((d, i) => d.classList.toggle("on", i < inp.value.length));
+        inp.addEventListener("input", upd); upd();
+      }
+
+      function boot() {
+        pinDots();
+        try { ensureStatementUI(); } catch (e) {}
+        try { if (typeof transactions !== "undefined") { renderAccountSummary(); renderGoals(); renderHistory(); renderReports(); } } catch (e) {}
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+    })();
+  </script>
+
+  <script>
+    /* ===== v6: halaman Profil/Pengaturan baru (elemen lama dipindah, ID & fungsi tetap) ===== */
+    (function () {
+      const $ = id => document.getElementById(id);
+      const chev = '<svg class="zrow-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+      function row(o) {
+        const r = document.createElement("div");
+        r.className = "zrow" + (o.danger ? " danger" : "") + (o.inline ? " inline" : "");
+        r.innerHTML = `<button type="button" class="zrow-head"><span class="zi-tile" data-tone="${o.tone || "sky"}">${zsvg(o.icon)}</span><span class="zrow-t"><b>${o.title}</b>${o.sub ? `<small>${o.sub}</small>` : ""}</span><span class="zrow-v"></span>${o.inline || o.action ? "" : chev}</button>${o.action || o.inline ? "" : '<div class="zrow-body"><div class="zrow-inner"></div></div>'}`;
+        const head = r.querySelector(".zrow-head");
+        if (o.value) r.querySelector(".zrow-v").appendChild(o.value);
+        if (o.action) head.onclick = o.action;
+        else if (o.inline) { head.classList.add("static"); r.appendChild(o.inline); }
+        else {
+          const inner = r.querySelector(".zrow-inner");
+          (o.body || []).forEach(n => n && inner.appendChild(n));
+          head.onclick = () => {
+            const open = !r.classList.contains("open");
+            r.parentElement.querySelectorAll(".zrow.open").forEach(x => x !== r && x.classList.remove("open"));
+            r.classList.toggle("open", open);
+            if (open) setTimeout(() => r.scrollIntoView({ behavior: "smooth", block: "nearest" }), 260);
+          };
+        }
+        return r;
+      }
+      function group(title, rows) {
+        const g = document.createElement("section");
+        g.className = "zgroup";
+        g.innerHTML = `<h4>${title}</h4><div class="zgroup-box"></div>`;
+        rows.forEach(r => g.querySelector(".zgroup-box").appendChild(r));
+        return g;
+      }
+      function email() {
+        try { return (typeof getStoredSupabaseSession === "function" && getStoredSupabaseSession()?.user?.email) || ""; } catch (e) { return ""; }
+      }
+      function refreshHeader() {
+        const em = $("zProfEmail"); if (em) em.textContent = email() || "Akun aktif";
+        const th = $("zThemeVal"); if (th) th.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "Gelap" : "Terang";
+        const df = $("dateFormatSelect"), dv = $("zDateVal"); if (df && dv) dv.textContent = df.options[df.selectedIndex]?.text || "";
+      }
+
+      function build() {
+        const sec = $("settings");
+        if (!sec || $("zSet")) return;
+        const legacy = document.createElement("div");
+        legacy.id = "zLegacy"; legacy.hidden = true;
+        const wrap = document.createElement("div");
+        wrap.id = "zSet"; wrap.className = "zset";
+
+        // Header profil
+        const head = document.createElement("div");
+        head.className = "zprof";
+        head.innerHTML = `
+          <div class="zprof-av"><label class="zprof-cam" title="Ganti foto">${zsvg("user")}</label></div>
+          <div class="zprof-name"></div>
+          <div class="zprof-mail" id="zProfEmail"></div>
+          <div class="zprof-stats">
+            <button type="button" onclick="showPage('accounts')"><b data-s="acc"></b><small>Akun</small></button>
+            <button type="button" onclick="showPage('history')"><b data-s="tx"></b><small>Transaksi</small></button>
+            <button type="button" onclick="showPage('goals')"><b data-s="goal"></b><small>Target</small></button>
+          </div>`;
+        head.querySelector(".zprof-av").prepend($("settingsProfileAvatar"));
+        head.querySelector(".zprof-name").appendChild($("settingsProfileName"));
+        head.querySelector('[data-s="acc"]').appendChild($("settingsAccountCount"));
+        head.querySelector('[data-s="tx"]').appendChild($("settingsTransactionCount"));
+        head.querySelector('[data-s="goal"]').appendChild($("settingsGoalCount"));
+        const cam = head.querySelector(".zprof-cam");
+        cam.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>';
+        cam.onclick = () => $("profilePhotoInput")?.click();
+        wrap.appendChild(head);
+
+        // Ambil bagian lama yang masih berguna
+        const profileForm = $("profileNameInput")?.closest(".form");
+        const themeOpts = document.querySelector("#settings .theme-options");
+        const langLabel = $("languageSelect")?.closest("label");
+        const pinStack = $("pinInput")?.closest(".setting-stack");
+        const pinHint = document.querySelector("#settings .pin-hint");
+        const catForm = $("customCategoryName")?.closest(".form");
+        const catList = $("categorySettingsList");
+        const dateForm = $("dateFormatSelect")?.closest(".form");
+        const pwForm = $("oldPassword")?.closest(".form");
+        const backupForm = document.querySelector('#settings [onclick="exportBackup()"]')?.closest(".form");
+        const resetStack = document.querySelector('#settings [onclick="resetAllData()"]')?.closest(".setting-stack");
+
+        const pinBadge = $("pinStatusBadge");
+        const langBadge = $("settingsLanguageInfo");
+        const span = (id, t) => { const s = document.createElement("span"); s.id = id; s.textContent = t || ""; return s; };
+
+        wrap.appendChild(group("Akun", [
+          row({ icon: "user", tone: "sky", title: "Edit profil", sub: "Nama tampilan & foto", body: [profileForm] }),
+          row({ icon: "lock", tone: "indigo", title: "Ubah password", sub: "Ganti password login", body: [pwForm] })
+        ]));
+        wrap.appendChild(group("Tampilan", [
+          row({ icon: "sun", tone: "amber", title: "Mode tampilan", value: span("zThemeVal"), body: [themeOpts] }),
+          row({ icon: "cloud", tone: "teal", title: "Bahasa", value: langBadge, body: [langLabel] }),
+          row({ icon: "calendar", tone: "violet", title: "Format tanggal", value: span("zDateVal"), body: [dateForm] })
+        ]));
+        wrap.appendChild(group("Keamanan", [
+          row({ icon: "shield", tone: "green", title: "PIN masuk", sub: "Kunci aplikasi dengan PIN 4–6 digit", value: pinBadge, body: [pinStack, pinHint] })
+        ]));
+        wrap.appendChild(group("Data", [
+          row({ icon: "tag", tone: "pink", title: "Kategori saya", sub: "Tambah kategori pemasukan/pengeluaran", body: [catForm, catList] }),
+          row({ icon: "package", tone: "blue", title: "Backup & restore", sub: "Simpan atau pulihkan data (JSON)", body: [backupForm] }),
+          row({ icon: "trash", tone: "red", title: "Reset data", sub: "Hapus data keuangan atau akun login", danger: true, body: [resetStack] })
+        ]));
+        const out = document.createElement("button");
+        out.type = "button"; out.className = "zlogout";
+        out.innerHTML = zsvg("logout") + "<span>Keluar dari akun</span>";
+        out.onclick = () => logout();
+        wrap.appendChild(out);
+
+        // Sisanya (tidak berguna untuk user) disembunyikan, tetap ada agar kode lama aman
+        [...sec.children].forEach(c => legacy.appendChild(c));
+        sec.appendChild(wrap);
+        sec.appendChild(legacy);
+
+        // Sidebar: kartu info teknis disembunyikan
+        document.querySelectorAll(".sidebar .premium-card").forEach((c, i) => { if (i === 0) c.hidden = true; });
+
+        $("dateFormatSelect")?.addEventListener("change", refreshHeader);
+        refreshHeader();
+      }
+
+      const origShow = window.showPage;
+      window.showPage = function (id) { const r = origShow.apply(this, arguments); if (id === "settings") { build(); refreshHeader(); } return r; };
+      const origTheme = window.changeTheme;
+      if (typeof origTheme === "function") window.changeTheme = function () { const r = origTheme.apply(this, arguments); setTimeout(refreshHeader, 50); return r; };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
     })();
   </script>
 
