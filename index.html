@@ -20435,6 +20435,10 @@
       function openPanel() {
         ensurePanel(); check(); renderList();
         requestAnimationFrame(() => $("zNotifPanel").classList.add("show"));
+        // dibuka = dianggap sudah dibaca: angka di lonceng hilang (titik biru di daftar tetap terlihat kali ini)
+        const st = store(); let changed = false;
+        st.items.forEach(i => { if (!i.read) { i.read = true; changed = true; } });
+        if (changed) { save(K(), st); renderBell(); }
       }
 
       /* ---------- Pengaturan notifikasi di Profil ---------- */
