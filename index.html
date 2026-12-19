@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <script>(function(){var d=document.documentElement;if(window.zNative&&window.zNative.isApp)d.classList.add("zapp");if(/Android/i.test(navigator.userAgent))d.classList.add("zandroid");})();</script>
+  <script>(function(){var d=document.documentElement;if((window.zNative&&window.zNative.isApp)||/; wv\)/.test(navigator.userAgent))d.classList.add("zapp");if(/Android/i.test(navigator.userAgent))d.classList.add("zandroid");})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>zakiy Money Management</title>
@@ -11435,10 +11435,24 @@
       html.zandroid:root:not(#zz):not(#zy) body main > header.topbar.zfix {
         -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
         background: linear-gradient(135deg, rgba(248,252,255,.97), rgba(232,245,255,.95)) !important;
-        transform: translateZ(0); will-change: transform; contain: layout paint;
+        transform: translateZ(0); will-change: transform;
       }
       html.zandroid[data-theme="dark"]:root:not(#zz):not(#zy) body main > header.topbar.zfix { background: linear-gradient(135deg, rgba(30,41,59,.97), rgba(15,23,42,.95)) !important; }
     }
+
+      /* v25: angka notifikasi tidak terpotong, tulisan mode lokal disembunyikan */
+    html:root:not(#zz):not(#zy) body main > header.topbar .quick-actions .top-act.zbell { overflow: visible !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .quick-actions { overflow: visible !important; overflow-x: visible !important; overflow-y: visible !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .zbell .zbadge { top: -5px !important; right: -5px !important; z-index: 3 !important; }
+    html:root:not(#zz) body #storageModeText { display: none !important; }
+
+  
+    /* v26: catat cepat dihapus, label Nominal diberi jarak, placeholder lebih kecil */
+    html:root:not(#zz) body #zQuickTx, html:root:not(#zz) body #zQuickDash { display: none !important; }
+    html:root:not(#zz):not(#zy) body .tx-amount-label { display: block !important; margin-top: 22px !important; font: 600 13px/1.4 var(--g-font) !important; letter-spacing: .02em !important; color: var(--g-muted) !important; }
+    html:root:not(#zz):not(#zy) body #txAmount { margin-top: 10px !important; }
+    html:root:not(#zz):not(#zy) body #txAmount::placeholder { font-size: 18px !important; font-weight: 600 !important; letter-spacing: 0 !important; color: #94a3b8 !important; opacity: 1 !important; }
+    html:root:not(#zz):not(#zy) body #txAmount::-webkit-input-placeholder { font-size: 18px !important; font-weight: 600 !important; letter-spacing: 0 !important; color: #94a3b8 !important; }
 
   </style>
 </head>
@@ -19777,9 +19791,7 @@
           row({ icon: "lock", tone: "indigo", title: "Ubah password", sub: "Ganti password login", body: [pwForm] })
         ]));
         wrap.appendChild(group("Tampilan", [
-          row({ icon: "sun", tone: "amber", title: "Mode tampilan", value: span("zThemeVal"), body: [themeOpts] }),
-          row({ icon: "globe", tone: "teal", title: "Bahasa", value: langBadge, body: [langLabel] }),
-          row({ icon: "calendar", tone: "violet", title: "Format tanggal", value: span("zDateVal"), body: [dateForm] })
+          row({ icon: "sun", tone: "amber", title: "Mode tampilan", value: span("zThemeVal"), body: [themeOpts] })
         ]));
         wrap.appendChild(group("Keamanan", [
           row({ icon: "shield", tone: "green", title: "PIN masuk", sub: "Kunci aplikasi dengan PIN 4–6 digit", value: pinBadge, body: [pinStack, pinHint] })
@@ -21989,5 +22001,101 @@
       setTimeout(paintChip, 1500);
     })();
   </script>
+  <script>
+    /* ===== v25: notifikasi login dari perangkat lain ===== */
+    (function () {
+      const DKEY = "zakiy_device_id";
+      let did = localStorage.getItem(DKEY);
+      if (!did) { did = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); try { localStorage.setItem(DKEY, did); } catch (e) {} }
+
+      async function deviceName() {
+        const ua = navigator.userAgent;
+        let os = "Perangkat", model = "", br = "";
+        if (/iPhone/.test(ua)) os = "iPhone";
+        else if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) os = "iPad";
+        else if (/Android/.test(ua)) os = "Android";
+        else if (/Windows/.test(ua)) os = "Windows";
+        else if (/Macintosh|Mac OS X/.test(ua)) os = "Mac";
+        else if (/CrOS/.test(ua)) os = "Chromebook";
+        else if (/Linux/.test(ua)) os = "Linux";
+        try {
+          if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+            const h = await navigator.userAgentData.getHighEntropyValues(["model"]);
+            if (h && h.model) model = h.model;
+          }
+        } catch (e) {}
+        if (!model && os === "Android") { const m = ua.match(/Android [\d.]+; ([^;)]+)/); if (m && m[1].trim() !== "K" && m[1].trim() !== "wv") model = m[1].trim(); }
+        if (/; wv\)/.test(ua) || (window.zNative && window.zNative.isApp)) br = "Aplikasi Zakiy Money";
+        else if (/EdgA?\/|Edg\//.test(ua)) br = "Edge";
+        else if (/SamsungBrowser/.test(ua)) br = "Samsung Internet";
+        else if (/OPR\//.test(ua)) br = "Opera";
+        else if (/Firefox|FxiOS/.test(ua)) br = "Firefox";
+        else if (/CriOS|Chrome\//.test(ua)) br = "Chrome";
+        else if (/Safari/.test(ua)) br = "Safari";
+        return [os + (model ? " " + model : ""), br].filter(Boolean).join(" · ");
+      }
+      const fmt = t => { try { return new Date(Number(t)).toLocaleString("id-ID", { weekday: "long", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } };
+
+      let busy = false;
+      async function record() {
+        if (busy || typeof currentUserEmail === "undefined" || !currentUserEmail) return;
+        busy = true;
+        try {
+          const s = typeof getStoredSupabaseSession === "function" ? getStoredSupabaseSession() : null;
+          const signKey = String(s?.user?.last_sign_in_at || s?.access_token?.slice(-16) || "local");
+          const MK = "zakiy_login_mark_" + currentUserEmail;
+          const u = await getOne("users", currentUserEmail);
+          if (!u) return;
+          const logins = Array.isArray(u.logins) ? u.logins : [];
+          const mine = logins.find(l => l.id === did);
+          const name = await deviceName();
+          const isNew = !mine || localStorage.getItem(MK) !== signKey;
+          if (isNew) {
+            u.logins = [{ id: did, name, at: Date.now(), last: Date.now() }, ...logins.filter(l => l.id !== did)].slice(0, 15);
+            try { localStorage.setItem(MK, signKey); } catch (e) {}
+          } else {
+            if (Date.now() - Number(mine.last || 0) < 6 * 3600e3 && mine.name === name) return;
+            mine.last = Date.now(); mine.name = name; u.logins = logins;
+          }
+          u.updatedAt = new Date().toISOString();
+          await putData("users", u);
+        } catch (e) {} finally { busy = false; }
+      }
+
+      async function check() {
+        if (typeof currentUserEmail === "undefined" || !currentUserEmail || typeof window.zNotify !== "function") return;
+        try {
+          const u = await getOne("users", currentUserEmail);
+          const logins = Array.isArray(u?.logins) ? u.logins : [];
+          const SK = "zakiy_login_seen_" + currentUserEmail;
+          let seen = Number(localStorage.getItem(SK) || 0);
+          if (!seen) seen = Date.now() - 7 * 864e5;
+          let max = seen;
+          logins.filter(l => l.id !== did && Number(l.at) > seen).sort((a, b) => a.at - b.at).forEach(l => {
+            window.zNotify("login-" + l.id + "-" + l.at, {
+              type: "alert", icon: "shield", tone: "amber",
+              title: "Login dari perangkat lain",
+              text: `Akunmu masuk di ${l.name || "perangkat lain"} pada ${fmt(l.at)}. Kalau bukan kamu, segera ganti password di Profil.`,
+              page: "settings"
+            });
+            max = Math.max(max, Number(l.at));
+          });
+          try { localStorage.setItem(SK, String(max)); } catch (e) {}
+        } catch (e) {}
+      }
+      window.zLoginDevices = async () => { const u = await getOne("users", currentUserEmail); return (u?.logins || []).map(l => ({ ...l, ini: l.id === did })); };
+
+      const origSet = window.setLoggedUser;
+      if (typeof origSet === "function") window.setLoggedUser = async function () {
+        const r = await origSet.apply(this, arguments);
+        setTimeout(async () => { await record(); await check(); }, 2500);
+        return r;
+      };
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+      setInterval(() => { if (!document.hidden) check(); }, 120000);
+      setTimeout(async () => { await record(); await check(); }, 4000);
+    })();
+  </script>
+  <script>(function(){const k=()=>{document.getElementById("zQuickTx")?.remove();document.getElementById("zQuickDash")?.remove();};new MutationObserver(k).observe(document.body,{childList:true,subtree:true});k();})();</script>
 </body>
 </html>
