@@ -11305,6 +11305,28 @@
     html:root:not(#zz) body .zshort .zs-badge { top: -4px; right: 0; }
     /* panah kecil masuk/keluar tetap terlihat */
     html:root:not(#zz) body .zi-tile.zfx.zi-in::after, html:root:not(#zz) body .zi-tile.zfx.zi-out::after { right: -4px; bottom: -4px; }
+      /* ===================== TAMPIL SEDIKIT / BANYAK ===================== */
+    html:root:not(#zz) body #accountSummary.zscroll, html:root:not(#zz) body #accountSummary { max-height: none !important; overflow: visible !important; -webkit-mask: none !important; mask: none !important; }
+    html:root:not(#zz) body #accountSummary .item.zhide { display: none !important; }
+    html:root:not(#zz) body .zmore {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; min-height: 44px; border: 0; border-radius: 14px;
+      background: rgba(14, 165, 233, .08); color: #0369a1; font: 700 13.5px var(--g-font); cursor: pointer;
+    }
+    html[data-theme="dark"] body .zmore { color: #7dd3fc !important; background: rgba(125, 211, 252, .08) !important; }
+    html:root:not(#zz) body .zmore em { font-style: normal; font-weight: 600; opacity: .7; }
+    html:root:not(#zz) body .zmore svg { width: 17px; height: 17px; transition: transform .3s var(--z-ease); }
+    html:root:not(#zz) body .zmore.open svg { transform: rotate(180deg); }
+    /* baris lebih rapi: tanpa kotak per baris, hanya garis pemisah tipis */
+    html:root:not(#zz) body #recentTransactions .zhist-row, html:root:not(#zz) body #accountSummary .item {
+      background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--g-line-2) !important; border-radius: 0 !important; box-shadow: none !important;
+      padding: 12px 2px !important; margin: 0 !important;
+    }
+    html:root:not(#zz) body #recentTransactions .zhist-row:last-child, html:root:not(#zz) body #accountSummary .item:last-of-type { border-bottom: 0 !important; }
+    html:root:not(#zz) body #recentTransactions .zhist-row .zi-tile { width: 44px !important; height: 44px !important; min-width: 44px !important; }
+    html:root:not(#zz) body #recentTransactions .zhist-row strong { font-size: 15px !important; }
+    html:root:not(#zz) body #recentTransactions .zhist-row small { font-size: 12.5px !important; }
+    html:root:not(#zz) body #recentTransactions .zhist-row .zamt { font-size: 14.5px !important; }
+
   </style>
 </head>
 <body>
@@ -21471,6 +21493,54 @@
       const ps = window.showPage;
       window.showPage = function (id) { const r = ps.apply(this, arguments); if (id === "dashboard") setTimeout(apply, 60); return r; };
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(apply, 300)); else setTimeout(apply, 300);
+    })();
+  </script>
+
+  <script>
+    /* ===== Transaksi Terbaru & Ringkasan Akun: tampil sedikit, bisa dibuka lebih banyak ===== */
+    (function () {
+      const $ = id => document.getElementById(id);
+      const KEY = "zakiy_expand_";
+      const isOpen = k => localStorage.getItem(KEY + k) === "1";
+      const setOpen = (k, v) => localStorage.setItem(KEY + k, v ? "1" : "0");
+      const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+      function toggleBtn(container, key, total, shown, few, rerender) {
+        let b = container.parentElement.querySelector(`.zmore[data-k="${key}"]`);
+        if (total <= few) { b?.remove(); return; }
+        if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "zmore"; b.dataset.k = key; container.after(b); }
+        const open = isOpen(key);
+        b.classList.toggle("open", open);
+        b.innerHTML = open ? `Tampilkan lebih sedikit ${CHEV}` : `Tampilkan lebih banyak <em>(${total - shown})</em> ${CHEV}`;
+        b.onclick = () => { setOpen(key, !open); rerender(); if (open) container.closest(".card")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+      }
+
+      // Transaksi Terbaru: 3 → 10
+      window.renderRecentTransactions = function () {
+        const target = $("recentTransactions"); if (!target) return;
+        const FEW = 3, MANY = 10;
+        if (!transactions.length) {
+          target.innerHTML = `<div class="empty">Belum ada transaksi. Ketuk <b>Catat Transaksi</b> untuk mulai mencatat.</div>`;
+          target.parentElement.querySelector('.zmore[data-k="recent"]')?.remove(); return;
+        }
+        const n = isOpen("recent") ? MANY : FEW;
+        const list = transactions.slice(0, n);
+        target.innerHTML = list.map(i => window.zRowHTML(i, false)).join("");
+        toggleBtn(target, "recent", Math.min(transactions.length, MANY), list.length, FEW, window.renderRecentTransactions);
+      };
+
+      // Ringkasan Akun: 3 akun → semua
+      const prevAS = window.renderAccountSummary;
+      window.renderAccountSummary = function () {
+        const r = prevAS.apply(this, arguments);
+        const target = $("accountSummary"); if (!target) return r;
+        target.classList.remove("zscroll");
+        const items = [...target.querySelectorAll(".item")];
+        const open = isOpen("acc");
+        items.forEach((it, i) => it.classList.toggle("zhide", !open && i >= 3));
+        toggleBtn(target, "acc", items.length, open ? items.length : Math.min(3, items.length), 3, window.renderAccountSummary);
+        return r;
+      };
+      setTimeout(() => { try { renderRecentTransactions(); renderAccountSummary(); } catch (e) {} }, 500);
     })();
   </script>
 
