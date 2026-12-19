@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <script>(function(){var d=document.documentElement;if(window.zNative&&window.zNative.isApp)d.classList.add("zapp");if(/Android/i.test(navigator.userAgent))d.classList.add("zandroid");})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>zakiy Money Management</title>
@@ -11427,6 +11428,18 @@
     html:root:not(#zz) body #zSyncChip { display: inline-flex; align-items: center; margin-top: 4px; padding: 3px 9px; border: 0; border-radius: 99px; font: 700 10.5px/1.3 var(--g-font); color: #0369a1; background: rgba(14, 165, 233, .12); cursor: pointer; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     html:root:not(#zz) body #zSyncChip.off { color: #b45309; background: rgba(245, 158, 11, .15); }
 
+  
+    /* v23: APK Android: jarak atas tidak dobel, bar lebih ringan saat digulir */
+    @media (max-width: 960px) {
+      html.zapp:root:not(#zz):not(#zy) body main > header.topbar.zfix { top: 8px !important; }
+      html.zandroid:root:not(#zz):not(#zy) body main > header.topbar.zfix {
+        -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+        background: linear-gradient(135deg, rgba(248,252,255,.97), rgba(232,245,255,.95)) !important;
+        transform: translateZ(0); will-change: transform; contain: layout paint;
+      }
+      html.zandroid[data-theme="dark"]:root:not(#zz):not(#zy) body main > header.topbar.zfix { background: linear-gradient(135deg, rgba(30,41,59,.97), rgba(15,23,42,.95)) !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -21741,7 +21754,7 @@
       function fit() {
         if (!mq.matches) { bar.classList.remove("zfix"); sp.style.height = "0px"; return; }
         bar.classList.add("zfix");
-        sp.style.height = (bar.offsetHeight + 14) + "px";
+        const topPx = parseFloat(getComputedStyle(bar).top) || 8; sp.style.height = Math.round(bar.offsetHeight + topPx + 6) + "px";
       }
       let t = false;
       const onScroll = () => { if (t) return; t = true; requestAnimationFrame(() => { bar.classList.toggle("zscrolled", (window.scrollY || document.documentElement.scrollTop) > 6); t = false; }); };
