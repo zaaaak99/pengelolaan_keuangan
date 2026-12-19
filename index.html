@@ -11290,6 +11290,21 @@
     .zfc-sheet .split { display: flex; justify-content: space-between; align-items: center; }
     .zfc-sheet .card-title { margin: 0; font: 750 20px var(--g-font); }
 
+      /* ===================== IKON BERWARNA ===================== */
+    html:root:not(#zz) body .zi-tile.zfx {
+      background: var(--g-glass-strong) !important; border: 1px solid var(--g-line) !important;
+      box-shadow: 0 4px 12px rgba(14, 116, 184, .08) !important; filter: none !important;
+    }
+    html:root:not(#zz) body .zi-tile.zfx .zfi { width: 66%; height: 66%; display: block; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .10)); }
+    html[data-theme="dark"] body .zi-tile.zfx { background: rgba(255, 255, 255, .07) !important; border-color: rgba(255, 255, 255, .1) !important; }
+    /* menu ikon: tanpa kotak, ikon besar seperti aplikasi dompet digital */
+    html:root:not(#zz) body .zshort { gap: 16px 4px !important; padding: 18px 8px 16px !important; }
+    html:root:not(#zz) body .zshort .zi-tile.zfx { background: transparent !important; border: 0 !important; box-shadow: none !important; width: 52px !important; height: 46px !important; min-width: 52px !important; }
+    html:root:not(#zz) body .zshort .zi-tile.zfx .zfi { width: 42px; height: 42px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .12)); }
+    html:root:not(#zz) body .zshort button { font-size: 12px !important; font-weight: 600 !important; gap: 6px !important; }
+    html:root:not(#zz) body .zshort .zs-badge { top: -4px; right: 0; }
+    /* panah kecil masuk/keluar tetap terlihat */
+    html:root:not(#zz) body .zi-tile.zfx.zi-in::after, html:root:not(#zz) body .zi-tile.zfx.zi-out::after { right: -4px; bottom: -4px; }
   </style>
 </head>
 <body>
@@ -18928,6 +18943,79 @@
       target.innerHTML = donut + `<div class="zd-list">${list}</div>`;
     }
   </script>
+  <script>
+    /* ===== Ikon berwarna (gaya ilustrasi datar) untuk semua tile ikon ===== */
+    (function () {
+      const W = b => `<svg class="zfi" viewBox="0 0 48 48" aria-hidden="true">${b}</svg>`;
+      const ST = (d, c, w = 3.5) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      const ZF = {
+        food: W(`${ST("M30 5 22 21", "#92400E", 3)}${ST("M37 7 27 21", "#B45309", 3)}<rect x="4" y="20" width="40" height="5" rx="2.5" fill="#FDBA74"/><path d="M6 25h36a18 16 0 0 1-36 0z" fill="#F97316"/><path d="M12 29h24" stroke="#FED7AA" stroke-width="2.5" stroke-linecap="round"/><rect x="16" y="39" width="16" height="5" rx="2.5" fill="#EA580C"/>`),
+        car: W(`<path d="M7 27l4.4-10.6A4 4 0 0 1 15.1 14h17.8a4 4 0 0 1 3.7 2.4L41 27v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="#3B82F6"/><path d="M13.5 25l3-7.5h15l3 7.5z" fill="#DBEAFE"/><rect x="10" y="29" width="6" height="3.5" rx="1.75" fill="#FDE68A"/><rect x="32" y="29" width="6" height="3.5" rx="1.75" fill="#FDE68A"/><circle cx="15" cy="38" r="5" fill="#1E3A8A"/><circle cx="33" cy="38" r="5" fill="#1E3A8A"/><circle cx="15" cy="38" r="2" fill="#93C5FD"/><circle cx="33" cy="38" r="2" fill="#93C5FD"/>`),
+        zap: W(`<circle cx="24" cy="24" r="20" fill="#14B8A6"/><circle cx="24" cy="24" r="15" fill="#2DD4BF"/><path d="M27 8 14 27h9.5L20 40l14-20h-9.5z" fill="#FDE047"/>`),
+        phone: W(`<rect x="12" y="3" width="24" height="42" rx="6" fill="#EF4444"/><rect x="15.5" y="9" width="17" height="27" rx="3" fill="#FEE2E2"/><rect x="19" y="14" width="10" height="3" rx="1.5" fill="#FCA5A5"/><rect x="19" y="20" width="7" height="3" rx="1.5" fill="#FCA5A5"/><circle cx="24" cy="40.5" r="2" fill="#FECACA"/>`),
+        bag: W(`${ST("M16 18v-4a8 8 0 0 1 16 0v4", "#9D174D", 3.2)}<path d="M8 16h32l-2.4 25.4A4 4 0 0 1 33.6 45H14.4a4 4 0 0 1-4-3.6z" fill="#EC4899"/><path d="M8 16h32l-.6 6H8.6z" fill="#F472B6"/><circle cx="16" cy="21" r="2.2" fill="#FCE7F3"/><circle cx="32" cy="21" r="2.2" fill="#FCE7F3"/>`),
+        health: W(`<rect x="5" y="5" width="38" height="38" rx="11" fill="#EF4444"/><rect x="5" y="5" width="38" height="19" rx="11" fill="#F87171"/><path d="M19.5 12h9v7.5H36v9h-7.5V36h-9v-7.5H12v-9h7.5z" fill="#fff"/>`),
+        edu: W(`<path d="M11 24v9c0 3.3 5.8 7 13 7s13-3.7 13-7v-9l-13 6z" fill="#3B82F6"/><path d="M24 7 2 18l22 11 22-11z" fill="#1E3A8A"/><path d="M24 7 2 18l22 4 22-4z" fill="#2563EB"/>${ST("M41 20v12", "#FACC15", 2.6)}<circle cx="41" cy="34" r="3" fill="#FACC15"/>`),
+        game: W(`<path d="M14 13h20a10 10 0 0 1 9.7 12.4l-2.1 8.6a5 5 0 0 1-8.8 1.8L29.5 31h-11l-3.3 4.8a5 5 0 0 1-8.8-1.8l-2.1-8.6A10 10 0 0 1 14 13z" fill="#8B5CF6"/><path d="M14 13h20a10 10 0 0 1 9 5.6H5A10 10 0 0 1 14 13z" fill="#A78BFA"/>${ST("M15 20v8M11 24h8", "#fff", 3)}<circle cx="32" cy="21.5" r="2.4" fill="#FDE68A"/><circle cx="36.5" cy="26" r="2.4" fill="#6EE7B7"/>`),
+        gift: W(`<rect x="8" y="24" width="32" height="20" rx="3" fill="#EF4444"/><rect x="5" y="15" width="38" height="10" rx="3" fill="#F87171"/><rect x="20.5" y="15" width="7" height="29" fill="#FACC15"/><path d="M24 15c-3.5-7-12-8.5-12-3.2 0 3.2 5.5 3.2 12 3.2zm0 0c3.5-7 12-8.5 12-3.2 0 3.2-5.5 3.2-12 3.2z" fill="#FDE047"/>`),
+        brief: W(`${ST("M17 14v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3", "#78350F", 3.2)}<rect x="4" y="14" width="40" height="28" rx="5" fill="#B45309"/><rect x="4" y="14" width="40" height="12" rx="5" fill="#D97706"/><rect x="20.5" y="22" width="7" height="8" rx="2" fill="#FDE68A"/>`),
+        hand: W(`<rect x="3" y="10" width="34" height="22" rx="4" fill="#16A34A"/><rect x="6" y="13" width="28" height="16" rx="2.5" fill="#22C55E"/><circle cx="20" cy="21" r="5" fill="#BBF7D0"/><circle cx="36" cy="35" r="9" fill="#F59E0B"/><circle cx="36" cy="35" r="6" fill="#FCD34D"/><path d="M36 31.5v7" stroke="#B45309" stroke-width="2.4" stroke-linecap="round"/>`),
+        trend: W(`<rect x="4" y="4" width="40" height="40" rx="11" fill="#10B981"/><rect x="4" y="4" width="40" height="20" rx="11" fill="#34D399"/>${ST("M11 33l9-9 6.5 5.5L37 18", "#fff", 3.6)}${ST("M30 18h7v7", "#fff", 3.6)}`),
+        in: W(`<circle cx="24" cy="24" r="20" fill="#22C55E"/><circle cx="24" cy="24" r="14" fill="#4ADE80"/>${ST("M30 18 18 30M18 20v10h10", "#fff", 3.8)}`),
+        out: W(`<circle cx="24" cy="24" r="20" fill="#EF4444"/><circle cx="24" cy="24" r="14" fill="#F87171"/>${ST("M18 30 30 18M20 18h10v10", "#fff", 3.8)}`),
+        receipt: W(`<path d="M10 4h28v40l-4.7-3-4.6 3-4.7-3-4.7 3-4.6-3L10 44z" fill="#64748B"/><path d="M10 4h28v12H10z" fill="#94A3B8"/><rect x="15" y="21" width="18" height="3" rx="1.5" fill="#E2E8F0"/><rect x="15" y="28" width="12" height="3" rx="1.5" fill="#E2E8F0"/><rect x="15" y="9" width="12" height="3" rx="1.5" fill="#F1F5F9"/>`),
+        bill: W(`<path d="M11 5h26a4 4 0 0 1 4 4v34l-5.4-3-5.3 3-5.3-3-5.3 3-5.3-3L7 43V9a4 4 0 0 1 4-4z" fill="#F97316"/><path d="M11 5h26a4 4 0 0 1 4 4v7H7V9a4 4 0 0 1 4-4z" fill="#FB923C"/><rect x="13" y="20" width="22" height="3" rx="1.5" fill="#FFEDD5"/><rect x="13" y="26" width="15" height="3" rx="1.5" fill="#FFEDD5"/><circle cx="32" cy="32" r="5" fill="#FDE68A"/><rect x="13" y="9" width="10" height="3" rx="1.5" fill="#FFF7ED"/>`),
+        swap: W(`<circle cx="24" cy="24" r="20" fill="#0EA5E9"/><circle cx="24" cy="24" r="14" fill="#38BDF8"/>${ST("M14 19.5h19l-5-5", "#fff", 3.6)}${ST("M34 28.5H15l5 5", "#fff", 3.6)}`),
+        gold: W(`<g transform="translate(-2.4 -9) scale(1.1)"><path d="M3 41 7.5 31h13L25 41z" fill="#D97706"/><path d="M23 41l4.5-10h13L45 41z" fill="#F59E0B"/><path d="M13 30l4.5-10h13L35 30z" fill="#FBBF24"/><path d="M17.5 20h13l1.2 2.7H16.3z" fill="#FEF3C7"/><path d="M7.5 31h13l1.2 2.7H6.3zM27.5 31h13l1.2 2.7H26.3z" fill="#FDE68A"/></g>`),
+        pie: W(`<path d="M22 7a18 18 0 1 0 19 19H22z" fill="#8B5CF6"/><path d="M26 3a19 19 0 0 1 19 19H26z" fill="#F472B6"/><path d="M22 26 9.5 38.5A18 18 0 0 0 41 26z" fill="#A78BFA"/>`),
+        target: W(`<circle cx="24" cy="24" r="20" fill="#EF4444"/><circle cx="24" cy="24" r="14" fill="#fff"/><circle cx="24" cy="24" r="9" fill="#EF4444"/><circle cx="24" cy="24" r="4" fill="#fff"/>${ST("M24 24 40 8", "#1E3A8A", 3)}<path d="M37 4l1 6 6 1-4 4-6-1-1-6z" fill="#FACC15"/>`),
+        history: W(`<circle cx="24" cy="24" r="20" fill="#14B8A6"/><circle cx="24" cy="24" r="15" fill="#CCFBF1"/>${ST("M24 14v10l7 4", "#0F766E", 3.6)}<circle cx="24" cy="24" r="2.4" fill="#0F766E"/>`),
+        file: W(`<path d="M12 3h17l10 10v30a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#6366F1"/><path d="M29 3v10h10z" fill="#A5B4FC"/><rect x="15" y="20" width="18" height="3" rx="1.5" fill="#E0E7FF"/><rect x="15" y="26" width="18" height="3" rx="1.5" fill="#E0E7FF"/><rect x="15" y="32" width="11" height="3" rx="1.5" fill="#E0E7FF"/>`),
+        wallet: W(`<path d="M7 13 31 5a3 3 0 0 1 3.8 2l1.6 6z" fill="#93C5FD"/><rect x="3" y="12" width="42" height="30" rx="7" fill="#3B82F6"/><rect x="3" y="12" width="42" height="12" rx="7" fill="#60A5FA"/><rect x="30" y="22" width="15" height="11" rx="4" fill="#1D4ED8"/><circle cx="36.5" cy="27.5" r="2.4" fill="#FDE68A"/>`),
+        card: W(`<rect x="3" y="9" width="42" height="30" rx="6" fill="#8B5CF6"/><rect x="3" y="16" width="42" height="6" fill="#5B21B6"/><rect x="8" y="28" width="13" height="4" rx="2" fill="#DDD6FE"/><rect x="31" y="27" width="9" height="6" rx="2" fill="#FDE68A"/>`),
+        user: W(`<circle cx="24" cy="15" r="10" fill="#60A5FA"/><path d="M6 43c0-9.4 8-16 18-16s18 6.6 18 16z" fill="#3B82F6"/><circle cx="20.5" cy="13.5" r="3" fill="#BFDBFE"/>`),
+        lock: W(`${ST("M15 21v-5a9 9 0 0 1 18 0v5", "#B45309", 4.5)}<rect x="8" y="20" width="32" height="25" rx="7" fill="#F59E0B"/><rect x="8" y="20" width="32" height="10" rx="7" fill="#FBBF24"/><circle cx="24" cy="31" r="3.5" fill="#FEF3C7"/><rect x="22.5" y="32" width="3" height="6" rx="1.5" fill="#FEF3C7"/>`),
+        shield: W(`<path d="M24 3 6 9.5v12.5c0 11.5 7.8 19.3 18 23 10.2-3.7 18-11.5 18-23V9.5z" fill="#22C55E"/><path d="M24 3 6 9.5V22c0 2 .2 3.8.7 5.5L24 3z" fill="#4ADE80"/>${ST("M15.5 24l6 6 11-12", "#fff", 4)}`),
+        sun: W(`${ST("M24 3v5M24 40v5M3 24h5M40 24h5M9.2 9.2l3.5 3.5M35.3 35.3l3.5 3.5M9.2 38.8l3.5-3.5M35.3 12.7l3.5-3.5", "#F59E0B", 3.6)}<circle cx="24" cy="24" r="10.5" fill="#FACC15"/><circle cx="21" cy="21" r="3.5" fill="#FEF08A"/>`),
+        moon: W(`<path d="M30 5a19 19 0 1 0 13 27A16 16 0 0 1 30 5z" fill="#6366F1"/><circle cx="36" cy="10" r="2" fill="#FDE68A"/><circle cx="42" cy="18" r="1.5" fill="#FDE68A"/>`),
+        globe: W(`<circle cx="24" cy="24" r="20" fill="#0EA5E9"/><path d="M8 18c6 2 8 7 6 11s-1 8 3 10" fill="none" stroke="#7DD3FC" stroke-width="2.4"/><path d="M30 6c-2 5 1 7 5 8s6 5 4 9-1 7 3 8" fill="none" stroke="#7DD3FC" stroke-width="2.4"/><path d="M4 24h40M24 4c6 6 6 34 0 40M24 4c-6 6-6 34 0 40" fill="none" stroke="#E0F2FE" stroke-width="2.2"/>`),
+        cloud: W(`<path d="M14 38a10 10 0 0 1-1.4-19.9A12 12 0 0 1 36 16a9 9 0 0 1-1 22z" fill="#38BDF8"/><path d="M14 22a10 10 0 0 1 22-6" fill="none" stroke="#BAE6FD" stroke-width="3" stroke-linecap="round"/>`),
+        calendar: W(`<rect x="4" y="8" width="40" height="36" rx="7" fill="#EEF2FF"/><path d="M4 15a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v5H4z" fill="#EF4444"/><rect x="12" y="3" width="5" height="10" rx="2.5" fill="#7F1D1D"/><rect x="31" y="3" width="5" height="10" rx="2.5" fill="#7F1D1D"/><rect x="11" y="25" width="7" height="6" rx="2" fill="#6366F1"/><rect x="20.5" y="25" width="7" height="6" rx="2" fill="#A5B4FC"/><rect x="30" y="25" width="7" height="6" rx="2" fill="#A5B4FC"/><rect x="11" y="34" width="7" height="6" rx="2" fill="#A5B4FC"/><rect x="20.5" y="34" width="7" height="6" rx="2" fill="#A5B4FC"/>`),
+        tag: W(`<path d="M5 7v15l21 21a3 3 0 0 0 4.2 0l12.6-12.6a3 3 0 0 0 0-4.2L22 5H7a2 2 0 0 0-2 2z" fill="#EC4899"/><path d="M5 7v8L22 5H7a2 2 0 0 0-2 2z" fill="#F9A8D4"/><circle cx="14" cy="14" r="3.8" fill="#FCE7F3"/>`),
+        package: W(`<path d="M24 3 43 12.5v23L24 45 5 35.5v-23z" fill="#D97706"/><path d="M24 3 43 12.5 24 22 5 12.5z" fill="#FBBF24"/><path d="M24 22v23" stroke="#92400E" stroke-width="2.4"/><path d="M14.5 7.8 33.5 17.3v6" fill="none" stroke="#FEF3C7" stroke-width="3" stroke-linecap="round"/>`),
+        trash: W(`<rect x="9" y="14" width="30" height="31" rx="6" fill="#EF4444"/><rect x="5" y="9" width="38" height="7" rx="3.5" fill="#B91C1C"/><rect x="18" y="3" width="12" height="7" rx="2.5" fill="#B91C1C"/>${ST("M19 22v15M29 22v15", "#FEE2E2", 3.2)}`),
+        check: W(`<circle cx="24" cy="24" r="20" fill="#22C55E"/><circle cx="24" cy="24" r="14" fill="#4ADE80"/>${ST("M15.5 24.5l6 6 11-12", "#fff", 4)}`),
+        clock: W(`<circle cx="24" cy="24" r="20" fill="#F59E0B"/><circle cx="24" cy="24" r="15" fill="#FEF3C7"/>${ST("M24 14v10l6 4", "#B45309", 3.6)}`),
+        scale: W(`<path d="M4 34a20 20 0 0 1 40 0z" fill="#FBBF24"/><path d="M4 34a20 20 0 0 1 8-16l12 16z" fill="#34D399"/><path d="M44 34a20 20 0 0 0-8-16L24 34z" fill="#F87171"/>${ST("M24 34l9-12", "#1E293B", 3.4)}<circle cx="24" cy="34" r="3.5" fill="#1E293B"/>`),
+        bars: W(`<rect x="5" y="24" width="10" height="20" rx="3" fill="#38BDF8"/><rect x="19" y="10" width="10" height="34" rx="3" fill="#6366F1"/><rect x="33" y="17" width="10" height="27" rx="3" fill="#F472B6"/>`),
+        home: W(`<path d="M24 4 3 22h6v20a2 2 0 0 0 2 2h26a2 2 0 0 0 2-2V22h6z" fill="#F97316"/><path d="M24 4 3 22h42z" fill="#EA580C"/><rect x="19" y="29" width="10" height="15" rx="2" fill="#FED7AA"/>`),
+        plus: W(`<circle cx="24" cy="24" r="20" fill="#0EA5E9"/>${ST("M24 14v20M14 24h20", "#fff", 4)}`),
+        bell: W(`<path d="M24 4a13 13 0 0 1 13 13v9l5 8H6l5-8v-9A13 13 0 0 1 24 4z" fill="#8B5CF6"/><path d="M24 4a13 13 0 0 1 13 13v3H11v-3A13 13 0 0 1 24 4z" fill="#A78BFA"/><circle cx="24" cy="40" r="5" fill="#F59E0B"/><circle cx="36" cy="10" r="5" fill="#EF4444"/>`),
+        face: W(`<rect x="5" y="5" width="38" height="38" rx="12" fill="#6366F1"/><circle cx="24" cy="23" r="11" fill="#C7D2FE"/><circle cx="20" cy="21" r="1.8" fill="#312E81"/><circle cx="28" cy="21" r="1.8" fill="#312E81"/><path d="M19.5 26.5s1.8 2.5 4.5 2.5 4.5-2.5 4.5-2.5" fill="none" stroke="#312E81" stroke-width="2" stroke-linecap="round"/>${ST("M10 15v-3a2 2 0 0 1 2-2h3M33 10h3a2 2 0 0 1 2 2v3M38 33v3a2 2 0 0 1-2 2h-3M15 38h-3a2 2 0 0 1-2-2v-3", "#fff", 2.6)}`),
+        pencil: W(`<path d="M32 5l11 11-25 25H7V30z" fill="#F59E0B"/><path d="M32 5l11 11-5 5-11-11z" fill="#EF4444"/><path d="M7 30v11h11z" fill="#FDE68A"/>`)
+      };
+      window.ZF = ZF;
+
+      /* zsvg menandai nama ikon, lalu ikon di dalam tile diganti versi berwarna */
+      const base = window.zsvg;
+      window.zsvg = function (k, sw) { return base(k, sw).replace("<svg ", `<svg data-ik="${k}" `); };
+      function upgrade() {
+        [["#zNotifRow .zrow-head .zi-tile", "bell"], ["#zFaceRow .zrow-head .zi-tile", "face"]].forEach(([sel, k]) => {
+          const t = document.querySelector(sel); if (t && !t.classList.contains("zfx")) { t.innerHTML = ZF[k]; t.classList.add("zfx"); }
+        });
+        document.querySelectorAll(".zi-tile svg[data-ik]").forEach(s => {
+          const k = s.getAttribute("data-ik"), f = ZF[k];
+          const tile = s.closest(".zi-tile");
+          if (f) { s.outerHTML = f; tile?.classList.add("zfx"); }
+          else s.removeAttribute("data-ik");
+        });
+      }
+      let raf = 0;
+      new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; upgrade(); }); }).observe(document.documentElement, { subtree: true, childList: true });
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", upgrade); else upgrade();
+    })();
+  </script>
+
 
   <script>
     /* ===== v4: fitur ramah pengguna (tampilan & kenyamanan; logika data lama tetap dipakai) ===== */
@@ -19552,7 +19640,7 @@
         ]));
         wrap.appendChild(group("Tampilan", [
           row({ icon: "sun", tone: "amber", title: "Mode tampilan", value: span("zThemeVal"), body: [themeOpts] }),
-          row({ icon: "cloud", tone: "teal", title: "Bahasa", value: langBadge, body: [langLabel] }),
+          row({ icon: "globe", tone: "teal", title: "Bahasa", value: langBadge, body: [langLabel] }),
           row({ icon: "calendar", tone: "violet", title: "Format tanggal", value: span("zDateVal"), body: [dateForm] })
         ]));
         wrap.appendChild(group("Keamanan", [
@@ -21335,7 +21423,8 @@
       function ensureShortcuts() {
         const hero = document.querySelector("#dashboard .dashboard-hero"); if (!hero || $("zShort")) return;
         const box = document.createElement("div"); box.id = "zShort"; box.className = "zshort";
-        box.innerHTML = ITEMS.map(i => `<button type="button" data-k="${i.k}"><span class="zi-tile" data-tone="${i.tone}">${i.ic}<i class="zs-badge" hidden></i></span><span>${i.t}</span></button>`).join("");
+        const ZK = { transfer: "swap", bills: "bill", gold: "gold", budget: "pie", goals: "target", history: "history", statement: "file", accounts: "wallet" };
+        box.innerHTML = ITEMS.map(i => `<button type="button" data-k="${i.k}"><span class="zi-tile zfx" data-tone="${i.tone}">${(window.ZF && ZF[ZK[i.k]]) || i.ic}<i class="zs-badge" hidden></i></span><span>${i.t}</span></button>`).join("");
         box.querySelectorAll("button").forEach(b => b.onclick = () => ITEMS.find(i => i.k === b.dataset.k).go());
         const card = hero.querySelector(".balance-card"); card ? card.after(box) : hero.prepend(box);
       }
