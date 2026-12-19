@@ -11454,6 +11454,34 @@
     html:root:not(#zz):not(#zy) body #txAmount::placeholder { font-size: 18px !important; font-weight: 600 !important; letter-spacing: 0 !important; color: #94a3b8 !important; opacity: 1 !important; }
     html:root:not(#zz):not(#zy) body #txAmount::-webkit-input-placeholder { font-size: 18px !important; font-weight: 600 !important; letter-spacing: 0 !important; color: #94a3b8 !important; }
 
+  
+    /* ===================== v27 ===================== */
+    /* angka notifikasi pas di tengah */
+    html:root:not(#zz):not(#zy) body .zbadge {
+      display: inline-flex !important; align-items: center !important; justify-content: center !important;
+      min-width: 20px !important; height: 20px !important; padding: 0 5px !important; line-height: 1 !important;
+      font: 800 11px/1 var(--g-font) !important; font-variant-numeric: tabular-nums !important; letter-spacing: 0 !important; text-indent: 0 !important;
+    }
+    html:root:not(#zz):not(#zy) body .zbadge[hidden] { display: none !important; }
+    /* ikon pengaturan di kartu profil menu samping pas di tengah */
+    html:root:not(#zz):not(#zy) body .profile-entry .profile-arrow {
+      display: grid !important; place-items: center !important; width: 42px !important; height: 42px !important; min-width: 42px !important;
+      padding: 0 !important; margin: 0 0 0 auto !important; line-height: 0 !important; font-size: 0 !important; align-self: center !important;
+    }
+    html:root:not(#zz):not(#zy) body .profile-entry .profile-arrow svg { display: block !important; width: 20px !important; height: 20px !important; margin: 0 !important; }
+    /* Kategori Cepat dihapus */
+    html:root:not(#zz) body .zqc-card { display: none !important; }
+    /* halaman login/daftar: tulisan yang diketik selalu terlihat */
+    html:root:not(#zz):not(#zy) body #authScreen .auth-form input { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; caret-color: #0284c7 !important; }
+    html:root[data-theme="dark"]:not(#zz):not(#zy) body #authScreen .auth-form input { color: #f1f5f9 !important; -webkit-text-fill-color: #f1f5f9 !important; caret-color: #7dd3fc !important; }
+    html:root[data-theme="dark"]:not(#zz):not(#zy) body #authScreen .auth-form input:focus { background: rgba(255, 255, 255, .1) !important; }
+    html:root:not(#zz):not(#zy) body #authScreen .auth-form input::placeholder { color: #94a3b8 !important; -webkit-text-fill-color: #94a3b8 !important; opacity: 1 !important; }
+    html:root:not(#zz):not(#zy) body #authScreen .auth-form input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #f3f8fc inset !important; -webkit-text-fill-color: #0f172a !important; }
+    html:root[data-theme="dark"]:not(#zz):not(#zy) body #authScreen .auth-form input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #12263f inset !important; -webkit-text-fill-color: #f1f5f9 !important; }
+    /* sorot transaksi yang baru disimpan */
+    @keyframes zFlash { 0%, 100% { background: transparent; } 15%, 60% { background: rgba(14, 165, 233, .16); } }
+    html:root:not(#zz):not(#zy) body .zhist-row.zflash { animation: zFlash 2.4s ease both !important; border-radius: 14px !important; }
+
   </style>
 </head>
 <body>
@@ -11847,7 +11875,7 @@
             </form>
           </div>
 
-          <div class="card">
+          <div class="card zqc-card" hidden>
             <div class="split">
               <h3 class="card-title">Kategori Cepat</h3>
               <span class="pill">Auto rapi</span>
@@ -22097,5 +22125,35 @@
     })();
   </script>
   <script>(function(){const k=()=>{document.getElementById("zQuickTx")?.remove();document.getElementById("zQuickDash")?.remove();};new MutationObserver(k).observe(document.body,{childList:true,subtree:true});k();})();</script>
+  <script>
+    /* v27: setelah Simpan Transaksi, pindah ke Riwayat dan sorot transaksinya */
+    (function () {
+      let navAt = 0;
+      const form = document.getElementById("transactionForm");
+      if (form) form.addEventListener("submit", () => { navAt = Date.now(); }, true);
+      const orig = window.addData;
+      window.addData = async function (store, data) {
+        const fromForm = store === "transactions" && Date.now() - navAt < 15000 && !(data && /^Biaya transfer/.test(data.note || ""));
+        const r = await orig.apply(this, arguments);
+        if (fromForm) {
+          navAt = 0;
+          const id = String(r ?? data?.id ?? "");
+          const t0 = Date.now();
+          const go = () => {
+            const ok = typeof transactions !== "undefined" && transactions.some(t => String(t.id) === id);
+            if (!ok && Date.now() - t0 < 4000) return setTimeout(go, 200);
+            try { showPage("history"); } catch (e) {}
+            setTimeout(() => {
+              const row = document.querySelector(`#history [data-tx="${CSS.escape(id)}"]`);
+              if (row) { row.scrollIntoView({ behavior: "smooth", block: "center" }); row.classList.remove("zflash"); void row.offsetWidth; row.classList.add("zflash"); }
+              try { showToast("Transaksi berhasil disimpan ✓"); } catch (e) {}
+            }, 450);
+          };
+          setTimeout(go, 500);
+        }
+        return r;
+      };
+    })();
+  </script>
 </body>
 </html>
