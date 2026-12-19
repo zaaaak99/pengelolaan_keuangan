@@ -11327,6 +11327,102 @@
     html:root:not(#zz) body #recentTransactions .zhist-row small { font-size: 12.5px !important; }
     html:root:not(#zz) body #recentTransactions .zhist-row .zamt { font-size: 14.5px !important; }
 
+      /* ===================== v18 ===================== */
+    html:root:not(#zz) body #zQuickDash { display: none !important; }
+    html:root:not(#zz) body .zg-brands [data-b] { display: inline-flex !important; align-items: center; gap: 8px; padding-left: 8px !important; }
+    html:root:not(#zz) body .zgl { display: block; object-fit: contain; background: #fff; border-radius: 50%; }
+    html:root:not(#zz) body .zgl.fb { background: transparent; }
+    html:root:not(#zz) body .zgl.chip { width: 24px; height: 24px; min-width: 24px; padding: 2px; box-shadow: 0 0 0 1px rgba(15, 23, 42, .08); }
+    html:root:not(#zz) body .zgl.chip.fb { padding: 0; box-shadow: none; }
+    html:root:not(#zz) body .zg-brandlogo { position: relative; width: 52px; height: 52px; min-width: 52px; border-radius: 16px; background: #fff; box-shadow: 0 4px 14px rgba(15, 23, 42, .08), inset 0 0 0 1px rgba(15, 23, 42, .06); display: grid; place-items: center; }
+    html:root:not(#zz) body .zg-brandlogo .zgl { width: 34px; height: 34px; }
+    html:root:not(#zz) body .zg-brandlogo .zgl.fb { width: 40px; height: 40px; }
+    html:root:not(#zz) body .zg-brandlogo i { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); font: 800 10px/1 var(--g-font); font-style: normal; color: #fff; padding: 3px 6px; border-radius: 99px; background: linear-gradient(135deg, #d4a73c, #a8741a); box-shadow: 0 2px 6px rgba(168, 116, 26, .35); white-space: nowrap; }
+    html[data-theme="dark"] body .zg-brandlogo { background: #f8fafc !important; }
+
+      /* ===================== v20: TOP BAR ===================== */
+    html:root:not(#zz):not(#zy) body main > header.topbar { position: relative !important; z-index: 60 !important; display: flex !important; flex-wrap: nowrap !important; flex-direction: row !important; align-items: center !important; gap: 12px !important; grid-template-columns: none !important; min-height: 0 !important; overflow: visible !important; border: 0 !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .mobile-menu { order: 1 !important; width: 44px !important; height: 44px !important; min-width: 44px !important; padding: 0 !important; margin: 0 !important; display: grid !important; place-items: center !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .mobile-menu svg { width: 20px !important; height: 20px !important; display: block !important; margin: 0 !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .page-title { order: 2 !important; flex: 1 1 auto !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .page-title h2 { margin: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .page-title p { margin: 2px 0 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .quick-actions { order: 3 !important; flex: 0 0 auto !important; display: flex !important; flex-wrap: nowrap !important; gap: 8px !important; align-items: center !important; margin: 0 !important; padding: 0 !important; width: auto !important; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .quick-actions .top-act { width: 44px !important; height: 44px !important; min-width: 44px !important; padding: 0 !important; margin: 0 !important; display: grid !important; place-items: center !important; position: relative !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .quick-actions .top-act .ta-tx { display: none !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .quick-actions .top-act .ta-ic, html:root:not(#zz):not(#zy) body main > header.topbar .quick-actions .top-act svg { width: 20px !important; height: 20px !important; margin: 0 !important; display: grid !important; place-items: center; background: none !important; box-shadow: none !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .mobile-menu:active, html:root:not(#zz):not(#zy) body main > header.topbar .quick-actions .top-act:active { transform: scale(.93) !important; }
+    @media (max-width: 960px) { html:root:not(#zz):not(#zy) body main > header.topbar .quick-actions .top-act[onclick*="statement"] { display: none !important; } }
+    html:root:not(#zz):not(#zy) body main > header.topbar .mobile-menu, html:root:not(#zz):not(#zy) body main > header.topbar .quick-actions .top-act { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; filter: none !important; }
+    @media (max-width: 960px) { html:root:not(#zz):not(#zy) body main > header.topbar { width: calc(100% + 24px) !important; margin-left: -12px !important; margin-right: -12px !important; } }
+    html:root:not(#zz):not(#zy) body main > header.topbar, html:root:not(#zz):not(#zy) body main > header.topbar .quick-actions, html:root:not(#zz):not(#zy) body main > header.topbar .quick-actions .top-act, html:root:not(#zz):not(#zy) body main > header.topbar .mobile-menu { will-change: auto !important; contain: none !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .quick-actions { transform: none !important; animation: none !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar { margin: calc(env(safe-area-inset-top,0px) + 8px) 0 6px !important; width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; padding: 8px 8px 8px 8px !important; border-radius: 26px !important;
+      background: linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.45)) !important; -webkit-backdrop-filter: blur(24px) saturate(180%) !important; backdrop-filter: blur(24px) saturate(180%) !important;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.85), 0 12px 32px -14px rgba(12,74,110,.30) !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .mobile-menu, html:root:not(#zz):not(#zy) body main > header.topbar .quick-actions .top-act { border-radius: 50% !important; background: rgba(255,255,255,.85) !important; color: #0f172a !important; border: 0 !important; box-shadow: 0 2px 8px rgba(15,23,42,.06), inset 0 0 0 1px rgba(15,23,42,.05) !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .page-title h2 { font: 700 17px/1.2 var(--g-font) !important; color: #0f172a !important; letter-spacing: -.01em !important; }
+    html:root:not(#zz):not(#zy) body main > header.topbar .page-title p { font: 500 12px/1.2 var(--g-font) !important; color: #64748b !important; }
+
+  
+    html:root[data-theme="dark"]:not(#zz):not(#zy) body main > header.topbar { background: linear-gradient(135deg, rgba(30,41,59,.78), rgba(15,23,42,.6)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 12px 32px -14px rgba(0,0,0,.6) !important; }
+    html:root[data-theme="dark"]:not(#zz):not(#zy) body main > header.topbar .mobile-menu, html:root[data-theme="dark"]:not(#zz):not(#zy) body main > header.topbar .quick-actions .top-act { background: rgba(255,255,255,.08) !important; color: #e2e8f0 !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08) !important; }
+    html:root[data-theme="dark"]:not(#zz):not(#zy) body main > header.topbar .page-title h2 { color: #f1f5f9 !important; }
+    html:root[data-theme="dark"]:not(#zz):not(#zy) body main > header.topbar .page-title p { color: #94a3b8 !important; }
+
+  
+    /* bar atas ikut saat digulir (HP) */
+    @media (max-width: 960px) {
+      html:root:not(#zz):not(#zy) body main > header.topbar.zfix { position: fixed !important; top: calc(env(safe-area-inset-top, 0px) + 8px) !important; left: 12px !important; right: 12px !important; width: auto !important; margin: 0 !important; z-index: 900 !important; transition: box-shadow .3s ease, background .3s ease, transform .3s ease !important; }
+      html:root:not(#zz):not(#zy) body main > header.topbar.zfix.zscrolled { background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(255,255,255,.7)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), 0 16px 36px -14px rgba(12,74,110,.42) !important; }
+      html:root[data-theme="dark"]:not(#zz):not(#zy) body main > header.topbar.zfix.zscrolled { background: linear-gradient(135deg, rgba(30,41,59,.92), rgba(15,23,42,.85)) !important; }
+      #zTopSpacer { display: block; }
+      body.menu-open main > header.topbar.zfix, body.sidebar-open main > header.topbar.zfix { z-index: 10 !important; }
+    }
+    @media (min-width: 961px) { #zTopSpacer { display: none !important; } }
+
+      /* ===================== v21: KARTU GESER WALLET ⇄ EMAS ===================== */
+    html:root:not(#zz) body .zhero { position: relative; min-width: 0; }
+    html:root:not(#zz) body .zhero-track {
+      display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; gap: 0; border-radius: 28px; touch-action: pan-x pan-y !important; overscroll-behavior-x: contain;
+    }
+    html:root:not(#zz) body .zhero-track::-webkit-scrollbar { display: none; }
+    html:root:not(#zz) body .zhero-track > .card { flex: 0 0 100% !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin: 0 !important; scroll-snap-align: center; scroll-snap-stop: always; box-sizing: border-box !important; animation: none !important; }
+    html:root:not(#zz) body .zhero-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+    html:root:not(#zz) body .zhero-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px; background: rgba(15, 42, 74, .22); transition: width .35s cubic-bezier(.2,.8,.2,1), background .35s; cursor: pointer; }
+    html:root:not(#zz) body .zhero-dots button.on { width: 22px; background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    html:root:not(#zz) body #zHeroDots button:nth-child(2).on { background: linear-gradient(90deg, #b8862b, #f2c95c); }
+    html[data-theme="dark"] body .zhero-dots button { background: rgba(255,255,255,.2); }
+
+    /* kartu emas */
+    html:root:not(#zz) body .zgold-card {
+      position: relative !important; overflow: hidden !important; border-radius: 28px !important; padding: 22px 20px 18px !important; border: 1px solid rgba(255, 226, 150, .22) !important; color: #fff !important;
+      background: radial-gradient(130% 120% at 100% 0%, rgba(255, 214, 120, .35), transparent 55%), radial-gradient(90% 90% at 0% 100%, rgba(120, 72, 10, .55), transparent 60%), linear-gradient(150deg, #5a3d0c 0%, #3b2606 55%, #251703 100%) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 236, 180, .25), 0 20px 40px -18px rgba(90, 61, 12, .65) !important;
+      display: flex !important; flex-direction: column !important; justify-content: space-between !important;
+    }
+    html:root:not(#zz) body .zgold-card::before { content: ""; position: absolute; width: 260px; height: 260px; right: -90px; top: -110px; border-radius: 50%; border: 1px solid rgba(255, 226, 150, .14); pointer-events: none; }
+    html:root:not(#zz) body .zgold-card::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.025) 0 2px, transparent 2px 14px); pointer-events: none; }
+    html:root:not(#zz) body .zgold-card > * { position: relative; z-index: 1; }
+    html:root:not(#zz) body .zgold-card .zgc-top { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; display: flex !important; justify-content: space-between !important; align-items: center !important; margin: 0 0 18px !important; }
+    html:root:not(#zz) body .zgold-card .zgc-top > span { font: 700 11px var(--g-font) !important; letter-spacing: .18em !important; color: rgba(255, 232, 175, .72) !important; }
+    html:root:not(#zz) body .zgold-card .zgc-brand { display: inline-flex !important; align-items: center; gap: 9px; color: #fff6dd !important; }
+    html:root:not(#zz) body .zgold-card .zgc-brand i { width: 30px; height: 20px; border-radius: 5px; display: grid; place-items: center; background: linear-gradient(135deg, #f8dc8a, #c9952f); color: #7a5410; box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+    html:root:not(#zz) body .zgold-card .zgc-brand i svg { width: 16px; height: 16px; }
+    html:root:not(#zz) body .zgold-card .zgc-label { font: 500 14px var(--g-font) !important; color: rgba(255, 240, 205, .78) !important; margin: 0 !important; }
+    html:root:not(#zz) body .zgold-card .zgc-val { font: 800 38px/1.1 var(--g-font); letter-spacing: -.03em; margin: 6px 0 6px; background: linear-gradient(180deg, #fff8e6, #f4d27a); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html:root:not(#zz) body .zgold-card .zgc-sub { font: 500 12.5px/1.45 var(--g-font); color: rgba(255, 236, 190, .7); min-height: 18px; }
+    html:root:not(#zz) body .zgold-card .zgc-pl { font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-right: 4px; }
+    html:root:not(#zz) body .zgold-card .zgc-pl.up { color: #bbf7d0; background: rgba(34, 197, 94, .18); }
+    html:root:not(#zz) body .zgold-card .zgc-pl.down { color: #fecaca; background: rgba(239, 68, 68, .2); }
+    html:root:not(#zz) body .zgold-card .zgc-act:active .zgc-ic { transform: scale(.92) !important; }
+    html:root:not(#zz) body .zgold-card .zgc-acts { margin-top: 18px !important; padding-top: 16px !important; border-top: 1px solid rgba(255, 226, 150, .16) !important; display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+    html:root:not(#zz) body .zgold-card .zgc-act { transform: none !important; cursor: pointer; min-width: 0; background: none !important; border: 0 !important; box-shadow: none !important; color: rgba(255, 244, 214, .9) !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 8px !important; font: 500 12.5px var(--g-font) !important; padding: 0 !important; }
+    html:root:not(#zz) body .zgold-card .zgc-ic { transform: none !important; width: 48px !important; height: 48px !important; border-radius: 16px !important; display: grid !important; place-items: center !important; background: rgba(255, 236, 180, .1) !important; border: 1px solid rgba(255, 226, 150, .2) !important; color: #fff3d0 !important; }
+    html:root:not(#zz) body .zgold-card .zgc-ic svg { width: 20px !important; height: 20px !important; }
+    html:root:not(#zz) body .zgold-card .zgc-act.main .zgc-ic { background: linear-gradient(145deg, #f8dc8a, #c9952f) !important; color: #4a3208 !important; border-color: rgba(255,255,255,.35) !important; box-shadow: 0 8px 18px -6px rgba(201, 149, 47, .7), inset 0 1px 0 rgba(255,255,255,.5) !important; }
+
   </style>
 </head>
 <body>
@@ -19219,18 +19315,21 @@
       function countUp() {
         const el = $("totalBalance");
         if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const finalText = el.textContent;
-        const target = parseFormattedNumber(finalText);
-        if (!target || /[•*]/.test(finalText)) return;
+        if (el.classList.contains("is-hidden")) return;
+        const sum = (typeof accounts !== "undefined" ? accounts : []).reduce((s, a) => s + Number(a.balance || 0), 0);
+        const finalText = money(sum);
+        const target = sum;
+        if (!target || target < 0) { el.textContent = finalText; return; }
         const token = ++countToken, start = performance.now(), dur = 900;
         let last = finalText;
+        el.dataset.zAnim = "1";
         const step = now => {
           if (token !== countToken) return;
-          if (el.textContent !== last) return; // aplikasi memperbarui saldo, hentikan animasi
+          if (el.textContent !== last) { el.dataset.zAnim = "0"; return; } // aplikasi memperbarui saldo, hentikan animasi
           const p = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - p, 3);
-          last = p < 1 ? money(Math.round(target * e)) : finalText;
+          last = p < 1 ? money(Math.round(target * e)) : (el.dataset.realValue || finalText);
           el.textContent = last;
-          if (p < 1) requestAnimationFrame(step);
+          if (p < 1) requestAnimationFrame(step); else el.dataset.zAnim = "0";
         };
         last = money(0); el.textContent = last;
         requestAnimationFrame(step);
@@ -19865,7 +19964,7 @@
         holdings.forEach(h => { const c = calc(h); g += c.grams; now += c.now; cost += c.cost; });
         return { g, now, cost, pl: now - cost, pct: cost ? ((now - cost) / cost) * 100 : 0 };
       }
-      window.zGoldTotals = totals;
+      window.zGoldTotals = totals; window.zGoldRefresh = f => refreshPrice(f);
       window.zGoldReload = async () => { await loadGold(); render(); };
 
       /* ---------- Tampilan ---------- */
@@ -21544,5 +21643,201 @@
     })();
   </script>
 
+  <script>
+    /* ===== v18: saldo selalu akurat, logo asli merek emas, dashboard tanpa kolom catat cepat ===== */
+    (function () {
+      const $ = id => document.getElementById(id);
+      const sumAcc = () => (typeof accounts !== "undefined" ? accounts : []).reduce((s, a) => s + Number(a.balance || 0), 0);
+
+      /* --- 1. Penjaga Total Saldo: angka di kartu selalu = jumlah saldo semua akun --- */
+      let guardT = 0;
+      function guard() {
+        clearTimeout(guardT);
+        guardT = setTimeout(() => {
+          const el = $("totalBalance"); if (!el) return;
+          const real = money(sumAcc());
+          el.dataset.realValue = real;
+          if (el.classList.contains("is-hidden")) return;
+          const shown = el.textContent;
+          // jangan ganggu animasi yang sedang naik; cek lagi setelah selesai
+          if (shown !== real) {
+            if (el.dataset.zAnim === "1") { guard(); return; }
+            el.textContent = real;
+          }
+        }, 1100);
+      }
+      ["loadData", "renderAll", "renderAccountSummary"].forEach(fn => {
+        const f = window[fn]; if (typeof f !== "function") return;
+        window[fn] = function () {
+          const r = f.apply(this, arguments);
+          if (r && typeof r.then === "function") r.then(guard, guard); else guard();
+          return r;
+        };
+      });
+      const sp = window.showPage;
+      window.showPage = function (p) { const r = sp.apply(this, arguments); if (p === "dashboard") guard(); return r; };
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) guard(); });
+      window.addEventListener("pageshow", guard);
+
+      /* --- 2. Logo asli merek emas --- */
+      const GOLD = {
+        "Antam": { d: "logammulia.com", ab: "ANTAM", c: ["#0f5132", "#198754"] },
+        "UBS": { d: "ubslifestyle.com", ab: "UBS", c: ["#7a1f1f", "#b42318"] },
+        "Galeri24": { d: "galeri24.co.id", ab: "G24", c: ["#0b5e3b", "#16a34a"] },
+        "Lotus Archi": { d: "lotusarchi.com", ab: "LA", c: ["#1e3a8a", "#2563eb"] },
+        "King Halim": { d: "kinghalim.com", ab: "KH", c: ["#78350f", "#b45309"] },
+        "EmasKITA": { d: "emaskita.id", ab: "EK", c: ["#9a3412", "#ea580c"] },
+        "Pegadaian": { d: "pegadaian.co.id", ab: "PGD", c: ["#065f46", "#059669"] },
+        "Lainnya": { d: "", ab: "Au", c: ["#a16207", "#eab308"] }
+      };
+      function mono(b) {
+        const m = GOLD[b] || GOLD.Lainnya;
+        const fs = m.ab.length > 3 ? 13 : m.ab.length > 2 ? 17 : 22;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${m.c[0]}"/><stop offset="1" stop-color="${m.c[1]}"/></linearGradient></defs><rect width="64" height="64" rx="32" fill="url(#g)"/><text x="32" y="${32 + fs * .36}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="${fs}" fill="#fff">${m.ab}</text></svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+      window.zGoldLogoCheck = function (img) {
+        if (img.naturalWidth && img.naturalWidth <= 16) { img.onload = null; img.src = img.dataset.fb; img.classList.add("fb"); }
+      };
+      function goldLogo(b, cls) {
+        const m = GOLD[b] || GOLD.Lainnya, fb = mono(b);
+        if (!m.d) return `<img class="zgl ${cls || ""} fb" src="${fb}" alt="${b}">`;
+        const url = `https://www.google.com/s2/favicons?sz=128&domain_url=https://${m.d}`;
+        return `<img class="zgl ${cls || ""}" src="${url}" data-fb="${fb}" alt="Logo ${b}" referrerpolicy="no-referrer" loading="lazy" onload="zGoldLogoCheck(this)" onerror="this.onerror=null;this.src=this.dataset.fb;this.classList.add('fb')">`;
+      }
+      window.zGoldLogo = goldLogo;
+      const BR = Object.keys(GOLD).sort((a, b) => b.length - a.length);
+      function decorateGold() {
+        document.querySelectorAll(".zg-brands [data-b]:not([data-zl])").forEach(btn => {
+          btn.dataset.zl = "1"; btn.insertAdjacentHTML("afterbegin", goldLogo(btn.dataset.b, "chip"));
+        });
+        document.querySelectorAll("#zgList .zg-item:not([data-zl])").forEach(it => {
+          it.dataset.zl = "1";
+          const name = it.querySelector(".zg-mid strong")?.textContent || "";
+          const b = BR.find(x => name.startsWith(x)) || "Lainnya";
+          const bar = it.querySelector(".zg-bar");
+          if (bar) { const w = bar.querySelector("span")?.textContent || ""; bar.outerHTML = `<div class="zg-brandlogo">${goldLogo(b)}<i>${w}</i></div>`; }
+        });
+      }
+      new MutationObserver(() => requestAnimationFrame(decorateGold)).observe(document.body, { childList: true, subtree: true });
+
+      /* --- 3. Hapus kolom catat cepat (pencarian) dari Dashboard --- */
+      const killQuick = () => $("zQuickDash")?.remove();
+      new MutationObserver(killQuick).observe(document.body, { childList: true, subtree: true });
+      killQuick(); setTimeout(() => { decorateGold(); guard(); }, 600);
+    })();
+  </script>
+
+  <script>
+    /* v20: bar atas tetap terlihat saat halaman digulir */
+    (function () {
+      const bar = document.querySelector("main > header.topbar"); if (!bar) return;
+      const sp = document.createElement("div"); sp.id = "zTopSpacer"; bar.before(sp);
+      const mq = matchMedia("(max-width: 960px)");
+      function fit() {
+        if (!mq.matches) { bar.classList.remove("zfix"); sp.style.height = "0px"; return; }
+        bar.classList.add("zfix");
+        sp.style.height = (bar.offsetHeight + 14) + "px";
+      }
+      let t = false;
+      const onScroll = () => { if (t) return; t = true; requestAnimationFrame(() => { bar.classList.toggle("zscrolled", (window.scrollY || document.documentElement.scrollTop) > 6); t = false; }); };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", fit); mq.addEventListener?.("change", fit);
+      new ResizeObserver(fit).observe(bar);
+      fit(); onScroll();
+    })();
+  </script>
+  <script>
+    /* ===== v21: Kartu saldo bisa digeser: Zakiy Wallet ⇄ Emas ===== */
+    (function () {
+      const $ = id => document.getElementById(id);
+      const BAR = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 18.5 6.5 9h11l3 9.5z" fill="currentColor" opacity=".9"/><path d="M8 9l1.6-4.5h4.8L16 9" fill="currentColor" opacity=".55"/></svg>';
+      const IC = {
+        plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+        chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>',
+        list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>'
+      };
+      let built = false, idx = 0, timer = 0, pauseUntil = 0;
+
+      function build() {
+        const card = document.querySelector("#dashboard .dashboard-hero > .balance-card");
+        if (!card || built) return;
+        built = true;
+        const wrap = document.createElement("div"); wrap.id = "zHero"; wrap.className = "zhero";
+        wrap.innerHTML = `<div class="zhero-track" id="zHeroTrack"></div><div class="zhero-dots" id="zHeroDots"><button type="button" class="on" aria-label="Kartu saldo"></button><button type="button" aria-label="Kartu emas"></button></div>`;
+        card.before(wrap);
+        const track = $("zHeroTrack");
+        track.appendChild(card);
+        const g = document.createElement("div"); g.className = "card zgold-card"; g.id = "zGoldCard";
+        track.appendChild(g);
+        track.addEventListener("scroll", () => {
+          const i = Math.round(track.scrollLeft / track.clientWidth);
+          if (i !== idx) { idx = i; dots(); }
+        }, { passive: true });
+        ["touchstart", "pointerdown", "wheel"].forEach(ev => track.addEventListener(ev, () => { pauseUntil = Date.now() + 9000; }, { passive: true }));
+        $("zHeroDots").querySelectorAll("button").forEach((b, i) => b.onclick = () => { pauseUntil = Date.now() + 9000; go(i); });
+        renderGold();
+        auto();
+      }
+      function dots() { $("zHeroDots")?.querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === idx)); }
+      function go(i) { const t = $("zHeroTrack"); if (!t) return; idx = i; t.scrollTo({ left: i * t.clientWidth, behavior: "smooth" }); dots(); }
+      function auto() {
+        clearInterval(timer);
+        timer = setInterval(() => {
+          const dash = $("dashboard");
+          if (document.hidden || !dash?.classList.contains("active") || Date.now() < pauseUntil) return;
+          go(idx ? 0 : 1);
+        }, 5500);
+      }
+
+      function renderGold() {
+        const g = $("zGoldCard"); if (!g) return;
+        const t = typeof window.zGoldTotals === "function" ? window.zGoldTotals() : { g: 0, now: 0, cost: 0, pl: 0, pct: 0 };
+        const hidden = typeof balanceVisible !== "undefined" && !balanceVisible;
+        const mask = v => hidden ? "Rp ••••••" : money(v);
+        const gram = (Math.round(t.g * 100) / 100).toLocaleString("id-ID");
+        const has = t.g > 0;
+        const up = t.pl >= 0;
+        const val = has ? (t.now > 0 ? mask(t.now) : mask(t.cost)) : "Rp 0";
+        const sub = !has ? "Belum ada emas tercatat. Catat emas batanganmu dan pantau harganya tiap hari."
+          : t.now > 0 ? `<span class="zgc-pl ${up ? "up" : "down"}">${hidden ? "••••" : (up ? "▲ +" : "▼ −") + money(Math.abs(t.pl)) + " (" + Math.abs(t.pct).toFixed(1).replace(".", ",") + "%)"}</span> sejak dibeli`
+          : "Harga hari ini belum tersedia, ditampilkan modal beli.";
+        g.innerHTML = `
+          <div class="zgc-top"><span class="zgc-brand"><i>${BAR}</i>EMAS BATANGAN</span><span>${has ? gram + " GRAM" : "LOGAM MULIA"}</span></div>
+          <div class="zgc-label">${has ? "Nilai emas kamu" : "Mulai investasi emas"}</div>
+          <div class="zgc-val">${val}</div>
+          <div class="zgc-sub">${sub}</div>
+          <div class="zgc-acts">
+            <button class="zgc-act" type="button" data-a="add"><span class="zgc-ic">${IC.plus}</span><span>Tambah Emas</span></button>
+            <button class="zgc-act main" type="button" data-a="price"><span class="zgc-ic">${IC.chart}</span><span>Harga Hari Ini</span></button>
+            <button class="zgc-act" type="button" data-a="list"><span class="zgc-ic">${IC.list}</span><span>Emas Saya</span></button>
+          </div>`;
+        g.querySelectorAll("[data-a]").forEach(b => b.onclick = e => {
+          e.stopPropagation();
+          showPage("gold");
+          const a = b.dataset.a;
+          setTimeout(() => {
+            if (a === "add") $("zgAdd")?.click();
+            if (a === "list") $("zgList")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 350);
+        });
+      }
+      window.zRenderGoldCard = renderGold;
+
+      // segarkan kartu emas saat data berubah
+      ["renderDashboard", "loadData", "setLoggedUser"].forEach(fn => {
+        const f = window[fn]; if (typeof f !== "function") return;
+        window[fn] = function () { const r = f.apply(this, arguments); const done = () => setTimeout(renderGold, 400); if (r && r.then) r.then(done, done); else done(); return r; };
+      });
+      const sp = window.showPage;
+      window.showPage = function (p) {
+        const r = sp.apply(this, arguments);
+        if (p === "dashboard") { build(); renderGold(); try { window.zGoldRefresh && window.zGoldRefresh(false); } catch (e) {} setTimeout(renderGold, 1500); }
+        return r;
+      };
+      window.addEventListener("resize", () => go(idx));
+      setTimeout(() => { build(); renderGold(); }, 700);
+    })();
+  </script>
 </body>
 </html>
