@@ -11423,6 +11423,10 @@
     html:root:not(#zz) body .zgold-card .zgc-ic svg { width: 20px !important; height: 20px !important; }
     html:root:not(#zz) body .zgold-card .zgc-act.main .zgc-ic { background: linear-gradient(145deg, #f8dc8a, #c9952f) !important; color: #4a3208 !important; border-color: rgba(255,255,255,.35) !important; box-shadow: 0 8px 18px -6px rgba(201, 149, 47, .7), inset 0 1px 0 rgba(255,255,255,.5) !important; }
 
+      /* v22: penanda sinkron */
+    html:root:not(#zz) body #zSyncChip { display: inline-flex; align-items: center; margin-top: 4px; padding: 3px 9px; border: 0; border-radius: 99px; font: 700 10.5px/1.3 var(--g-font); color: #0369a1; background: rgba(14, 165, 233, .12); cursor: pointer; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    html:root:not(#zz) body #zSyncChip.off { color: #b45309; background: rgba(245, 158, 11, .15); }
+
   </style>
 </head>
 <body>
@@ -20233,7 +20237,7 @@
 
       /* ---------- Notifikasi di layar HP ---------- */
       let swReg = null;
-      if ("serviceWorker" in navigator && location.protocol === "https:") {
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
         navigator.serviceWorker.register("sw.js").then(r => { swReg = r; }).catch(() => {});
       }
       function devicePush(n) {
@@ -21837,6 +21841,139 @@
       };
       window.addEventListener("resize", () => go(idx));
       setTimeout(() => { build(); renderGold(); }, 700);
+    })();
+  </script>
+  <script>
+    /* ===== v22: Sinkron otomatis data yang dicatat saat offline ===== */
+    (function () {
+      if (typeof hasSupabaseConfig !== "function" || !hasSupabaseConfig()) return;
+      const uid = () => String(currentUserEmail || getStoredSupabaseSession()?.user?.id || "");
+      const KEY = () => "zakiy_outbox_v1_" + (uid() || "x");
+      const read = () => { try { return JSON.parse(localStorage.getItem(KEY()) || "[]"); } catch (e) { return []; } };
+      const write = q => { try { localStorage.setItem(KEY(), JSON.stringify(q)); } catch (e) {} paintChip(); };
+      const keyOf = (store, v) => store === "users" ? String(v?.email ?? v) : store === "settings" ? String(v?.key ?? v) : String(v?.id ?? v);
+      const isOn = () => navigator.onLine !== false;
+      const cloudOn = () => typeof supabaseCloud !== "undefined" && supabaseCloud.enabled && !!currentUserEmail;
+      let writeFails = 0, okWrites = 0, flushing = false, flushP = null, lastNote = 0;
+
+      /* 1. Jangan hapus sesi login hanya karena sedang offline */
+      window.getValidSupabaseSession = async function () {
+        const s = getStoredSupabaseSession();
+        if (!s?.access_token || !s?.user?.id) return null;
+        if (Date.now() < Number(s.expires_at || 0) - 60000) return s;
+        try { return await refreshSupabaseSession(); }
+        catch (e) {
+          const net = !isOn() || e instanceof TypeError || /fetch|network|load failed|timeout/i.test(String(e && e.message));
+          if (!net) clearSupabaseSession();
+          return null;
+        }
+      };
+
+      /* 2. Catat kegagalan simpan ke cloud */
+      const origReq = window.secureSupabaseRequest;
+      window.secureSupabaseRequest = async function (path, opt = {}) {
+        const w = String(opt.method || "GET").toUpperCase() !== "GET";
+        try { const r = await origReq.apply(this, arguments); if (w) okWrites++; return r; }
+        catch (e) { if (w) writeFails++; throw e; }
+      };
+
+      function enqueue(op, store, data) {
+        const k = keyOf(store, data);
+        const q = read().filter(x => !(x.store === store && x.key === k));
+        q.push({ op, store, key: k, data: op === "put" ? data : null, at: Date.now() });
+        write(q);
+        if (Date.now() - lastNote > 60000) {
+          lastNote = Date.now();
+          setTimeout(() => { try { showToast("Sedang offline. Data disimpan di HP dan otomatis dikirim ke cloud saat online."); } catch (e) {} }, 1400);
+        }
+      }
+      function drop(store, k) { const q = read(); const n = q.filter(x => !(x.store === store && x.key === k)); if (n.length !== q.length) write(n); }
+
+      /* 3. Bungkus simpan & hapus */
+      function wrapPut(name) {
+        const orig = window[name];
+        window[name] = async function (store, arg) {
+          if (flushing || !cloudOn()) return orig.apply(this, arguments);
+          const data = cloneBackupData(arg || {});
+          if (store === "users") { if (!data.email) data.email = uid(); }
+          else if (store === "settings") { if (!data.key) data.key = "settings"; }
+          else if (!data.id) data.id = Date.now() + Math.floor(Math.random() * 100000);
+          const ok0 = okWrites;
+          const r = await orig.call(this, store, data);
+          if (okWrites > ok0) drop(store, keyOf(store, data)); else enqueue("put", store, data);
+          return r;
+        };
+      }
+      wrapPut("addData"); wrapPut("putData");
+      const origDel = window.deleteData;
+      window.deleteData = async function (store, id) {
+        if (flushing || !cloudOn()) return origDel.apply(this, arguments);
+        const ok0 = okWrites;
+        const r = await origDel.apply(this, arguments);
+        if (okWrites > ok0) drop(store, String(id)); else enqueue("del", store, id);
+        return r;
+      };
+
+      /* 4. Kirim antrean ke cloud */
+      function flush() {
+        if (flushP) return flushP;
+        if (!cloudOn() || !isOn() || !read().length) return Promise.resolve(0);
+        flushP = (async () => {
+          flushing = true; let done = 0;
+          try {
+            for (const it of read()) {
+              const ok0 = okWrites;
+              try { if (it.op === "put") await window.putData(it.store, it.data); else await window.deleteData(it.store, it.key); } catch (e) {}
+              if (okWrites <= ok0) break;
+              write(read().filter(x => !(x.store === it.store && x.key === it.key && x.at === it.at)));
+              done++;
+            }
+          } finally { flushing = false; flushP = null; }
+          if (done) { try { showToast(done + " data offline berhasil disinkronkan ke cloud."); } catch (e) {} }
+          return done;
+        })();
+        return flushP;
+      }
+      window.zSyncNow = flush;
+
+      /* 5. Saat membaca data: kirim antrean dulu, lalu gabungkan yang masih tertunda */
+      const origGetAll = window.getAll;
+      window.getAll = async function (store) {
+        if (!flushing && read().length && isOn()) { try { await flush(); } catch (e) {} }
+        const rows = await origGetAll.apply(this, arguments);
+        const q = read().filter(x => x.store === store);
+        if (!q.length || !Array.isArray(rows)) return rows;
+        const m = new Map(rows.map(r => [keyOf(store, r), r]));
+        q.forEach(it => { if (it.op === "put") m.set(it.key, { ...(m.get(it.key) || {}), ...it.data }); else m.delete(it.key); });
+        return [...m.values()];
+      };
+      const origGetOne = window.getOne;
+      window.getOne = async function (store, key) {
+        const it = read().find(x => x.store === store && x.key === keyOf(store, key));
+        if (it) return it.op === "put" ? cloneBackupData(it.data) : null;
+        return origGetOne.apply(this, arguments);
+      };
+
+      /* 6. Penanda kecil di bar atas */
+      function paintChip() {
+        const n = read().length, p = document.querySelector("main > header.topbar .page-title");
+        let c = document.getElementById("zSyncChip");
+        if (!p) return;
+        if (!n) { c?.remove(); return; }
+        if (!c) { c = document.createElement("button"); c.type = "button"; c.id = "zSyncChip"; c.onclick = () => isOn() ? flush().then(n => n && loadData()) : showToast("Masih offline. Data akan dikirim otomatis saat internet tersambung."); p.appendChild(c); }
+        c.textContent = (isOn() ? "⟳ " : "● Offline · ") + n + " data menunggu sinkron";
+        c.classList.toggle("off", !isOn());
+      }
+
+      /* 7. Pemicu sinkron */
+      const reload = async () => { const n = await flush(); if (n) { try { await loadData(); } catch (e) {} } paintChip(); };
+      window.addEventListener("online", () => setTimeout(reload, 800));
+      window.addEventListener("offline", paintChip);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden && read().length) reload(); });
+      setInterval(() => { if (read().length && isOn()) reload(); }, 20000);
+      const origSet = window.setLoggedUser;
+      if (typeof origSet === "function") window.setLoggedUser = async function () { const r = await origSet.apply(this, arguments); setTimeout(reload, 1200); return r; };
+      setTimeout(paintChip, 1500);
     })();
   </script>
 </body>
